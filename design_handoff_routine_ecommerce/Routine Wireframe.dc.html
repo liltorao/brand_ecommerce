@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#eae7e0;font-family:'Archivo',system-ui,sans-serif;color:#2a2a2a}
+  .wf-hand{font-family:'Caveat',cursive}
+  .wf-box{background:#fff;border:1.5px solid #b8b3a8;border-radius:3px}
+  .wf-ph{background:repeating-linear-gradient(135deg,#e4e0d7 0 8px,#d9d4c9 8px 16px);border:1.5px solid #b8b3a8;display:flex;align-items:center;justify-content:center;color:#8a8578;font-family:ui-monospace,Menlo,monospace;font-size:11px;text-align:center;border-radius:3px}
+  .wf-line{height:9px;background:#d7d2c7;border-radius:2px}
+  .wf-btn{border:1.5px solid #2a2a2a;border-radius:3px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:12px;background:#fff}
+  .wf-note{font-family:'Caveat',cursive;font-size:17px;color:#b0492e;font-weight:700}
+</style>
+</helmet>
+<div style="max-width:1200px;margin:0 auto;padding:48px 40px 80px">
+
+  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:6px">
+    <span style="font:700 13px ui-monospace,Menlo,monospace;background:#1a1a1a;color:#fff;padding:5px 11px;border-radius:6px">01</span><span class="wf-hand" style="font-size:34px;font-weight:700;color:#1a1a1a">Trang chủ</span>
+    <span style="font-family:ui-monospace,monospace;font-size:11px;color:#8a8578">low-fi · desktop 1200px</span>
+  </div>
+  <div class="wf-line" style="width:180px;height:3px;background:#b0492e;margin-bottom:28px"></div>
+
+  <!-- BROWSER SHELL -->
+  <div class="wf-box" style="padding:0;overflow:hidden">
+
+    <!-- top utility bar -->
+    <div style="display:flex;align-items:center;justify-content:center;gap:8px;background:#2a2a2a;color:#fff;font-size:11px;padding:7px;letter-spacing:.5px">
+      <span>FREESHIP đơn từ 500K · Tích điểm thành viên · Đổi trả trong 30 ngày</span>
+    </div>
+
+    <!-- header -->
+    <div style="display:flex;align-items:center;gap:22px;padding:16px 24px;border-bottom:1.5px solid #b8b3a8">
+      <div class="wf-box" style="width:110px;height:34px;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:3px;font-size:15px">ROUTINE</div>
+      <div style="display:flex;gap:22px;font-size:13px;font-weight:600">
+        <span>NAM</span><span>NỮ</span><span>VỀ ROUTINE</span><span>TEN11</span><span style="color:#b0492e">ƯU ĐÃI</span>
+      </div>
+      <div style="flex:1"></div>
+      <div class="wf-box" style="width:230px;height:34px;display:flex;align-items:center;padding:0 10px;gap:8px;color:#8a8578;font-size:12px;background:#f4f1ea">
+        <span>⌕</span><span>Tìm sản phẩm...</span>
+      </div>
+      <div style="display:flex;gap:16px;font-size:12px;font-weight:600;align-items:center">
+        <span>VI ▾</span><span>◔ Đăng nhập</span><span>♡</span><span style="position:relative">🛍 <span style="position:absolute;top:-6px;right:-8px;background:#b0492e;color:#fff;border-radius:50%;font-size:9px;padding:1px 4px">2</span></span>
+      </div>
+    </div>
+
+    <!-- hero carousel -->
+    <div style="position:relative">
+      <div class="wf-ph" style="height:380px;font-size:14px;border-left:0;border-right:0;border-top:0">HERO BANNER — carousel<br>[ ảnh campaign 2800px ]</div>
+      <div class="wf-box" style="position:absolute;left:16px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center">‹</div>
+      <div class="wf-box" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center">›</div>
+      <div style="position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:7px">
+        <span style="width:22px;height:5px;background:#2a2a2a;border-radius:3px"></span>
+        <span style="width:7px;height:5px;background:#fff;border:1px solid #2a2a2a;border-radius:3px"></span>
+        <span style="width:7px;height:5px;background:#fff;border:1px solid #2a2a2a;border-radius:3px"></span>
+        <span style="width:7px;height:5px;background:#fff;border:1px solid #2a2a2a;border-radius:3px"></span>
+      </div>
+    </div>
+
+    <!-- category quick tiles -->
+    <div style="padding:28px 24px;position:relative">
+      <span class="wf-note" style="position:absolute;right:24px;top:6px">↳ điều hướng nhanh theo dòng sản phẩm</span>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px">
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+          <div class="wf-ph" style="width:100%;aspect-ratio:1;border-radius:50%">Áo</div>
+          <div class="wf-line" style="width:60%"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+          <div class="wf-ph" style="width:100%;aspect-ratio:1;border-radius:50%">Quần</div>
+          <div class="wf-line" style="width:60%"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+          <div class="wf-ph" style="width:100%;aspect-ratio:1;border-radius:50%">Sơ mi</div>
+          <div class="wf-line" style="width:60%"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+          <div class="wf-ph" style="width:100%;aspect-ratio:1;border-radius:50%">Công sở</div>
+          <div class="wf-line" style="width:60%"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+          <div class="wf-ph" style="width:100%;aspect-ratio:1;border-radius:50%">Phụ kiện</div>
+          <div class="wf-line" style="width:60%"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+          <div class="wf-ph" style="width:100%;aspect-ratio:1;border-radius:50%">Ten11</div>
+          <div class="wf-line" style="width:60%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- split feature banners -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 24px 28px">
+      <div class="wf-ph" style="height:220px">BANNER — Bộ sưu tập NAM</div>
+      <div class="wf-ph" style="height:220px">BANNER — Bộ sưu tập NỮ</div>
+    </div>
+
+    <!-- product section -->
+    <div style="padding:8px 24px 28px;position:relative">
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:6px">
+        <div class="wf-line" style="width:40px;height:2px"></div>
+        <span style="font-weight:700;font-size:16px;letter-spacing:1px">SẢN PHẨM MỚI</span>
+        <div class="wf-line" style="width:40px;height:2px"></div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:20px;font-size:12px;color:#8a8578;margin-bottom:20px">
+        <span style="color:#2a2a2a;font-weight:700;border-bottom:2px solid #2a2a2a;padding-bottom:3px">Tất cả</span><span>Áo</span><span>Quần</span><span>Sơ mi</span>
+      </div>
+      <span class="wf-note" style="position:absolute;right:24px;top:0">product card lặp lại →</span>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px">
+        <sc-for list="{{ products }}" as="p" hint-placeholder-count="8">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="wf-ph" style="aspect-ratio:3/4;position:relative">
+              <span style="position:absolute;top:8px;left:8px;background:#b0492e;color:#fff;font-family:'Archivo';font-size:9px;font-weight:700;padding:2px 6px;border-radius:2px">-{{ p.sale }}%</span>
+              <span style="position:absolute;top:8px;right:8px">♡</span>
+            </div>
+            <div class="wf-line" style="width:85%"></div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <span style="font-weight:700;font-size:13px">{{ p.price }}</span>
+              <span style="font-size:11px;color:#8a8578;text-decoration:line-through">{{ p.old }}</span>
+            </div>
+            <div style="display:flex;gap:5px">
+              <span style="width:14px;height:14px;border-radius:50%;background:#2a2a2a"></span>
+              <span style="width:14px;height:14px;border-radius:50%;background:#b8b3a8"></span>
+              <span style="width:14px;height:14px;border-radius:50%;background:#8a8578"></span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div class="wf-btn" style="width:200px;height:42px;margin:26px auto 0">XEM TẤT CẢ</div>
+    </div>
+
+    <!-- lookbook / editorial -->
+    <div style="padding:0 24px 28px;position:relative">
+      <span class="wf-note" style="position:absolute;left:24px;top:-4px">editorial / lookbook</span>
+      <div class="wf-ph" style="height:300px;margin-top:22px">FULL-BLEED LOOKBOOK — "Về Routine" storytelling + CTA</div>
+    </div>
+
+    <!-- USP strip -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 24px 28px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <div class="wf-box" style="width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center">🚚</div>
+        <div class="wf-line" style="width:70%"></div><div class="wf-line" style="width:50%"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <div class="wf-box" style="width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center">↩</div>
+        <div class="wf-line" style="width:70%"></div><div class="wf-line" style="width:50%"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <div class="wf-box" style="width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center">✓</div>
+        <div class="wf-line" style="width:70%"></div><div class="wf-line" style="width:50%"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <div class="wf-box" style="width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center">★</div>
+        <div class="wf-line" style="width:70%"></div><div class="wf-line" style="width:50%"></div>
+      </div>
+    </div>
+
+    <!-- store locator + social -->
+    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:14px;padding:0 24px 28px">
+      <div class="wf-ph" style="height:180px">HỆ THỐNG CỬA HÀNG — map + tìm store gần bạn</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span style="font-weight:700;font-size:13px">THEO DÕI CHÚNG TÔI</span>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+          <div class="wf-ph" style="aspect-ratio:1">IG</div><div class="wf-ph" style="aspect-ratio:1">FB</div>
+          <div class="wf-ph" style="aspect-ratio:1">TT</div><div class="wf-ph" style="aspect-ratio:1">YT</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- newsletter -->
+    <div style="background:#2a2a2a;color:#fff;padding:32px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px">
+      <span style="font-weight:700;font-size:16px;letter-spacing:1px">ĐĂNG KÝ NHẬN ƯU ĐÃI</span>
+      <span style="font-size:12px;color:#c9c4b9">Giảm 10% cho đơn hàng đầu tiên</span>
+      <div style="display:flex;gap:0;width:min(420px,90%)">
+        <div style="flex:1;background:#fff;border-radius:3px 0 0 3px;height:40px;display:flex;align-items:center;padding:0 12px;color:#8a8578;font-size:12px">Nhập email của bạn</div>
+        <div style="background:#b0492e;border-radius:0 3px 3px 0;height:40px;display:flex;align-items:center;padding:0 18px;font-size:12px;font-weight:700">ĐĂNG KÝ</div>
+      </div>
+    </div>
+
+    <!-- footer -->
+    <div style="padding:32px 24px;background:#f4f1ea;border-top:1.5px solid #b8b3a8">
+      <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:26px">
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <div class="wf-box" style="width:100px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:2px;font-size:12px">ROUTINE</div>
+          <div class="wf-line" style="width:90%"></div><div class="wf-line" style="width:75%"></div><div class="wf-line" style="width:60%"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-weight:700;font-size:12px">VỀ CHÚNG TÔI</span>
+          <div class="wf-line" style="width:70%"></div><div class="wf-line" style="width:55%"></div><div class="wf-line" style="width:65%"></div><div class="wf-line" style="width:50%"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-weight:700;font-size:12px">CHÍNH SÁCH KH</span>
+          <div class="wf-line" style="width:70%"></div><div class="wf-line" style="width:55%"></div><div class="wf-line" style="width:65%"></div><div class="wf-line" style="width:50%"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-weight:700;font-size:12px">HƯỚNG DẪN MUA SẮM</span>
+          <div class="wf-line" style="width:70%"></div><div class="wf-line" style="width:55%"></div><div class="wf-line" style="width:65%"></div>
+          <div style="display:flex;gap:8px;margin-top:6px">
+            <div class="wf-ph" style="width:44px;height:28px">Bộ CT</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="wf-hand" style="font-size:16px;color:#8a8578;margin-top:22px;line-height:1.6">
+    Cấu trúc bám theo routine.vn thật: thanh util → header + search + giỏ hàng → hero carousel →
+    điều hướng danh mục → banner Nam/Nữ → lưới sản phẩm mới có filter tab → lookbook → USP → cửa hàng &amp; social → newsletter → footer 4 cột.
+  </p>
+</div>
+
+<!-- ============ 2. TRANG DANH MỤC (PLP) ============ -->
+<div style="max-width:1200px;margin:60px auto 0;padding:0 40px">
+  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:6px">
+    <span style="font:700 13px ui-monospace,Menlo,monospace;background:#1a1a1a;color:#fff;padding:5px 11px;border-radius:6px">02</span><span class="wf-hand" style="font-size:34px;font-weight:700;color:#1a1a1a">Danh mục</span>
+    <span style="font-family:ui-monospace,monospace;font-size:11px;color:#8a8578">product listing · lọc + sắp xếp</span>
+  </div>
+  <div class="wf-line" style="width:180px;height:3px;background:#b0492e;margin-bottom:28px"></div>
+
+  <div class="wf-box" style="padding:0;overflow:hidden">
+    <!-- compact header -->
+    <div style="display:flex;align-items:center;gap:22px;padding:14px 24px;border-bottom:1.5px solid #b8b3a8">
+      <div class="wf-box" style="width:100px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:3px;font-size:13px">ROUTINE</div>
+      <div style="display:flex;gap:20px;font-size:12px;font-weight:600"><span style="color:#b0492e">NAM</span><span>NỮ</span><span>VỀ ROUTINE</span><span>TEN11</span></div>
+      <div style="flex:1"></div>
+      <div class="wf-box" style="width:200px;height:30px;background:#f4f1ea;display:flex;align-items:center;padding:0 10px;color:#8a8578;font-size:12px">⌕ Tìm sản phẩm...</div>
+      <div style="display:flex;gap:14px;font-size:12px;font-weight:600">◔ ♡ 🛍</div>
+    </div>
+
+    <!-- breadcrumb + category banner -->
+    <div style="padding:14px 24px 0;font-size:12px;color:#8a8578">Trang chủ / Nam / <span style="color:#2a2a2a;font-weight:600">Áo thun</span></div>
+    <div style="padding:12px 24px 20px">
+      <div class="wf-ph" style="height:120px">CATEGORY BANNER — "ÁO THUN NAM"</div>
+    </div>
+
+    <!-- toolbar: count + sort -->
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 24px 16px;position:relative">
+      <span style="font-size:13px;font-weight:600">124 sản phẩm</span>
+      <span class="wf-note" style="position:absolute;right:24px;top:-16px">sắp xếp + số cột</span>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="wf-box" style="width:170px;height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:12px;background:#fff">Sắp xếp: Mới nhất <span>▾</span></div>
+        <div class="wf-box" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center">▦</div>
+        <div class="wf-box" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:#f4f1ea">▤</div>
+      </div>
+    </div>
+
+    <!-- filter rail + grid -->
+    <div style="display:grid;grid-template-columns:220px 1fr;gap:24px;padding:0 24px 28px;position:relative">
+      <!-- filters -->
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <span class="wf-note" style="position:absolute;left:24px;top:-16px">bộ lọc</span>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <span style="font-weight:700;font-size:12px;border-bottom:1.5px solid #b8b3a8;padding-bottom:6px">DANH MỤC</span>
+          <div class="wf-line" style="width:80%"></div><div class="wf-line" style="width:65%"></div><div class="wf-line" style="width:75%"></div><div class="wf-line" style="width:55%"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <span style="font-weight:700;font-size:12px;border-bottom:1.5px solid #b8b3a8;padding-bottom:6px">KÍCH CỠ</span>
+          <div style="display:flex;gap:7px;flex-wrap:wrap">
+            <div class="wf-box" style="width:36px;height:30px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600">S</div>
+            <div class="wf-box" style="width:36px;height:30px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;background:#2a2a2a;color:#fff">M</div>
+            <div class="wf-box" style="width:36px;height:30px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600">L</div>
+            <div class="wf-box" style="width:36px;height:30px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600">XL</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <span style="font-weight:700;font-size:12px;border-bottom:1.5px solid #b8b3a8;padding-bottom:6px">MÀU SẮC</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span style="width:22px;height:22px;border-radius:50%;background:#2a2a2a"></span>
+            <span style="width:22px;height:22px;border-radius:50%;background:#b8b3a8"></span>
+            <span style="width:22px;height:22px;border-radius:50%;background:#8a8578"></span>
+            <span style="width:22px;height:22px;border-radius:50%;background:#fff;border:1.5px solid #b8b3a8"></span>
+            <span style="width:22px;height:22px;border-radius:50%;background:#b0492e"></span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <span style="font-weight:700;font-size:12px;border-bottom:1.5px solid #b8b3a8;padding-bottom:6px">KHOẢNG GIÁ</span>
+          <div class="wf-box" style="height:6px;position:relative;background:#f4f1ea">
+            <span style="position:absolute;left:20%;top:-5px;width:16px;height:16px;border-radius:50%;background:#2a2a2a"></span>
+            <span style="position:absolute;left:70%;top:-5px;width:16px;height:16px;border-radius:50%;background:#2a2a2a"></span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:#8a8578">100K<span>1.500K</span></div>
+        </div>
+      </div>
+
+      <!-- product grid -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+        <sc-for list="{{ grid }}" as="p" hint-placeholder-count="9">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="wf-ph" style="aspect-ratio:3/4;position:relative">
+              <span style="position:absolute;top:8px;left:8px;background:#b0492e;color:#fff;font-family:'Archivo';font-size:9px;font-weight:700;padding:2px 6px;border-radius:2px">-{{ p.sale }}%</span>
+              <span style="position:absolute;top:8px;right:8px">♡</span>
+            </div>
+            <div class="wf-line" style="width:85%"></div>
+            <div style="display:flex;gap:8px;align-items:center"><span style="font-weight:700;font-size:13px">{{ p.price }}</span><span style="font-size:11px;color:#8a8578;text-decoration:line-through">{{ p.old }}</span></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- pagination -->
+    <div style="display:flex;justify-content:center;gap:8px;padding:0 24px 32px">
+      <div class="wf-box" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:12px">‹</div>
+      <div class="wf-box" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:12px;background:#2a2a2a;color:#fff">1</div>
+      <div class="wf-box" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:12px">2</div>
+      <div class="wf-box" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:12px">3</div>
+      <div class="wf-box" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:12px">›</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 3. CHI TIẾT SẢN PHẨM (PDP) ============ -->
+<div style="max-width:1200px;margin:60px auto 0;padding:0 40px">
+  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:6px">
+    <span style="font:700 13px ui-monospace,Menlo,monospace;background:#1a1a1a;color:#fff;padding:5px 11px;border-radius:6px">03</span><span class="wf-hand" style="font-size:34px;font-weight:700;color:#1a1a1a">Chi tiết sản phẩm</span>
+    <span style="font-family:ui-monospace,monospace;font-size:11px;color:#8a8578">PDP · gallery + chọn size/màu + add to cart</span>
+  </div>
+  <div class="wf-line" style="width:180px;height:3px;background:#b0492e;margin-bottom:28px"></div>
+
+  <div class="wf-box" style="padding:0;overflow:hidden">
+    <div style="display:flex;align-items:center;gap:22px;padding:14px 24px;border-bottom:1.5px solid #b8b3a8">
+      <div class="wf-box" style="width:100px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:3px;font-size:13px">ROUTINE</div>
+      <div style="display:flex;gap:20px;font-size:12px;font-weight:600"><span>NAM</span><span>NỮ</span><span>VỀ ROUTINE</span><span>TEN11</span></div>
+      <div style="flex:1"></div>
+      <div class="wf-box" style="width:200px;height:30px;background:#f4f1ea;display:flex;align-items:center;padding:0 10px;color:#8a8578;font-size:12px">⌕ Tìm sản phẩm...</div>
+      <div style="display:flex;gap:14px;font-size:12px;font-weight:600">◔ ♡ 🛍</div>
+    </div>
+
+    <div style="padding:14px 24px 0;font-size:12px;color:#8a8578">Trang chủ / Nam / Áo thun / <span style="color:#2a2a2a;font-weight:600">Áo thun cotton basic</span></div>
+
+    <!-- gallery + info -->
+    <div style="display:grid;grid-template-columns:80px 1fr 1fr;gap:16px;padding:18px 24px 28px">
+      <!-- thumbs -->
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="wf-ph" style="aspect-ratio:3/4;border-color:#2a2a2a">1</div>
+        <div class="wf-ph" style="aspect-ratio:3/4">2</div>
+        <div class="wf-ph" style="aspect-ratio:3/4">3</div>
+        <div class="wf-ph" style="aspect-ratio:3/4">4</div>
+      </div>
+      <!-- main image -->
+      <div class="wf-ph" style="aspect-ratio:3/4">ẢNH SẢN PHẨM CHÍNH<br>(zoom khi hover)</div>
+      <!-- info -->
+      <div style="display:flex;flex-direction:column;gap:16px;position:relative">
+        <span class="wf-note" style="position:absolute;right:0;top:-6px">chọn màu + size → thêm giỏ</span>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="wf-line" style="width:90%;height:14px"></div>
+          <div class="wf-line" style="width:55%;height:14px"></div>
+          <div style="display:flex;gap:6px;align-items:center;font-size:12px;color:#8a8578"><span>★★★★☆</span> 4.5 · 87 đánh giá</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:baseline">
+          <span style="font-weight:700;font-size:24px;color:#b0492e">349.000đ</span>
+          <span style="font-size:14px;color:#8a8578;text-decoration:line-through">499.000đ</span>
+          <span style="background:#b0492e;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:2px">-30%</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <span style="font-size:12px;font-weight:700">MÀU SẮC: Đen</span>
+          <div style="display:flex;gap:8px">
+            <span style="width:30px;height:30px;border-radius:50%;background:#2a2a2a;outline:2px solid #2a2a2a;outline-offset:2px"></span>
+            <span style="width:30px;height:30px;border-radius:50%;background:#b8b3a8"></span>
+            <span style="width:30px;height:30px;border-radius:50%;background:#8a8578"></span>
+            <span style="width:30px;height:30px;border-radius:50%;background:#fff;border:1.5px solid #b8b3a8"></span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700">KÍCH CỠ <span style="color:#b0492e;font-weight:600">Hướng dẫn chọn size</span></div>
+          <div style="display:flex;gap:8px">
+            <div class="wf-box" style="width:44px;height:38px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600">S</div>
+            <div class="wf-box" style="width:44px;height:38px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;background:#2a2a2a;color:#fff">M</div>
+            <div class="wf-box" style="width:44px;height:38px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600">L</div>
+            <div class="wf-box" style="width:44px;height:38px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#c9c4b9">XL</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px">
+          <div class="wf-box" style="width:110px;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px">− <span>1</span> +</div>
+          <div class="wf-btn" style="flex:1;height:46px;background:#2a2a2a;color:#fff;border-color:#2a2a2a">THÊM VÀO GIỎ</div>
+        </div>
+        <div class="wf-btn" style="height:46px;background:#b0492e;color:#fff;border-color:#b0492e">MUA NGAY</div>
+        <div style="display:flex;flex-direction:column;gap:7px;border-top:1.5px solid #b8b3a8;padding-top:14px">
+          <div style="display:flex;gap:8px;font-size:12px;color:#8a8578">🚚 Freeship đơn từ 500K</div>
+          <div style="display:flex;gap:8px;font-size:12px;color:#8a8578">↩ Đổi trả trong 30 ngày</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- description tabs -->
+    <div style="padding:0 24px 24px">
+      <div style="display:flex;gap:24px;border-bottom:1.5px solid #b8b3a8;font-size:13px;font-weight:600">
+        <span style="border-bottom:2px solid #2a2a2a;padding-bottom:10px">Mô tả</span>
+        <span style="color:#8a8578;padding-bottom:10px">Chất liệu &amp; bảo quản</span>
+        <span style="color:#8a8578;padding-bottom:10px">Đánh giá (87)</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px;padding-top:16px">
+        <div class="wf-line" style="width:95%"></div><div class="wf-line" style="width:88%"></div><div class="wf-line" style="width:92%"></div><div class="wf-line" style="width:60%"></div>
+      </div>
+    </div>
+
+    <!-- related products -->
+    <div style="padding:8px 24px 32px">
+      <span style="font-weight:700;font-size:15px;letter-spacing:.5px">SẢN PHẨM LIÊN QUAN</span>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:16px">
+        <sc-for list="{{ products }}" as="p" hint-placeholder-count="4">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="wf-ph" style="aspect-ratio:3/4"></div>
+            <div class="wf-line" style="width:85%"></div>
+            <div style="font-weight:700;font-size:13px">{{ p.price }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 4. GIỎ HÀNG ============ -->
+<div style="max-width:1200px;margin:60px auto 0;padding:0 40px">
+  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:6px">
+    <span style="font:700 13px ui-monospace,Menlo,monospace;background:#1a1a1a;color:#fff;padding:5px 11px;border-radius:6px">04</span><span class="wf-hand" style="font-size:34px;font-weight:700;color:#1a1a1a">Giỏ hàng</span>
+    <span style="font-family:ui-monospace,monospace;font-size:11px;color:#8a8578">cart · danh sách + tóm tắt đơn</span>
+  </div>
+  <div class="wf-line" style="width:180px;height:3px;background:#b0492e;margin-bottom:28px"></div>
+
+  <div class="wf-box" style="padding:0;overflow:hidden">
+    <div style="display:flex;align-items:center;gap:22px;padding:14px 24px;border-bottom:1.5px solid #b8b3a8">
+      <div class="wf-box" style="width:100px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:3px;font-size:13px">ROUTINE</div>
+      <div style="flex:1"></div>
+      <div style="display:flex;gap:14px;font-size:12px;font-weight:600">◔ ♡ 🛍</div>
+    </div>
+
+    <div style="padding:24px;display:grid;grid-template-columns:1fr 340px;gap:24px;position:relative">
+      <!-- items -->
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <span style="font-weight:700;font-size:16px">Giỏ hàng của bạn (3 sản phẩm)</span>
+        <sc-for list="{{ cart }}" as="c" hint-placeholder-count="3">
+          <div class="wf-box" style="display:flex;gap:14px;padding:14px;align-items:center">
+            <div class="wf-ph" style="width:80px;height:100px;flex:none"></div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+              <div class="wf-line" style="width:70%;height:12px"></div>
+              <div style="font-size:11px;color:#8a8578">Màu: Đen · Size: M</div>
+              <div style="font-weight:700;font-size:14px;color:#b0492e">{{ c.price }}</div>
+            </div>
+            <div class="wf-box" style="width:96px;height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:14px">− <span>1</span> +</div>
+            <span style="font-size:16px;color:#8a8578;margin-left:8px">✕</span>
+          </div>
+        </sc-for>
+      </div>
+      <!-- summary -->
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <span class="wf-note" style="position:absolute;right:24px;top:-4px">tóm tắt đơn hàng</span>
+        <div class="wf-box" style="padding:18px;display:flex;flex-direction:column;gap:14px;background:#f4f1ea">
+          <span style="font-weight:700;font-size:14px">TÓM TẮT ĐƠN HÀNG</span>
+          <div style="display:flex;gap:8px">
+            <div class="wf-box" style="flex:1;height:38px;background:#fff;display:flex;align-items:center;padding:0 10px;font-size:12px;color:#8a8578">Mã giảm giá</div>
+            <div class="wf-btn" style="width:70px;height:38px">Áp dụng</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:#8a8578">Tạm tính</span><span>907.000đ</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:#8a8578">Giảm giá</span><span style="color:#b0492e">−90.000đ</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:#8a8578">Phí vận chuyển</span><span>Miễn phí</span></div>
+          <div style="display:flex;justify-content:space-between;font-weight:700;font-size:16px;border-top:1.5px solid #b8b3a8;padding-top:12px"><span>Tổng cộng</span><span style="color:#b0492e">817.000đ</span></div>
+          <div class="wf-btn" style="height:46px;background:#2a2a2a;color:#fff;border-color:#2a2a2a">TIẾN HÀNH THANH TOÁN</div>
+          <span style="text-align:center;font-size:12px;color:#8a8578">← Tiếp tục mua sắm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 5. THANH TOÁN (CHECKOUT) ============ -->
+<div style="max-width:1200px;margin:60px auto 0;padding:0 40px">
+  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:6px">
+    <span style="font:700 13px ui-monospace,Menlo,monospace;background:#1a1a1a;color:#fff;padding:5px 11px;border-radius:6px">05</span><span class="wf-hand" style="font-size:34px;font-weight:700;color:#1a1a1a">Thanh toán</span>
+    <span style="font-family:ui-monospace,monospace;font-size:11px;color:#8a8578">checkout · thông tin giao hàng + thanh toán</span>
+  </div>
+  <div class="wf-line" style="width:180px;height:3px;background:#b0492e;margin-bottom:28px"></div>
+
+  <div class="wf-box" style="padding:0;overflow:hidden">
+    <!-- checkout header + steps -->
+    <div style="display:flex;align-items:center;justify-content:center;padding:16px 24px;border-bottom:1.5px solid #b8b3a8">
+      <div class="wf-box" style="width:100px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:3px;font-size:13px">ROUTINE</div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:16px;padding:18px;font-size:12px;font-weight:600">
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:22px;height:22px;border-radius:50%;background:#2a2a2a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px">1</span> Giỏ hàng</span>
+      <span style="width:40px;height:1.5px;background:#b8b3a8"></span>
+      <span style="display:flex;align-items:center;gap:6px;color:#b0492e"><span style="width:22px;height:22px;border-radius:50%;background:#b0492e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px">2</span> Thanh toán</span>
+      <span style="width:40px;height:1.5px;background:#b8b3a8"></span>
+      <span style="display:flex;align-items:center;gap:6px;color:#8a8578"><span style="width:22px;height:22px;border-radius:50%;border:1.5px solid #b8b3a8;display:flex;align-items:center;justify-content:center;font-size:11px">3</span> Hoàn tất</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 360px;gap:24px;padding:8px 24px 28px;position:relative">
+      <!-- form -->
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span style="font-weight:700;font-size:14px">THÔNG TIN GIAO HÀNG</span>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="wf-box" style="height:42px;display:flex;align-items:center;padding:0 12px;font-size:12px;color:#8a8578">Họ và tên</div>
+            <div class="wf-box" style="height:42px;display:flex;align-items:center;padding:0 12px;font-size:12px;color:#8a8578">Số điện thoại</div>
+          </div>
+          <div class="wf-box" style="height:42px;display:flex;align-items:center;padding:0 12px;font-size:12px;color:#8a8578">Email</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+            <div class="wf-box" style="height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:12px;color:#8a8578">Tỉnh/TP ▾</div>
+            <div class="wf-box" style="height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:12px;color:#8a8578">Quận/Huyện ▾</div>
+            <div class="wf-box" style="height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:12px;color:#8a8578">Phường/Xã ▾</div>
+          </div>
+          <div class="wf-box" style="height:42px;display:flex;align-items:center;padding:0 12px;font-size:12px;color:#8a8578">Địa chỉ cụ thể</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span style="font-weight:700;font-size:14px">PHƯƠNG THỨC VẬN CHUYỂN</span>
+          <div class="wf-box" style="height:52px;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:13px;border-color:#2a2a2a">
+            <span style="width:18px;height:18px;border-radius:50%;border:5px solid #2a2a2a"></span> Giao hàng tiêu chuẩn (2-4 ngày) <span style="margin-left:auto;color:#8a8578">Miễn phí</span>
+          </div>
+          <div class="wf-box" style="height:52px;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:13px">
+            <span style="width:18px;height:18px;border-radius:50%;border:1.5px solid #b8b3a8"></span> Giao hàng nhanh (24h) <span style="margin-left:auto;color:#8a8578">30.000đ</span>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span style="font-weight:700;font-size:14px">PHƯƠNG THỨC THANH TOÁN</span>
+          <span class="wf-note" style="position:absolute;left:24px;top:-4px">nhiều lựa chọn thanh toán</span>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="wf-box" style="height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:12px;border-color:#2a2a2a"><span style="width:16px;height:16px;border-radius:50%;border:5px solid #2a2a2a"></span> COD - Thanh toán khi nhận</div>
+            <div class="wf-box" style="height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:12px"><span style="width:16px;height:16px;border-radius:50%;border:1.5px solid #b8b3a8"></span> Thẻ ATM / Visa</div>
+            <div class="wf-box" style="height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:12px"><span style="width:16px;height:16px;border-radius:50%;border:1.5px solid #b8b3a8"></span> Ví Momo / ZaloPay</div>
+            <div class="wf-box" style="height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:12px"><span style="width:16px;height:16px;border-radius:50%;border:1.5px solid #b8b3a8"></span> Trả góp Fundiin</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- order summary -->
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="wf-box" style="padding:18px;display:flex;flex-direction:column;gap:12px;background:#f4f1ea">
+          <span style="font-weight:700;font-size:14px">ĐƠN HÀNG (3)</span>
+          <sc-for list="{{ cart }}" as="c" hint-placeholder-count="3">
+            <div style="display:flex;gap:10px;align-items:center">
+              <div class="wf-ph" style="width:48px;height:60px;flex:none;background:#fff"></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:5px"><div class="wf-line" style="width:80%"></div><div style="font-size:11px;color:#8a8578">Đen · M · x1</div></div>
+              <span style="font-size:12px;font-weight:700">{{ c.price }}</span>
+            </div>
+          </sc-for>
+          <div style="border-top:1.5px solid #b8b3a8;padding-top:12px;display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:#8a8578">Tạm tính</span><span>907.000đ</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:#8a8578">Giảm giá</span><span style="color:#b0492e">−90.000đ</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:#8a8578">Vận chuyển</span><span>Miễn phí</span></div>
+            <div style="display:flex;justify-content:space-between;font-weight:700;font-size:16px;border-top:1.5px solid #b8b3a8;padding-top:10px"><span>Tổng cộng</span><span style="color:#b0492e">817.000đ</span></div>
+          </div>
+          <div class="wf-btn" style="height:48px;background:#b0492e;color:#fff;border-color:#b0492e">ĐẶT HÀNG</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ 7. TÀI KHOẢN & LỊCH SỬ ĐƠN HÀNG ============ -->
+<div style="max-width:1200px;margin:60px auto 0;padding:0 40px">
+  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:6px">
+    <span style="font:700 13px ui-monospace,Menlo,monospace;background:#1a1a1a;color:#fff;padding:5px 11px;border-radius:6px">06</span><span class="wf-hand" style="font-size:34px;font-weight:700;color:#1a1a1a">Tài khoản</span>
+    <span style="font-family:ui-monospace,monospace;font-size:11px;color:#8a8578">account · sidebar + lịch sử đơn</span>
+  </div>
+  <div class="wf-line" style="width:180px;height:3px;background:#b0492e;margin-bottom:28px"></div>
+
+  <div class="wf-box" style="padding:0;overflow:hidden">
+    <div style="display:flex;align-items:center;gap:22px;padding:14px 24px;border-bottom:1.5px solid #b8b3a8">
+      <div class="wf-box" style="width:100px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:3px;font-size:13px">ROUTINE</div>
+      <div style="display:flex;gap:20px;font-size:12px;font-weight:600"><span>NAM</span><span>NỮ</span><span>VỀ ROUTINE</span><span>TEN11</span></div>
+      <div style="flex:1"></div>
+      <div style="display:flex;gap:14px;font-size:12px;font-weight:600">◔ ♡ 🛍</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:240px 1fr;gap:24px;padding:24px;position:relative">
+      <!-- sidebar -->
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;gap:12px;align-items:center;padding-bottom:16px;border-bottom:1.5px solid #b8b3a8">
+          <div class="wf-ph" style="width:48px;height:48px;border-radius:50%;flex:none"></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><div class="wf-line" style="width:90px;height:11px"></div><span style="font-size:10px;color:#b0492e;font-weight:700">Hạng Gold · 2.400 điểm</span></div>
+        </div>
+        <div style="background:#f4f1ea;padding:10px 12px;border-radius:3px;font-size:13px;font-weight:700">📦 Đơn hàng của tôi</div>
+        <div style="padding:10px 12px;font-size:13px;color:#8a8578">👤 Thông tin tài khoản</div>
+        <div style="padding:10px 12px;font-size:13px;color:#8a8578">📍 Sổ địa chỉ</div>
+        <div style="padding:10px 12px;font-size:13px;color:#8a8578">♡ Sản phẩm yêu thích</div>
+        <div style="padding:10px 12px;font-size:13px;color:#8a8578">🎁 Ưu đãi của tôi</div>
+        <div style="padding:10px 12px;font-size:13px;color:#8a8578">⭐ Điểm tích lũy</div>
+        <div style="padding:10px 12px;font-size:13px;color:#8a8578;border-top:1.5px solid #b8b3a8;margin-top:6px">↪ Đăng xuất</div>
+      </div>
+
+      <!-- orders -->
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <span class="wf-note" style="position:absolute;right:24px;top:16px">lọc theo trạng thái đơn</span>
+        <div style="display:flex;gap:20px;font-size:13px;font-weight:600;border-bottom:1.5px solid #b8b3a8">
+          <span style="border-bottom:2px solid #2a2a2a;padding-bottom:10px">Tất cả</span>
+          <span style="color:#8a8578;padding-bottom:10px">Chờ xác nhận</span>
+          <span style="color:#8a8578;padding-bottom:10px">Đang giao</span>
+          <span style="color:#8a8578;padding-bottom:10px">Đã giao</span>
+          <span style="color:#8a8578;padding-bottom:10px">Đã hủy</span>
+        </div>
+        <sc-for list="{{ orders }}" as="o" hint-placeholder-count="3">
+          <div class="wf-box" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #b8b3a8;padding-bottom:10px">
+              <span style="font-size:12px;color:#8a8578">Mã đơn: <span style="color:#2a2a2a;font-weight:600">{{ o.id }}</span></span>
+              <span style="font-size:11px;font-weight:700;color:#fff;background:#b0492e;padding:3px 10px;border-radius:3px">{{ o.status }}</span>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center">
+              <div class="wf-ph" style="width:56px;height:70px;flex:none"></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="wf-line" style="width:60%"></div><span style="font-size:11px;color:#8a8578">{{ o.items }} sản phẩm</span></div>
+              <div style="text-align:right;display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;color:#8a8578">Tổng tiền</span><span style="font-weight:700;color:#b0492e">{{ o.total }}</span></div>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:flex-end">
+              <div class="wf-btn" style="width:120px;height:36px;font-size:11px">Xem chi tiết</div>
+              <div class="wf-btn" style="width:120px;height:36px;font-size:11px;background:#2a2a2a;color:#fff;border-color:#2a2a2a">Mua lại</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 8. KẾT QUẢ TÌM KIẾM ============ -->
+<div style="max-width:1200px;margin:60px auto 0;padding:0 40px">
+  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:6px">
+    <span style="font:700 13px ui-monospace,Menlo,monospace;background:#1a1a1a;color:#fff;padding:5px 11px;border-radius:6px">07</span><span class="wf-hand" style="font-size:34px;font-weight:700;color:#1a1a1a">Tìm kiếm</span>
+    <span style="font-family:ui-monospace,monospace;font-size:11px;color:#8a8578">search · gợi ý + kết quả</span>
+  </div>
+  <div class="wf-line" style="width:180px;height:3px;background:#b0492e;margin-bottom:28px"></div>
+
+  <div class="wf-box" style="padding:0;overflow:hidden">
+    <!-- header with expanded search -->
+    <div style="display:flex;align-items:center;gap:22px;padding:14px 24px;border-bottom:1.5px solid #b8b3a8">
+      <div class="wf-box" style="width:100px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:3px;font-size:13px">ROUTINE</div>
+      <div class="wf-box" style="flex:1;height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:13px;border-color:#2a2a2a">⌕ áo sơ mi <span style="color:#8a8578">✕</span></div>
+      <div style="display:flex;gap:14px;font-size:12px;font-weight:600">◔ ♡ 🛍</div>
+    </div>
+
+    <!-- search dropdown suggestions -->
+    <div style="padding:16px 24px;background:#f4f1ea;border-bottom:1.5px solid #b8b3a8;position:relative">
+      <span class="wf-note" style="position:absolute;right:24px;top:6px">gợi ý tức thời</span>
+      <div style="display:flex;gap:32px">
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <span style="font-size:11px;font-weight:700;color:#8a8578">TÌM KIẾM PHỔ BIẾN</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <div class="wf-box" style="padding:6px 12px;font-size:12px;background:#fff">áo sơ mi</div>
+            <div class="wf-box" style="padding:6px 12px;font-size:12px;background:#fff">quần jean</div>
+            <div class="wf-box" style="padding:6px 12px;font-size:12px;background:#fff">áo khoác</div>
+            <div class="wf-box" style="padding:6px 12px;font-size:12px;background:#fff">công sở</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px;flex:1">
+          <span style="font-size:11px;font-weight:700;color:#8a8578">SẢN PHẨM GỢI Ý</span>
+          <div style="display:flex;gap:12px">
+            <sc-for list="{{ suggest }}" as="s" hint-placeholder-count="4">
+              <div style="display:flex;gap:8px;align-items:center"><div class="wf-ph" style="width:36px;height:44px;background:#fff;flex:none"></div><div class="wf-line" style="width:70px"></div></div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- results header -->
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:20px 24px 12px">
+      <span style="font-size:14px">Tìm thấy <span style="font-weight:700">36 kết quả</span> cho "<span style="font-weight:700">áo sơ mi</span>"</span>
+      <div class="wf-box" style="width:160px;height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:12px">Liên quan nhất <span>▾</span></div>
+    </div>
+
+    <!-- results grid -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:8px 24px 32px">
+      <sc-for list="{{ grid }}" as="p" hint-placeholder-count="8">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="wf-ph" style="aspect-ratio:3/4;position:relative"><span style="position:absolute;top:8px;left:8px;background:#b0492e;color:#fff;font-family:'Archivo';font-size:9px;font-weight:700;padding:2px 6px;border-radius:2px">-{{ p.sale }}%</span></div>
+          <div class="wf-line" style="width:85%"></div>
+          <div style="font-weight:700;font-size:13px">{{ p.price }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+</div>
+<!-- ============ 6. ĐĂNG NHẬP / ĐĂNG KÝ ============ -->
+<div style="max-width:1200px;margin:60px auto 0;padding:0 40px">
+  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:6px">
+    <span style="font:700 13px ui-monospace,Menlo,monospace;background:#1a1a1a;color:#fff;padding:5px 11px;border-radius:6px">08</span><span class="wf-hand" style="font-size:34px;font-weight:700;color:#1a1a1a">Đăng nhập / Đăng ký</span>
+    <span style="font-family:ui-monospace,monospace;font-size:11px;color:#8a8578">auth · 2 tab, đăng nhập MXH</span>
+  </div>
+  <div class="wf-line" style="width:180px;height:3px;background:#b0492e;margin-bottom:28px"></div>
+
+  <div class="wf-box" style="padding:0;overflow:hidden;display:grid;grid-template-columns:1fr 440px">
+    <!-- brand side -->
+    <div class="wf-ph" style="min-height:520px;border:0;border-right:1.5px solid #b8b3a8">ẢNH THƯƠNG HIỆU<br>[ campaign visual ]</div>
+    <!-- form side -->
+    <div style="padding:40px 36px;display:flex;flex-direction:column;gap:22px;position:relative">
+      <div class="wf-box" style="width:110px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:3px;font-size:14px;align-self:center">ROUTINE</div>
+      <div style="display:flex;border-bottom:1.5px solid #b8b3a8;font-size:14px;font-weight:700">
+        <span style="flex:1;text-align:center;border-bottom:2px solid #2a2a2a;padding-bottom:12px">ĐĂNG NHẬP</span>
+        <span style="flex:1;text-align:center;color:#8a8578;padding-bottom:12px">ĐĂNG KÝ</span>
+      </div>
+      <span class="wf-note" style="position:absolute;right:24px;top:14px">tab chuyển đổi</span>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="wf-box" style="height:46px;display:flex;align-items:center;padding:0 14px;font-size:13px;color:#8a8578">Số điện thoại / Email</div>
+        <div class="wf-box" style="height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:13px;color:#8a8578">Mật khẩu <span>👁</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:#8a8578"><span>☑ Ghi nhớ đăng nhập</span><span style="color:#b0492e">Quên mật khẩu?</span></div>
+        <div class="wf-btn" style="height:48px;background:#2a2a2a;color:#fff;border-color:#2a2a2a">ĐĂNG NHẬP</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;color:#8a8578;font-size:12px"><span style="flex:1;height:1px;background:#b8b3a8"></span>hoặc<span style="flex:1;height:1px;background:#b8b3a8"></span></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="wf-box" style="height:46px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:600">f  Tiếp tục với Facebook</div>
+        <div class="wf-box" style="height:46px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:600">G  Tiếp tục với Google</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ============ 9. GIỎ HÀNG TRỐNG ============ -->
+<div style="max-width:1200px;margin:60px auto 0;padding:0 40px">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+    <span style="font:700 13px ui-monospace,Menlo,monospace;background:#1a1a1a;color:#fff;padding:5px 11px;border-radius:6px">09</span>
+    <span class="wf-hand" style="font-size:34px;font-weight:700;color:#1a1a1a">Giỏ hàng trống</span>
+    <span style="font-family:ui-monospace,monospace;font-size:11px;color:#8a8578">empty cart · gợi ý sản phẩm</span>
+  </div>
+  <div class="wf-line" style="width:180px;height:3px;background:#b0492e;margin-bottom:28px"></div>
+  <div class="wf-box" style="padding:0;overflow:hidden">
+    <div style="display:flex;align-items:center;gap:22px;padding:14px 24px;border-bottom:1.5px solid #b8b3a8">
+      <div class="wf-box" style="width:100px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:3px;font-size:13px">ROUTINE</div>
+      <div style="display:flex;gap:20px;font-size:12px;font-weight:600"><span>NAM</span><span>NỮ</span><span>VỀ ROUTINE</span><span>TEN11</span></div>
+      <div style="flex:1"></div>
+      <div class="wf-box" style="width:200px;height:30px;background:#f4f1ea;display:flex;align-items:center;padding:0 10px;color:#8a8578;font-size:12px">⌕ Tìm sản phẩm...</div>
+      <div style="display:flex;gap:14px;font-size:12px;font-weight:600">◔ ♡ 🛍</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:72px 24px 56px">
+      <div class="wf-box" style="width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px">🛍</div>
+      <div style="font-weight:700;font-size:22px;margin:24px 0 10px">Giỏ hàng của bạn đang trống</div>
+      <div style="font-size:13px;color:#8a8578;max-width:440px;line-height:1.6;margin-bottom:26px">Hãy khám phá bộ sưu tập mới nhất và thêm những món đồ bạn yêu thích vào giỏ hàng.</div>
+      <div class="wf-btn" style="width:220px;height:46px;background:#2a2a2a;color:#fff;border-color:#2a2a2a">TIẾP TỤC MUA SẮM</div>
+    </div>
+    <div style="padding:8px 24px 32px;border-top:1.5px solid #b8b3a8">
+      <span style="font-weight:700;font-size:15px;letter-spacing:.5px;display:block;margin:22px 0 16px">CÓ THỂ BẠN THÍCH</span>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px">
+        <sc-for list="{{ products }}" as="p" hint-placeholder-count="4">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="wf-ph" style="aspect-ratio:3/4;position:relative"><span style="position:absolute;top:8px;left:8px;background:#b0492e;color:#fff;font-family:'Archivo';font-size:9px;font-weight:700;padding:2px 6px;border-radius:2px">-{{ p.sale }}%</span></div>
+            <div class="wf-line" style="width:85%"></div>
+            <div style="font-weight:700;font-size:13px">{{ p.price }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 10. CHI TIẾT ĐƠN HÀNG ============ -->
+<div style="max-width:1200px;margin:60px auto 0;padding:0 40px">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+    <span style="font:700 13px ui-monospace,Menlo,monospace;background:#1a1a1a;color:#fff;padding:5px 11px;border-radius:6px">10</span>
+    <span class="wf-hand" style="font-size:34px;font-weight:700;color:#1a1a1a">Chi tiết đơn hàng</span>
+    <span style="font-family:ui-monospace,monospace;font-size:11px;color:#8a8578">order detail · tracker + tóm tắt</span>
+  </div>
+  <div class="wf-line" style="width:180px;height:3px;background:#b0492e;margin-bottom:28px"></div>
+  <div class="wf-box" style="padding:0;overflow:hidden">
+    <div style="display:flex;align-items:center;gap:22px;padding:14px 24px;border-bottom:1.5px solid #b8b3a8">
+      <div class="wf-box" style="width:100px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:3px;font-size:13px">ROUTINE</div>
+      <div style="display:flex;gap:20px;font-size:12px;font-weight:600"><span>NAM</span><span>NỮ</span><span>VỀ ROUTINE</span><span>TEN11</span></div>
+      <div style="flex:1"></div>
+      <div class="wf-box" style="width:200px;height:30px;background:#f4f1ea;display:flex;align-items:center;padding:0 10px;color:#8a8578;font-size:12px">⌕ Tìm sản phẩm...</div>
+      <div style="display:flex;gap:14px;font-size:12px;font-weight:600">◔ ♡ 🛍</div>
+    </div>
+    <div style="padding:14px 24px 0;font-size:12px;color:#8a8578">Trang chủ / Tài khoản / <span style="color:#2a2a2a;font-weight:600">Đơn #RT2406001</span></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 24px 18px">
+      <div><span style="font-weight:700;font-size:18px">Đơn hàng #RT2406001</span><div style="font-size:12px;color:#8a8578;margin-top:5px">Đặt ngày 28/06/2026 · Dự kiến giao 04/07/2026 · Giao hàng tiêu chuẩn</div></div>
+      <span style="font-size:12px;font-weight:700;color:#fff;background:#b0492e;padding:6px 14px;border-radius:4px">Đang giao</span>
+    </div>
+    <div style="padding:20px 40px 26px;border-top:1.5px solid #b8b3a8;border-bottom:1.5px solid #b8b3a8">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;position:relative;max-width:640px;margin:0 auto">
+        <div style="position:absolute;top:12px;left:60px;right:60px;height:2px;background:#d7d2c7"></div>
+        <div style="position:absolute;top:12px;left:60px;width:42%;height:2px;background:#b0492e"></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:9px;z-index:1"><span style="width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;background:#b0492e;color:#fff">✓</span><span style="font-size:11px;font-weight:700;color:#2a2a2a">Đã đặt</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:9px;z-index:1"><span style="width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;background:#b0492e;color:#fff">✓</span><span style="font-size:11px;font-weight:700;color:#2a2a2a">Xác nhận</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:9px;z-index:1"><span style="width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;background:#b0492e;color:#fff">●</span><span style="font-size:11px;font-weight:700;color:#2a2a2a">Đang giao</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:9px;z-index:1"><span style="width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;background:#fff;border:2px solid #cfc9bc;color:#c9c2b4">○</span><span style="font-size:11px;font-weight:500;color:#b3ac9f">Đã giao</span></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 340px;gap:24px;padding:24px">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <span style="font-weight:700;font-size:14px">SẢN PHẨM (3)</span>
+        <sc-for list="{{ cart }}" as="c" hint-placeholder-count="3">
+          <div class="wf-box" style="display:flex;gap:14px;padding:14px;align-items:center">
+            <div class="wf-ph" style="width:70px;height:88px;flex:none"></div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="wf-line" style="width:60%;height:12px"></div><div style="font-size:11px;color:#8a8578">Màu: Đen · Size: M · x1</div></div>
+            <span style="font-weight:700;font-size:14px">{{ c.price }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="wf-box" style="padding:16px;display:flex;flex-direction:column;gap:8px">
+          <span style="font-weight:700;font-size:13px">📍 ĐỊA CHỈ NHẬN HÀNG</span>
+          <div style="font-size:12px;font-weight:600">Nguyễn Minh · 0901 234 567</div>
+          <div style="font-size:12px;color:#8a8578;line-height:1.5">123 Trần Quang Khải, P. Tân Định, Quận 1, TP. Hồ Chí Minh</div>
+        </div>
+        <div class="wf-box" style="padding:16px;display:flex;flex-direction:column;gap:10px;background:#f4f1ea">
+          <span style="font-weight:700;font-size:13px">THANH TOÁN</span>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:#8a8578">Tạm tính</span><span>907.000đ</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:#8a8578">Giảm giá</span><span style="color:#b0492e">−90.000đ</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:#8a8578">Vận chuyển</span><span>Miễn phí</span></div>
+          <div style="display:flex;justify-content:space-between;font-weight:700;font-size:15px;border-top:1.5px solid #b8b3a8;padding-top:10px"><span>Tổng cộng</span><span style="color:#b0492e">817.000đ</span></div>
+          <div style="font-size:11px;color:#8a8578;margin-top:2px">💵 COD — Thanh toán khi nhận hàng</div>
+        </div>
+        <div style="display:flex;gap:10px">
+          <div class="wf-btn" style="flex:1;height:42px;font-size:12px">Liên hệ hỗ trợ</div>
+          <div class="wf-btn" style="flex:1;height:42px;font-size:12px;background:#2a2a2a;color:#fff;border-color:#2a2a2a">Mua lại</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 11. ĐÁNH GIÁ ============ -->
+<div style="max-width:1200px;margin:60px auto 0;padding:0 40px">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+    <span style="font:700 13px ui-monospace,Menlo,monospace;background:#1a1a1a;color:#fff;padding:5px 11px;border-radius:6px">11</span>
+    <span class="wf-hand" style="font-size:34px;font-weight:700;color:#1a1a1a">Đánh giá</span>
+    <span style="font-family:ui-monospace,monospace;font-size:11px;color:#8a8578">review · sao + ảnh + nhận xét</span>
+  </div>
+  <div class="wf-line" style="width:180px;height:3px;background:#b0492e;margin-bottom:28px"></div>
+  <div class="wf-box" style="padding:0;overflow:hidden">
+    <div style="display:flex;align-items:center;gap:22px;padding:14px 24px;border-bottom:1.5px solid #b8b3a8">
+      <div class="wf-box" style="width:100px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:3px;font-size:13px">ROUTINE</div>
+      <div style="display:flex;gap:20px;font-size:12px;font-weight:600"><span>NAM</span><span>NỮ</span><span>VỀ ROUTINE</span><span>TEN11</span></div>
+      <div style="flex:1"></div>
+      <div class="wf-box" style="width:200px;height:30px;background:#f4f1ea;display:flex;align-items:center;padding:0 10px;color:#8a8578;font-size:12px">⌕ Tìm sản phẩm...</div>
+      <div style="display:flex;gap:14px;font-size:12px;font-weight:600">◔ ♡ 🛍</div>
+    </div>
+    <div style="max-width:660px;margin:0 auto;padding:32px 24px 44px;display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;gap:14px;align-items:center;border-bottom:1.5px solid #b8b3a8;padding-bottom:20px">
+        <div class="wf-ph" style="width:60px;height:76px;flex:none"></div>
+        <div><div style="font-weight:700;font-size:14px">Sơ Mi Oxford Cotton Dài Tay</div><div style="font-size:12px;color:#8a8578;margin-top:5px">Xanh navy · Size M</div></div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-weight:700;font-size:14px;margin-bottom:12px">Bạn thấy sản phẩm thế nào?</div>
+        <div style="font-size:34px;letter-spacing:6px;color:#b0492e">★★★★<span style="color:#d7d2c7">★</span></div>
+        <div style="font-size:13px;font-weight:600;color:#b0492e;margin-top:8px">Hài lòng</div>
+      </div>
+      <div>
+        <div style="font-weight:700;font-size:13px;margin-bottom:12px">Thêm hình ảnh</div>
+        <div style="display:flex;gap:12px">
+          <div style="width:76px;height:76px;border:1.5px dashed #b8b3a8;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;color:#8a8578"><span style="font-size:22px">＋</span>Ảnh</div>
+          <div class="wf-ph" style="width:76px;height:76px">ảnh</div>
+          <div class="wf-ph" style="width:76px;height:76px">ảnh</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-weight:700;font-size:13px;margin-bottom:12px">Nhận xét của bạn</div>
+        <div class="wf-box" style="min-height:110px;padding:14px;font-size:12px;color:#8a8578;line-height:1.6">Chia sẻ cảm nhận về chất liệu, form dáng, kích cỡ...</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:9px;font-size:12px;color:#8a8578"><span style="width:16px;height:16px;background:#2a2a2a;border-radius:3px;display:inline-block"></span>Đánh giá ẩn danh</div>
+      <div class="wf-btn" style="height:48px;background:#2a2a2a;color:#fff;border-color:#2a2a2a">GỬI ĐÁNH GIÁ</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 12. YÊU THÍCH ============ -->
+<div style="max-width:1200px;margin:60px auto 0;padding:0 40px">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+    <span style="font:700 13px ui-monospace,Menlo,monospace;background:#1a1a1a;color:#fff;padding:5px 11px;border-radius:6px">12</span>
+    <span class="wf-hand" style="font-size:34px;font-weight:700;color:#1a1a1a">Yêu thích</span>
+    <span style="font-family:ui-monospace,monospace;font-size:11px;color:#8a8578">wishlist · sản phẩm đã lưu</span>
+  </div>
+  <div class="wf-line" style="width:180px;height:3px;background:#b0492e;margin-bottom:28px"></div>
+  <div class="wf-box" style="padding:0;overflow:hidden">
+    <div style="display:flex;align-items:center;gap:22px;padding:14px 24px;border-bottom:1.5px solid #b8b3a8">
+      <div class="wf-box" style="width:100px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:3px;font-size:13px">ROUTINE</div>
+      <div style="display:flex;gap:20px;font-size:12px;font-weight:600"><span>NAM</span><span>NỮ</span><span>VỀ ROUTINE</span><span>TEN11</span></div>
+      <div style="flex:1"></div>
+      <div class="wf-box" style="width:200px;height:30px;background:#f4f1ea;display:flex;align-items:center;padding:0 10px;color:#8a8578;font-size:12px">⌕ Tìm sản phẩm...</div>
+      <div style="display:flex;gap:14px;font-size:12px;font-weight:600">◔ ♡ 🛍</div>
+    </div>
+    <div style="padding:20px 24px 4px;font-weight:700;font-size:16px">Sản phẩm yêu thích (8)</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:16px 24px 32px">
+      <sc-for list="{{ products }}" as="p" hint-placeholder-count="8">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="wf-ph" style="aspect-ratio:3/4;position:relative">
+            <span style="position:absolute;top:8px;left:8px;background:#b0492e;color:#fff;font-family:'Archivo';font-size:9px;font-weight:700;padding:2px 6px;border-radius:2px">-{{ p.sale }}%</span>
+            <span style="position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:#b0492e;font-size:13px">♥</span>
+          </div>
+          <div class="wf-line" style="width:85%"></div>
+          <div style="display:flex;gap:8px;align-items:center"><span style="font-weight:700;font-size:13px">{{ p.price }}</span><span style="font-size:11px;color:#8a8578;text-decoration:line-through">{{ p.old }}</span></div>
+          <div class="wf-btn" style="height:34px;font-size:11px;background:#2a2a2a;color:#fff;border-color:#2a2a2a">🛍 Thêm vào giỏ</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <p class="wf-hand" style="font-size:16px;color:#8a8578;margin:22px 0 60px;line-height:1.6">
+    Bộ 12 wireframe web — đồng bộ số &amp; tên với bản mobile hi-fi: 01 Trang chủ · 02 Danh mục · 03 Chi tiết sản phẩm · 04 Giỏ hàng · 05 Thanh toán · 06 Tài khoản · 07 Tìm kiếm · 08 Đăng nhập/Đăng ký · 09 Giỏ hàng trống · 10 Chi tiết đơn hàng · 11 Đánh giá · 12 Yêu thích.
+  </p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const products = [
+      { sale: 30, price: "349K", old: "499K" },
+      { sale: 20, price: "279K", old: "349K" },
+      { sale: 50, price: "199K", old: "399K" },
+      { sale: 15, price: "425K", old: "499K" },
+      { sale: 40, price: "239K", old: "399K" },
+      { sale: 25, price: "299K", old: "399K" },
+      { sale: 30, price: "349K", old: "499K" },
+      { sale: 10, price: "459K", old: "509K" },
+    ];
+    const grid = Array.from({ length: 9 }, (_, i) => products[i % products.length]);
+    const cart = [
+      { price: "349.000đ" },
+      { price: "279.000đ" },
+      { price: "279.000đ" },
+    ];
+    const orders = [
+      { id: "RT2406001", status: "Đang giao", items: 3, total: "817.000đ" },
+      { id: "RT2405118", status: "Đã giao", items: 1, total: "349.000đ" },
+      { id: "RT2405042", status: "Đã giao", items: 2, total: "578.000đ" },
+    ];
+    const suggest = [0, 1, 2, 3];
+    return { products, grid, cart, orders, suggest };
+  }
+}
+</script>
+</body>
+</html>

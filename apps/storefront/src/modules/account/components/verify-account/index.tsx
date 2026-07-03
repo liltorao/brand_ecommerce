@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { Button } from "@modules/common/components/ui"
 import { confirmEmailVerification } from "@lib/data/customer"
+import { ROUTES } from "@lib/routes"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 type VerificationState = "verifying" | "success" | "error"
@@ -37,21 +38,21 @@ const VerifyAccount = () => {
       className="max-w-sm w-full flex flex-col items-center text-center gap-y-4"
       data-testid="verify-account-page"
     >
-      <h1 className="text-large-semi uppercase">Email verification</h1>
+      <h1 className="text-large-semi uppercase">Xác minh email</h1>
 
       {state === "verifying" && (
         <p className="text-base-regular text-ui-fg-base">
-          Verifying your email...
+          Đang xác minh email của bạn...
         </p>
       )}
 
       {state === "success" && (
         <>
           <p className="text-base-regular text-ui-fg-base">
-            Your email is verified. You can now sign in to your account.
+            Email của bạn đã được xác minh. Bạn có thể đăng nhập ngay bây giờ.
           </p>
-          <LocalizedClientLink href="/account">
-            <Button variant="primary">Go to sign in</Button>
+          <LocalizedClientLink href={ROUTES.account}>
+            <Button variant="primary">Đến trang đăng nhập</Button>
           </LocalizedClientLink>
         </>
       )}
@@ -59,11 +60,11 @@ const VerifyAccount = () => {
       {state === "error" && (
         <>
           <p className="text-base-regular text-ui-fg-base">
-            This verification link is invalid or has expired. Sign in to receive
-            a new verification email.
+            Liên kết xác minh không hợp lệ hoặc đã hết hạn. Đăng nhập để nhận
+            email xác minh mới.
           </p>
-          <LocalizedClientLink href="/account">
-            <Button variant="secondary">Go to sign in</Button>
+          <LocalizedClientLink href={ROUTES.account}>
+            <Button variant="secondary">Đến trang đăng nhập</Button>
           </LocalizedClientLink>
         </>
       )}

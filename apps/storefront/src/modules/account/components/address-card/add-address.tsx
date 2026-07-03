@@ -8,9 +8,11 @@ import { addCustomerAddress } from "@lib/data/customer"
 import useToggleState from "@lib/hooks/use-toggle-state"
 import { HttpTypes } from "@medusajs/types"
 import CountrySelect from "@modules/checkout/components/country-select"
+import ProvinceSelect from "@modules/checkout/components/province-select"
 import { SubmitButton } from "@modules/checkout/components/submit-button"
 import Input from "@modules/common/components/input"
 import Modal from "@modules/common/components/modal"
+import { VN_PHONE_PATTERN, VN_PHONE_TITLE } from "@lib/util/vn-provinces"
 
 const AddAddress = ({
   region,
@@ -51,84 +53,82 @@ const AddAddress = ({
         onClick={open}
         data-testid="add-address-button"
       >
-        <span className="text-base-semi">New address</span>
+        <span className="text-base-semi">Thêm địa chỉ mới</span>
         <Plus />
       </button>
 
       <Modal isOpen={state} close={close} data-testid="add-address-modal">
         <Modal.Title>
-          <Heading className="mb-2">Add address</Heading>
+          <Heading className="mb-2">Thêm địa chỉ</Heading>
         </Modal.Title>
         <form action={formAction}>
           <Modal.Body>
             <div className="flex flex-col gap-y-2">
               <div className="grid grid-cols-2 gap-x-2">
                 <Input
-                  label="First name"
-                  name="first_name"
-                  required
-                  autoComplete="given-name"
-                  data-testid="first-name-input"
-                />
-                <Input
-                  label="Last name"
+                  label="Họ"
                   name="last_name"
                   required
                   autoComplete="family-name"
                   data-testid="last-name-input"
                 />
+                <Input
+                  label="Tên"
+                  name="first_name"
+                  required
+                  autoComplete="given-name"
+                  data-testid="first-name-input"
+                />
               </div>
               <Input
-                label="Company"
+                label="Phường/Xã"
                 name="company"
                 autoComplete="organization"
                 data-testid="company-input"
               />
               <Input
-                label="Address"
+                label="Địa chỉ cụ thể"
                 name="address_1"
                 required
                 autoComplete="address-line1"
                 data-testid="address-1-input"
               />
-              <Input
-                label="Apartment, suite, etc."
-                name="address_2"
-                autoComplete="address-line2"
-                data-testid="address-2-input"
-              />
               <div className="grid grid-cols-[144px_1fr] gap-x-2">
                 <Input
-                  label="Postal code"
+                  label="Mã bưu điện"
                   name="postal_code"
                   required
                   autoComplete="postal-code"
                   data-testid="postal-code-input"
                 />
                 <Input
-                  label="City"
+                  label="Quận/Huyện"
                   name="city"
                   required
                   autoComplete="locality"
                   data-testid="city-input"
                 />
               </div>
-              <Input
-                label="Province / State"
+              <ProvinceSelect
                 name="province"
+                required
                 autoComplete="address-level1"
                 data-testid="state-input"
               />
               <CountrySelect
                 region={region}
                 name="country_code"
+                placeholder="Quốc gia"
                 required
                 autoComplete="country"
                 data-testid="country-select"
               />
               <Input
-                label="Phone"
+                label="Số điện thoại"
                 name="phone"
+                type="tel"
+                pattern={VN_PHONE_PATTERN}
+                title={VN_PHONE_TITLE}
                 autoComplete="phone"
                 data-testid="phone-input"
               />
@@ -151,9 +151,9 @@ const AddAddress = ({
                 className="h-10"
                 data-testid="cancel-button"
               >
-                Cancel
+                Huỷ
               </Button>
-              <SubmitButton data-testid="save-button">Save</SubmitButton>
+              <SubmitButton data-testid="save-button">Lưu</SubmitButton>
             </div>
           </Modal.Footer>
         </form>

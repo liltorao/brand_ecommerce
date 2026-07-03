@@ -1,5 +1,6 @@
 import { listCategories } from "@lib/data/categories";
 import { listCollections } from "@lib/data/collections";
+import { ROUTES } from "@lib/routes"
 import { Text, clx } from "@modules/common/components/ui";
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link";
@@ -12,24 +13,24 @@ export default async function Footer() {
   const productCategories = await listCategories();
 
   return (
-    <footer className="border-t border-slate-200 bg-slate-50 w-full mt-24">
+    <footer className="border-t border-ink-line bg-ink-surface w-full mt-24">
       <div className="content-container flex flex-col w-full">
         <div className="flex flex-col gap-y-10 xsmall:flex-row items-start justify-between py-20">
           <div className="max-w-[250px]">
             <LocalizedClientLink
               href="/"
-              className="text-xl font-black text-slate-900 tracking-tight hover:opacity-80 transition-opacity uppercase mb-4 block"
+              className="font-display text-xl font-extrabold text-ink uppercase tracking-[0.15em] hover:opacity-80 transition-opacity mb-4 block"
             >
-              MEDUSA <span className="text-blue-600">STORE</span>
+              ROUTINE
             </LocalizedClientLink>
-            <p className="text-sm text-slate-500 mt-4 leading-relaxed">
-              Trải nghiệm mua sắm đẳng cấp với các sản phẩm độc quyền từ Medusa. Thiết kế hiện đại, tối ưu trải nghiệm người dùng.
+            <p className="text-sm text-ink-muted mt-4 leading-relaxed">
+              Thời trang nam nữ hiện đại. Chất liệu tốt, phom dáng chuẩn, trải nghiệm mua sắm mượt mà.
             </p>
           </div>
           <div className="text-sm gap-10 md:gap-x-20 grid grid-cols-2 sm:grid-cols-3">
             {productCategories && productCategories?.length > 0 && (
               <div className="flex flex-col gap-y-4">
-                <span className="font-bold text-slate-900 tracking-wide uppercase text-xs">
+                <span className="font-bold text-ink tracking-wide uppercase text-xs">
                   Danh Mục
                 </span>
                 <ul
@@ -50,15 +51,15 @@ export default async function Footer() {
 
                     return (
                       <li
-                        className="flex flex-col gap-2 text-slate-500"
+                        className="flex flex-col gap-2 text-ink-muted"
                         key={c.id}
                       >
                         <LocalizedClientLink
                           className={clx(
-                            "hover:text-blue-600 transition-colors",
-                            children && "font-semibold text-slate-700"
+                            "hover:text-brand transition-colors",
+                            children && "font-semibold text-ink"
                           )}
-                          href={`/categories/${c.handle}`}
+                          href={ROUTES.category(c.handle)}
                           data-testid="category-link"
                         >
                           {c.name}
@@ -69,8 +70,8 @@ export default async function Footer() {
                               children.map((child) => (
                                 <li key={child.id}>
                                   <LocalizedClientLink
-                                    className="hover:text-blue-600 transition-colors"
-                                    href={`/categories/${child.handle}`}
+                                    className="hover:text-brand transition-colors"
+                                    href={ROUTES.category(child.handle)}
                                     data-testid="category-link"
                                   >
                                     {child.name}
@@ -87,12 +88,12 @@ export default async function Footer() {
             )}
             {collections && collections.length > 0 && (
               <div className="flex flex-col gap-y-4">
-                <span className="font-bold text-slate-900 tracking-wide uppercase text-xs">
+                <span className="font-bold text-ink tracking-wide uppercase text-xs">
                   Bộ Sưu Tập
                 </span>
                 <ul
                   className={clx(
-                    "flex flex-col gap-y-3 text-slate-500",
+                    "flex flex-col gap-y-3 text-ink-muted",
                     {
                       "grid grid-cols-2 gap-x-4": (collections?.length || 0) > 3,
                     }
@@ -101,8 +102,8 @@ export default async function Footer() {
                   {collections?.slice(0, 6).map((c) => (
                     <li key={c.id}>
                       <LocalizedClientLink
-                        className="hover:text-blue-600 transition-colors"
-                        href={`/collections/${c.handle}`}
+                        className="hover:text-brand transition-colors"
+                        href={ROUTES.collection(c.handle)}
                       >
                         {c.title}
                       </LocalizedClientLink>
@@ -112,14 +113,14 @@ export default async function Footer() {
               </div>
             )}
             <div className="flex flex-col gap-y-4">
-              <span className="font-bold text-slate-900 tracking-wide uppercase text-xs">Liên Kết</span>
-              <ul className="flex flex-col gap-y-3 text-slate-500">
+              <span className="font-bold text-ink tracking-wide uppercase text-xs">Liên Kết</span>
+              <ul className="flex flex-col gap-y-3 text-ink-muted">
                 <li>
                   <a
                     href="https://github.com/medusajs"
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-blue-600 transition-colors"
+                    className="hover:text-brand transition-colors"
                   >
                     GitHub
                   </a>
@@ -129,7 +130,7 @@ export default async function Footer() {
                     href="https://docs.medusajs.com"
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-blue-600 transition-colors"
+                    className="hover:text-brand transition-colors"
                   >
                     Tài Liệu Hướng Dẫn
                   </a>
@@ -139,7 +140,7 @@ export default async function Footer() {
                     href="https://github.com/medusajs/dtc-starter"
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-blue-600 transition-colors"
+                    className="hover:text-brand transition-colors"
                   >
                     Mã Nguồn
                   </a>
@@ -148,7 +149,7 @@ export default async function Footer() {
             </div>
           </div>
         </div>
-        <div className="flex flex-col small:flex-row w-full mb-10 pt-8 border-t border-slate-200 justify-between items-center text-slate-500 gap-y-4">
+        <div className="flex flex-col small:flex-row w-full mb-10 pt-8 border-t border-ink-line justify-between items-center text-ink-muted gap-y-4">
           <Text className="text-xs">
             © {new Date().getFullYear()} Medusa Store. All rights reserved.
           </Text>

@@ -1,37 +1,48 @@
 import { HttpTypes } from "@medusajs/types"
-import { Heading, Text } from "@modules/common/components/ui"
-import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import RatingStars from "@modules/products/components/reviews-section/rating-stars"
 
 type ProductInfoProps = {
   product: HttpTypes.StoreProduct
+  averageRating?: number
+  reviewCount?: number
 }
 
-const ProductInfo = ({ product }: ProductInfoProps) => {
-  return (
-    <div id="product-info">
-      <div className="flex flex-col gap-y-4 lg:max-w-[500px] mx-auto">
-        {product.collection && (
-          <LocalizedClientLink
-            href={`/collections/${product.collection.handle}`}
-            className="text-medium text-ui-fg-muted hover:text-ui-fg-subtle"
-          >
-            {product.collection.title}
-          </LocalizedClientLink>
-        )}
-        <Heading
-          level="h2"
-          className="text-3xl leading-10 text-ui-fg-base"
-          data-testid="product-title"
-        >
-          {product.title}
-        </Heading>
+// PDP header block (design_handoff wireframe screen 03): eyebrow
+// (category) → product name → rating row. Price/swatch/size/CTA live in
+// ProductActions (needs live pricing + client state); this block is pure
+// server-rendered content for SEO/CLS.
+const ProductInfo = ({
+  product,
+  averageRating = 0,
+  reviewCount = 0,
+}: ProductInfoProps) => {
+  const eyebrow = (product.categories ?? [])
+    .map((c) => c.name)
+    .join(" · ")
+    .toUpperCase()
 
-        <Text
-          className="text-medium text-ui-fg-subtle whitespace-pre-line"
-          data-testid="product-description"
-        >
-          {product.description}
-        </Text>
+  return (
+    <div id="product-info" className="flex flex-col gap-y-3">
+      {eyebrow && (
+        <span className="text-xs font-bold uppercase tracking-[0.15em] text-muted">
+          {eyebrow}
+        </span>
+      )}
+
+      <h1
+        className="font-display text-2xl small:text-3xl font-extrabold tracking-tight text-ink"
+        data-testid="product-title"
+      >
+        {product.title}
+      </h1>
+
+      <div className="flex items-center gap-2 text-xs text-muted">
+        <RatingStars rating={averageRating} size={14} />
+        <span data-testid="product-rating">
+          {reviewCount > 0
+            ? `${averageRating.toFixed(1)} · ${reviewCount} đánh giá`
+            : "Chưa có đánh giá"}
+        </span>
       </div>
     </div>
   )

@@ -8,11 +8,13 @@ import useToggleState from "@lib/hooks/use-toggle-state"
 import { PencilSquare as Edit, Trash } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
 import CountrySelect from "@modules/checkout/components/country-select"
+import ProvinceSelect from "@modules/checkout/components/province-select"
 import { SubmitButton } from "@modules/checkout/components/submit-button"
 import Input from "@modules/common/components/input"
 import Modal from "@modules/common/components/modal"
 import { Button, Heading, Text, clx } from "@modules/common/components/ui"
 import Spinner from "@modules/common/icons/spinner"
+import { VN_PHONE_PATTERN, VN_PHONE_TITLE } from "@lib/util/vn-provinces"
 import React, { useActionState, useEffect, useState } from "react"
 
 type EditAddressProps = {
@@ -106,7 +108,7 @@ const EditAddress: React.FC<EditAddressProps> = ({
             data-testid="address-edit-button"
           >
             <Edit />
-            Edit
+            Sửa
           </button>
           <button
             className="text-small-regular text-ui-fg-base flex items-center gap-x-2"
@@ -114,14 +116,14 @@ const EditAddress: React.FC<EditAddressProps> = ({
             data-testid="address-delete-button"
           >
             {removing ? <Spinner /> : <Trash />}
-            Remove
+            Xoá
           </button>
         </div>
       </div>
 
       <Modal isOpen={state} close={close} data-testid="edit-address-modal">
         <Modal.Title>
-          <Heading className="mb-2">Edit address</Heading>
+          <Heading className="mb-2">Sửa địa chỉ</Heading>
         </Modal.Title>
         <form action={formAction}>
           <input type="hidden" name="addressId" value={address.id} />
@@ -129,47 +131,40 @@ const EditAddress: React.FC<EditAddressProps> = ({
             <div className="grid grid-cols-1 gap-y-2">
               <div className="grid grid-cols-2 gap-x-2">
                 <Input
-                  label="First name"
-                  name="first_name"
-                  required
-                  autoComplete="given-name"
-                  defaultValue={address.first_name || undefined}
-                  data-testid="first-name-input"
-                />
-                <Input
-                  label="Last name"
+                  label="Họ"
                   name="last_name"
                   required
                   autoComplete="family-name"
                   defaultValue={address.last_name || undefined}
                   data-testid="last-name-input"
                 />
+                <Input
+                  label="Tên"
+                  name="first_name"
+                  required
+                  autoComplete="given-name"
+                  defaultValue={address.first_name || undefined}
+                  data-testid="first-name-input"
+                />
               </div>
               <Input
-                label="Company"
+                label="Phường/Xã"
                 name="company"
                 autoComplete="organization"
                 defaultValue={address.company || undefined}
                 data-testid="company-input"
               />
               <Input
-                label="Address"
+                label="Địa chỉ cụ thể"
                 name="address_1"
                 required
                 autoComplete="address-line1"
                 defaultValue={address.address_1 || undefined}
                 data-testid="address-1-input"
               />
-              <Input
-                label="Apartment, suite, etc."
-                name="address_2"
-                autoComplete="address-line2"
-                defaultValue={address.address_2 || undefined}
-                data-testid="address-2-input"
-              />
               <div className="grid grid-cols-[144px_1fr] gap-x-2">
                 <Input
-                  label="Postal code"
+                  label="Mã bưu điện"
                   name="postal_code"
                   required
                   autoComplete="postal-code"
@@ -177,7 +172,7 @@ const EditAddress: React.FC<EditAddressProps> = ({
                   data-testid="postal-code-input"
                 />
                 <Input
-                  label="City"
+                  label="Quận/Huyện"
                   name="city"
                   required
                   autoComplete="locality"
@@ -185,9 +180,9 @@ const EditAddress: React.FC<EditAddressProps> = ({
                   data-testid="city-input"
                 />
               </div>
-              <Input
-                label="Province / State"
+              <ProvinceSelect
                 name="province"
+                required
                 autoComplete="address-level1"
                 defaultValue={address.province || undefined}
                 data-testid="state-input"
@@ -195,14 +190,18 @@ const EditAddress: React.FC<EditAddressProps> = ({
               <CountrySelect
                 name="country_code"
                 region={region}
+                placeholder="Quốc gia"
                 required
                 autoComplete="country"
                 defaultValue={address.country_code || undefined}
                 data-testid="country-select"
               />
               <Input
-                label="Phone"
+                label="Số điện thoại"
                 name="phone"
+                type="tel"
+                pattern={VN_PHONE_PATTERN}
+                title={VN_PHONE_TITLE}
                 autoComplete="phone"
                 defaultValue={address.phone || undefined}
                 data-testid="phone-input"
@@ -223,9 +222,9 @@ const EditAddress: React.FC<EditAddressProps> = ({
                 className="h-10"
                 data-testid="cancel-button"
               >
-                Cancel
+                Huỷ
               </Button>
-              <SubmitButton data-testid="save-button">Save</SubmitButton>
+              <SubmitButton data-testid="save-button">Lưu</SubmitButton>
             </div>
           </Modal.Footer>
         </form>

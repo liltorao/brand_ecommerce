@@ -87,12 +87,19 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     notFound()
   }
 
+  const description =
+    product.description?.slice(0, 160) || `${product.title} — Routine.`
+
   return {
-    title: `${product.title} | Medusa Store`,
-    description: `${product.title}`,
+    title: `${product.title} | Routine`,
+    description,
+    alternates: {
+      canonical: `/${params.countryCode}/products/${product.handle}`,
+    },
     openGraph: {
-      title: `${product.title} | Medusa Store`,
-      description: `${product.title}`,
+      type: "website",
+      title: `${product.title} | Routine`,
+      description,
       images: product.thumbnail ? [product.thumbnail] : [],
     },
   }
@@ -111,7 +118,15 @@ export default async function ProductPage(props: Props) {
 
   const pricedProduct = await listProducts({
     countryCode: params.countryCode,
-    queryParams: { handle: params.handle },
+    queryParams: {
+      handle: params.handle,
+      // Extend the default product fields with categories (PDP eyebrow/
+      // breadcrumb) without touching the shared `listProducts` default —
+      // avoids colliding with the PLP/filter work landing in
+      // `lib/data/products.ts` in parallel.
+      fields:
+        "*images,*variants.calculated_price,+variants.inventory_quantity,*variants.images,+metadata,+tags,*categories",
+    },
   }).then(({ response }) => response.products[0])
 
   const images = getImagesForVariant(pricedProduct, selectedVariantId)

@@ -42,8 +42,7 @@ export default function TransferRequestForm() {
             <Input className="w-full" name="order_id" placeholder="Order ID" />
             <SubmitButton
               variant="secondary"
-              size="small"
-              className="w-fit whitespace-nowrap self-end"
+              className="!h-9 w-fit whitespace-nowrap self-end !px-4 !text-xs"
             >
               Request transfer
             </SubmitButton>

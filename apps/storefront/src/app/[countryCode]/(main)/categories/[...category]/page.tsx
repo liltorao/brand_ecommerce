@@ -12,6 +12,11 @@ type Props = {
   searchParams: Promise<{
     sortBy?: SortOptions
     page?: string
+    size?: string
+    color?: string
+    minPrice?: string
+    maxPrice?: string
+    cols?: string
   }>
 }
 
@@ -47,16 +52,20 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   try {
     const productCategory = await getCategoryByHandle(params.category)
 
-    const title = productCategory.name + " | Medusa Store"
-
-    const description = productCategory.description ?? `${title} category.`
+    const title = `${productCategory.name} | Routine`
+    const description =
+      productCategory.description ??
+      `Danh mục ${productCategory.name} tại Routine.`
 
     return {
-      title: `${title} | Medusa Store`,
+      title,
       description,
       alternates: {
-        canonical: `${params.category.join("/")}`,
+        canonical: `/${params.countryCode}/categories/${params.category.join(
+          "/"
+        )}`,
       },
+      openGraph: { title, description, type: "website" },
     }
   } catch {
     notFound()
@@ -66,7 +75,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function CategoryPage(props: Props) {
   const searchParams = await props.searchParams
   const params = await props.params
-  const { sortBy, page } = searchParams
+  const { sortBy, page, size, color, minPrice, maxPrice, cols } = searchParams
 
   const productCategory = await getCategoryByHandle(params.category)
 
@@ -79,6 +88,11 @@ export default async function CategoryPage(props: Props) {
       category={productCategory}
       sortBy={sortBy}
       page={page}
+      size={size}
+      color={color}
+      minPrice={minPrice}
+      maxPrice={maxPrice}
+      cols={cols}
       countryCode={params.countryCode}
     />
   )

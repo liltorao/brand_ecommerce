@@ -2,16 +2,22 @@
 
 import { addToCart } from "@lib/data/cart"
 import { useIntersection } from "@lib/hooks/use-in-view"
+import { getProductPrice } from "@lib/util/get-product-price"
 import { HttpTypes } from "@medusajs/types"
-import { Button } from "@modules/common/components/ui"
-import Divider from "@modules/common/components/divider"
-import OptionSelect from "@modules/products/components/product-actions/option-select"
+import { toast } from "@medusajs/ui"
+import { clx } from "@modules/common/components/ui"
+import SizeGuide from "@modules/products/components/size-guide"
+import { VariantPrice } from "types/global"
 import { isEqual } from "lodash"
-import { useParams, usePathname, useSearchParams } from "next/navigation"
+import {
+  useParams,
+  usePathname,
+  useRouter,
+  useSearchParams,
+} from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
-import ProductPrice from "../product-price"
 import MobileActions from "./mobile-actions"
-import { useRouter } from "next/navigation"
+import OptionSelect from "./option-select"
 
 type ProductActionsProps = {
   product: HttpTypes.StoreProduct
@@ -28,6 +34,49 @@ const optionsAsKeymap = (
   }, {})
 }
 
+const isVariantInStock = (variant: HttpTypes.StoreProductVariant): boolean => {
+  if (!variant.manage_inventory) return true
+  if (variant.allow_backorder) return true
+  return (variant.inventory_quantity ?? 0) > 0
+}
+
+// Price block — intentionally not reusing `../product-price` (out of this
+// phase's file ownership); the Routine PDP wants a larger accent price +
+// strike + sale tag than that shared preview-card component renders.
+const PriceBlock = ({ price }: { price: VariantPrice | null }) => {
+  if (!price) {
+    return <div className="h-9 w-40 rounded bg-surface animate-pulse" />
+  }
+
+  const isSale = price.price_type === "sale"
+
+  return (
+    <div className="flex items-baseline gap-3 flex-wrap">
+      <span
+        className={clx(
+          "font-display text-[26px] font-extrabold tracking-tight",
+          isSale ? "text-accent" : "text-ink"
+        )}
+        data-testid="product-price"
+        data-value={price.calculated_price_number}
+      >
+        {price.calculated_price}
+      </span>
+      {isSale && (
+        <>
+          <span
+            className="text-sm text-muted line-through"
+            data-testid="original-product-price"
+          >
+            {price.original_price}
+          </span>
+          <span className="badge-sale">-{price.percentage_diff}%</span>
+        </>
+      )}
+    </div>
+  )
+}
+
 export default function ProductActions({
   product,
   disabled,
@@ -37,7 +86,10 @@ export default function ProductActions({
   const searchParams = useSearchParams()
 
   const [options, setOptions] = useState<Record<string, string | undefined>>({})
+  const [quantity, setQuantity] = useState(1)
   const [isAdding, setIsAdding] = useState(false)
+  const [isBuyingNow, setIsBuyingNow] = useState(false)
+  const [actionError, setActionError] = useState<string | null>(null)
   const countryCode = useParams().countryCode as string
 
   // If there is only 1 variant, preselect the options
@@ -59,15 +111,14 @@ export default function ProductActions({
     })
   }, [product.variants, options])
 
-  // update the options when a variant is selected
   const setOptionValue = (optionId: string, value: string) => {
+    setActionError(null)
     setOptions((prev) => ({
       ...prev,
       [optionId]: value,
     }))
   }
 
-  //check if the selected options produce a valid variant
   const isValidVariant = useMemo(() => {
     return product.variants?.some((v) => {
       const variantOptions = optionsAsKeymap(v.options)
@@ -90,108 +141,220 @@ export default function ProductActions({
     }
 
     router.replace(pathname + "?" + params.toString())
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedVariant, isValidVariant])
 
-  // check if the selected variant is in stock
   const inStock = useMemo(() => {
-    // If we don't manage inventory, we can always add to cart
-    if (selectedVariant && !selectedVariant.manage_inventory) {
-      return true
-    }
-
-    // If we allow back orders on the variant, we can add to cart
-    if (selectedVariant?.allow_backorder) {
-      return true
-    }
-
-    // If there is inventory available, we can add to cart
-    if (
-      selectedVariant?.manage_inventory &&
-      (selectedVariant?.inventory_quantity || 0) > 0
-    ) {
-      return true
-    }
-
-    // Otherwise, we can't add to cart
-    return false
+    if (!selectedVariant) return false
+    return isVariantInStock(selectedVariant)
   }, [selectedVariant])
 
-  const actionsRef = useRef<HTMLDivElement>(null)
+  // Reset quantity if it exceeds newly-selected variant's stock.
+  useEffect(() => {
+    if (selectedVariant?.manage_inventory && !selectedVariant.allow_backorder) {
+      const max = selectedVariant.inventory_quantity ?? 0
+      setQuantity((q) => Math.min(Math.max(q, 1), Math.max(max, 1)))
+    }
+  }, [selectedVariant])
 
-  const inView = useIntersection(actionsRef, "0px")
+  // Is a given value for `optionId` sold out, considering the options
+  // already chosen for every *other* option (partial-match across variants).
+  const isValueDisabled = (optionId: string, value: string): boolean => {
+    const candidate = { ...options, [optionId]: value }
 
-  // add the selected variant to the cart
-  const handleAddToCart = async () => {
-    if (!selectedVariant?.id) return null
-
-    setIsAdding(true)
-
-    await addToCart({
-      variantId: selectedVariant.id,
-      quantity: 1,
-      countryCode,
+    const matchingVariants = (product.variants ?? []).filter((v) => {
+      const variantOptions = optionsAsKeymap(v.options) ?? {}
+      return Object.entries(candidate).every(
+        ([key, val]) => !val || variantOptions[key] === val
+      )
     })
 
-    setIsAdding(false)
+    if (!matchingVariants.length) {
+      return false
+    }
+
+    return !matchingVariants.some(isVariantInStock)
   }
+
+  const actionsRef = useRef<HTMLDivElement>(null)
+  const inView = useIntersection(actionsRef, "0px")
+
+  const maxQuantity =
+    selectedVariant?.manage_inventory && !selectedVariant.allow_backorder
+      ? Math.max(selectedVariant.inventory_quantity ?? 0, 1)
+      : 99
+
+  const canPurchase =
+    inStock && !!selectedVariant && !disabled && !!isValidVariant
+
+  const handleAddToCart = async () => {
+    if (!selectedVariant?.id) return
+
+    setActionError(null)
+    setIsAdding(true)
+
+    try {
+      await addToCart({
+        variantId: selectedVariant.id,
+        quantity,
+        countryCode,
+      })
+      toast.success("Đã thêm vào giỏ hàng", {
+        description: `${product.title}${
+          selectedVariant.title ? ` · ${selectedVariant.title}` : ""
+        }`,
+      })
+    } catch (error) {
+      setActionError(
+        error instanceof Error
+          ? error.message
+          : "Không thể thêm sản phẩm vào giỏ. Vui lòng thử lại."
+      )
+    } finally {
+      setIsAdding(false)
+    }
+  }
+
+  const handleBuyNow = async () => {
+    if (!selectedVariant?.id) return
+
+    setActionError(null)
+    setIsBuyingNow(true)
+
+    try {
+      await addToCart({
+        variantId: selectedVariant.id,
+        quantity,
+        countryCode,
+      })
+      router.push(`/${countryCode}/checkout?step=address`)
+    } catch (error) {
+      setActionError(
+        error instanceof Error
+          ? error.message
+          : "Không thể mua ngay. Vui lòng thử lại."
+      )
+      setIsBuyingNow(false)
+    }
+  }
+
+  const price = getProductPrice({
+    product,
+    variantId: selectedVariant?.id,
+  })
+  const selectedPrice = selectedVariant
+    ? price.variantPrice
+    : price.cheapestPrice
+
+  const isMultiVariant = (product.variants?.length ?? 0) > 1
 
   return (
     <>
-      <div className="flex flex-col gap-y-2" ref={actionsRef}>
+      <div className="flex flex-col gap-y-5" ref={actionsRef}>
+        <PriceBlock price={selectedPrice} />
+
+        {isMultiVariant && (
+          <div className="flex flex-col gap-y-5">
+            {(product.options || []).map((option) => (
+              <OptionSelect
+                key={option.id}
+                option={option}
+                current={options[option.id]}
+                updateOption={setOptionValue}
+                title={option.title ?? ""}
+                disabled={!!disabled || isAdding || isBuyingNow}
+                isValueDisabled={(value) => isValueDisabled(option.id, value)}
+                data-testid="product-options"
+              />
+            ))}
+          </div>
+        )}
+
         <div>
-          {(product.variants?.length ?? 0) > 1 && (
-            <div className="flex flex-col gap-y-4">
-              {(product.options || []).map((option) => {
-                return (
-                  <div key={option.id}>
-                    <OptionSelect
-                      option={option}
-                      current={options[option.id]}
-                      updateOption={setOptionValue}
-                      title={option.title ?? ""}
-                      data-testid="product-options"
-                      disabled={!!disabled || isAdding}
-                    />
-                  </div>
-                )
-              })}
-              <Divider />
-            </div>
-          )}
+          <SizeGuide product={product} />
         </div>
 
-        <ProductPrice product={product} variant={selectedVariant} />
+        <div className="flex items-center gap-3">
+          <div className="flex items-center justify-between h-[52px] w-[120px] shrink-0 rounded-[12px] border border-line-strong px-3">
+            <button
+              type="button"
+              onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+              disabled={quantity <= 1}
+              aria-label="Giảm số lượng"
+              className="text-lg text-ink disabled:text-faint disabled:cursor-not-allowed"
+            >
+              −
+            </button>
+            <span
+              className="text-sm font-semibold text-ink"
+              data-testid="quantity"
+            >
+              {quantity}
+            </span>
+            <button
+              type="button"
+              onClick={() => setQuantity((q) => Math.min(maxQuantity, q + 1))}
+              disabled={quantity >= maxQuantity}
+              aria-label="Tăng số lượng"
+              className="text-lg text-ink disabled:text-faint disabled:cursor-not-allowed"
+            >
+              +
+            </button>
+          </div>
 
-        <Button
-          onClick={handleAddToCart}
-          disabled={
-            !inStock ||
-            !selectedVariant ||
-            !!disabled ||
-            isAdding ||
-            !isValidVariant
-          }
-          variant="primary"
-          className="w-full h-10"
-          isLoading={isAdding}
-          data-testid="add-product-button"
+          <button
+            type="button"
+            onClick={handleAddToCart}
+            disabled={!canPurchase || isAdding || isBuyingNow}
+            className="btn-primary flex-1 disabled:opacity-40 disabled:pointer-events-none"
+            data-testid="add-product-button"
+          >
+            {isAdding
+              ? "Đang thêm…"
+              : !selectedVariant
+              ? "Chọn phân loại"
+              : !inStock
+              ? "Hết hàng"
+              : "Thêm vào giỏ"}
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleBuyNow}
+          disabled={!canPurchase || isAdding || isBuyingNow}
+          className="inline-flex items-center justify-center w-full h-[52px] rounded-[12px] bg-accent text-white text-sm font-semibold tracking-wide hover:bg-accent-600 active:scale-[0.98] transition-all duration-200 disabled:opacity-40 disabled:pointer-events-none"
+          data-testid="buy-now-button"
         >
-          {!selectedVariant && !options
-            ? "Select variant"
-            : !inStock || !isValidVariant
-            ? "Out of stock"
-            : "Add to cart"}
-        </Button>
+          {isBuyingNow ? "Đang xử lý…" : "Mua ngay"}
+        </button>
+
+        {actionError && (
+          <p className="text-xs text-accent" role="alert">
+            {actionError}
+          </p>
+        )}
+
+        <div className="flex flex-col gap-2 border-t border-line pt-4 text-xs text-muted">
+          <span className="flex items-center gap-2">
+            🚚 Freeship đơn từ 500K
+          </span>
+          <span className="flex items-center gap-2">
+            ↩ Đổi trả trong 30 ngày
+          </span>
+        </div>
+
         <MobileActions
           product={product}
           variant={selectedVariant}
           options={options}
           updateOptions={setOptionValue}
+          isValueDisabled={isValueDisabled}
           inStock={inStock}
           handleAddToCart={handleAddToCart}
           isAdding={isAdding}
           show={!inView}
-          optionsDisabled={!!disabled || isAdding}
+          optionsDisabled={!!disabled || isAdding || isBuyingNow}
         />
       </div>
     </>

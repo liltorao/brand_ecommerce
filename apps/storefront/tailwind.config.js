@@ -33,6 +33,48 @@ module.exports = {
           80: "#1F2937",
           90: "#111827",
         },
+        // Routine design system tokens (design_handoff_routine_ecommerce/README.md).
+        // ink=near-black text/CTA, paper=white, accent=#b23a2e. `brand` kept as an
+        // alias of accent for back-compat with earlier components. Use these
+        // instead of ad-hoc slate-*/blue-* (see CLAUDE.md + docs/code-standards §3.8).
+        paper: {
+          DEFAULT: "#ffffff", // main background
+          warm: "#faf8f4", // secondary bg (cart/checkout/account)
+          deep: "#f2efe9", // alias of surface (deeper panel)
+        },
+        surface: "#f2efe9", // chips, input, image placeholder
+        line: {
+          DEFAULT: "#eee7db", // hairline / divider
+          strong: "#e0dacd", // input border
+        },
+        muted: {
+          DEFAULT: "#8a8578", // secondary text
+          soft: "#9a948a",
+        },
+        faint: {
+          DEFAULT: "#b3ac9f", // placeholder, empty star, chevron
+          soft: "#c9c2b4",
+        },
+        accent: {
+          DEFAULT: "#b23a2e", // sale, emphasis CTA, stars, progress (tweakable)
+          600: "#8f2e24",
+        },
+        gold: "#e8c65a", // tier badge
+        brand: {
+          DEFAULT: "#b23a2e", // alias → accent (back-compat)
+          50: "#fbeeec",
+          100: "#f4d5d0",
+          500: "#b23a2e",
+          600: "#8f2e24",
+          700: "#6e231c",
+        },
+        ink: {
+          DEFAULT: "#141414", // primary text / near-black / primary CTA
+          muted: "#8a8578", // secondary text
+          subtle: "#9a948a", // tertiary / captions
+          line: "#eee7db", // hairline borders (alias of line)
+          surface: "#f2efe9", // subtle panel background (alias of surface)
+        },
       },
       borderRadius: {
         none: "0px",
@@ -58,14 +100,20 @@ module.exports = {
         "3xl": "2rem",
       },
       fontFamily: {
+        // Routine: Archivo (body/UI) + Bricolage Grotesque (display) via next/font.
         sans: [
-          "Inter",
+          "var(--font-sans)",
+          "Archivo",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
           "Roboto",
-          "Helvetica Neue",
-          "Ubuntu",
+          "sans-serif",
+        ],
+        display: [
+          "var(--font-display)",
+          "Bricolage Grotesque",
+          "Archivo",
           "sans-serif",
         ],
       },

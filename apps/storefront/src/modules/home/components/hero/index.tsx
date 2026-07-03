@@ -1,71 +1,129 @@
-import { Button, Heading } from "@modules/common/components/ui"
+"use client"
+
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Image from "next/image"
+import { useCallback, useEffect, useState } from "react"
+
+// Routine home hero carousel (design_handoff screen 01): full-bleed image,
+// bottom gradient scrim, accent eyebrow, Bricolage display title, pill CTA,
+// ‹ › arrows + dots. Only one campaign image ships with this handoff
+// (public/hero-banner.png), so all slides share it with distinct copy —
+// swap `image` per slide once real campaign photography is available.
+const SLIDES = [
+  {
+    image: "/hero-banner.png",
+    eyebrow: "Bộ sưu tập mới",
+    title: "Thu Đông 2026",
+    description: "Phom dáng chuẩn, chất liệu tốt cho Nam và Nữ.",
+    cta: "Khám phá →",
+    href: "/store",
+  },
+  {
+    image: "/hero-banner.png",
+    eyebrow: "Ưu đãi tuần này",
+    title: "Sale đến 30%",
+    description: "Săn ngay các thiết kế bán chạy trước khi hết size.",
+    cta: "Mua ngay →",
+    href: "/store",
+  },
+  {
+    image: "/hero-banner.png",
+    eyebrow: "Routine x Ten11",
+    title: "Bộ sưu tập giới hạn",
+    description: "Thiết kế độc quyền, số lượng có hạn.",
+    cta: "Xem bộ sưu tập →",
+    href: "/store",
+  },
+]
 
 const Hero = () => {
+  const [active, setActive] = useState(0)
+
+  const goTo = useCallback((index: number) => {
+    setActive((index + SLIDES.length) % SLIDES.length)
+  }, [])
+
+  const next = useCallback(() => goTo(active + 1), [active, goTo])
+  const prev = useCallback(() => goTo(active - 1), [active, goTo])
+
+  useEffect(() => {
+    const timer = window.setInterval(next, 7000)
+    return () => window.clearInterval(timer)
+  }, [next])
+
+  const slide = SLIDES[active]
+
   return (
-    <div className="relative min-h-[85vh] w-full overflow-hidden bg-gradient-to-tr from-slate-950 via-slate-900 to-indigo-950 text-white flex items-center border-b border-ui-border-base">
-      {/* Soft background glow orbs */}
-      <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-blue-500/10 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-orange-500/10 blur-[120px] pointer-events-none" />
+    <section className="relative w-full bg-surface">
+      <div className="relative w-full aspect-[3/4] sm:aspect-[16/10] large:aspect-[21/9] overflow-hidden">
+        <Image
+          src={slide.image}
+          alt={slide.title}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        {/* Bottom-up scrim for legibility */}
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
 
-      <div className="content-container py-16 grid grid-cols-1 large:grid-cols-12 gap-12 items-center relative z-10">
-        {/* Left Column: Text Content */}
-        <div className="large:col-span-7 flex flex-col justify-center items-start text-left gap-6 max-w-2xl">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 text-xs font-semibold tracking-wider text-blue-400 uppercase">
-            🚀 Đại Siêu Thị Thế Hệ Mới
-          </span>
-          
-          <h1 className="text-4xl small:text-6xl font-extrabold tracking-tight leading-tight">
-            Trải Nghiệm Mua Sắm{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-orange-400">
-              Đột Phá
-            </span>
-          </h1>
-
-          <p className="text-base-regular text-slate-300 max-w-xl">
-            Khám phá hàng ngàn sản phẩm công nghệ cao cấp, đồ gia dụng thông minh và thời trang thời thượng. Trải nghiệm mua sắm nhanh, thanh toán an toàn và miễn phí vận chuyển toàn quốc.
-          </p>
-
-          <div className="flex flex-wrap gap-4 mt-2">
-            <LocalizedClientLink href="/store">
-              <button className="px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold rounded-2xl shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30 active:scale-[0.98] transition-all duration-200">
-                Mua Sắm Ngay
-              </button>
-            </LocalizedClientLink>
-            <LocalizedClientLink href="/store">
-              <button className="px-8 py-4 bg-white/5 hover:bg-white/10 text-white font-semibold rounded-2xl border border-white/10 hover:border-white/20 backdrop-blur-sm active:scale-[0.98] transition-all duration-200">
-                Khám Phá Danh Mục
-              </button>
+        <div className="absolute inset-x-0 bottom-0 p-6 sm:p-12 large:p-16">
+          <div className="max-w-xl text-white">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-white/90">
+              {slide.eyebrow}
+            </p>
+            <h1 className="mt-3 font-display text-4xl sm:text-5xl large:text-6xl font-extrabold tracking-tight text-white">
+              {slide.title}
+            </h1>
+            <p className="mt-3 text-sm sm:text-base text-white/85">
+              {slide.description}
+            </p>
+            <LocalizedClientLink
+              href={slide.href}
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-white text-ink px-7 h-12 text-sm font-semibold uppercase tracking-wide hover:bg-white/90 transition-colors"
+            >
+              {slide.cta}
             </LocalizedClientLink>
           </div>
         </div>
 
-        {/* Right Column: Visual Showcase */}
-        <div className="large:col-span-5 flex justify-center items-center">
-          <div className="relative w-full max-w-[480px] aspect-square rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-slate-900/50 backdrop-blur-md group hover:border-white/20 transition-all duration-500">
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60 z-10" />
-            <Image
-              src="/hero-banner.png"
-              alt="E-commerce Marketplace Showcase"
-              fill
-              priority
-              className="object-cover group-hover:scale-105 transition-all duration-700 ease-out"
+        {/* Arrows */}
+        <button
+          type="button"
+          onClick={prev}
+          aria-label="Slide trước"
+          className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center justify-center h-9 w-9 rounded-full bg-white/90 text-ink hover:bg-white transition-colors"
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          onClick={next}
+          aria-label="Slide tiếp theo"
+          className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center justify-center h-9 w-9 rounded-full bg-white/90 text-ink hover:bg-white transition-colors"
+        >
+          ›
+        </button>
+
+        {/* Dots */}
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2">
+          {SLIDES.map((s, i) => (
+            <button
+              key={s.title}
+              type="button"
+              onClick={() => goTo(i)}
+              aria-label={`Đến slide ${i + 1}`}
+              aria-current={i === active}
+              className={
+                i === active
+                  ? "h-1.5 w-6 rounded-full bg-white transition-all"
+                  : "h-1.5 w-1.5 rounded-full bg-white/50 hover:bg-white/80 transition-all"
+              }
             />
-            {/* Visual Glassmorphic Info Card overlay */}
-            <div className="absolute bottom-6 left-6 right-6 p-5 rounded-2xl bg-white/10 border border-white/10 backdrop-blur-md z-20 flex justify-between items-center">
-              <div>
-                <p className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Ưu đãi tuần này</p>
-                <p className="text-base font-bold text-white">Giảm giá lên đến 50%</p>
-              </div>
-              <span className="px-3.5 py-1.5 rounded-full bg-orange-500 text-white text-xs font-bold shadow-md shadow-orange-500/20">
-                Hot Deal
-              </span>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
-    </div>
+    </section>
   )
 }
 

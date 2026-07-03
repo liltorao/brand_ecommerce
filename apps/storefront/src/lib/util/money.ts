@@ -13,10 +13,15 @@ export const convertToLocale = ({
   currency_code,
   minimumFractionDigits,
   maximumFractionDigits,
-  locale = "en-US",
+  locale,
 }: ConvertToLocaleParams) => {
+  // VND is displayed with Vietnamese grouping (199.000 ₫). Fall back to en-US
+  // for other currencies (e.g. the dev seed's EUR region).
+  const resolvedLocale =
+    locale ?? (currency_code?.toLowerCase() === "vnd" ? "vi-VN" : "en-US")
+
   return currency_code && !isEmpty(currency_code)
-    ? new Intl.NumberFormat(locale, {
+    ? new Intl.NumberFormat(resolvedLocale, {
         style: "currency",
         currency: currency_code,
         minimumFractionDigits,

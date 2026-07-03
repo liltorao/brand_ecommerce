@@ -4,6 +4,8 @@ import React, { useActionState, useEffect, useMemo } from "react"
 
 import Input from "@modules/common/components/input"
 import NativeSelect from "@modules/common/components/native-select"
+import ProvinceSelect from "@modules/checkout/components/province-select"
+import { VN_PHONE_PATTERN, VN_PHONE_TITLE } from "@lib/util/vn-provinces"
 
 import { addCustomerAddress, updateCustomerAddress } from "@lib/data/customer"
 import { HttpTypes } from "@medusajs/types"
@@ -93,7 +95,7 @@ const ProfileBillingAddress: React.FC<MyInformationProps> = ({
     <form action={formAction} onReset={() => clearState()} className="w-full">
       <input type="hidden" name="addressId" value={billingAddress?.id} />
       <AccountInfo
-        label="Billing address"
+        label="Địa chỉ thanh toán"
         currentInfo={currentInfo}
         isSuccess={successState}
         isError={!!state.error}
@@ -103,66 +105,61 @@ const ProfileBillingAddress: React.FC<MyInformationProps> = ({
         <div className="grid grid-cols-1 gap-y-2">
           <div className="grid grid-cols-2 gap-x-2">
             <Input
-              label="First name"
-              name="first_name"
-              defaultValue={billingAddress?.first_name || undefined}
-              required
-              data-testid="billing-first-name-input"
-            />
-            <Input
-              label="Last name"
+              label="Họ"
               name="last_name"
               defaultValue={billingAddress?.last_name || undefined}
               required
               data-testid="billing-last-name-input"
             />
+            <Input
+              label="Tên"
+              name="first_name"
+              defaultValue={billingAddress?.first_name || undefined}
+              required
+              data-testid="billing-first-name-input"
+            />
           </div>
           <Input
-            label="Company"
+            label="Phường/Xã"
             name="company"
             defaultValue={billingAddress?.company || undefined}
             data-testid="billing-company-input"
           />
           <Input
-            label="Phone"
+            label="Số điện thoại"
             name="phone"
-            type="phone"
+            type="tel"
+            pattern={VN_PHONE_PATTERN}
+            title={VN_PHONE_TITLE}
             autoComplete="phone"
             required
             defaultValue={billingAddress?.phone ?? customer?.phone ?? ""}
             data-testid="billing-phone-input"
           />
           <Input
-            label="Address"
+            label="Địa chỉ cụ thể"
             name="address_1"
             defaultValue={billingAddress?.address_1 || undefined}
             required
             data-testid="billing-address-1-input"
           />
-          <Input
-            label="Apartment, suite, etc."
-            name="address_2"
-            defaultValue={billingAddress?.address_2 || undefined}
-            data-testid="billing-address-2-input"
-          />
           <div className="grid grid-cols-[144px_1fr] gap-x-2">
             <Input
-              label="Postal code"
+              label="Mã bưu điện"
               name="postal_code"
               defaultValue={billingAddress?.postal_code || undefined}
               required
               data-testid="billing-postcal-code-input"
             />
             <Input
-              label="City"
+              label="Quận/Huyện"
               name="city"
               defaultValue={billingAddress?.city || undefined}
               required
               data-testid="billing-city-input"
             />
           </div>
-          <Input
-            label="Province"
+          <ProvinceSelect
             name="province"
             defaultValue={billingAddress?.province || undefined}
             data-testid="billing-province-input"

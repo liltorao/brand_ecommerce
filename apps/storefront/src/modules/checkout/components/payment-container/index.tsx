@@ -1,8 +1,5 @@
 import { Radio as RadioGroupOption } from "@headlessui/react"
-import { Text, clx } from "@modules/common/components/ui"
 import React, { useContext, useMemo, type JSX } from "react"
-
-import Radio from "@modules/common/components/radio"
 
 import { isManual } from "@lib/constants"
 import SkeletonCardDetails from "@modules/skeletons/components/skeleton-card-details"
@@ -27,36 +24,42 @@ const PaymentContainer: React.FC<PaymentContainerProps> = ({
   children,
 }) => {
   const isDevelopment = process.env.NODE_ENV === "development"
+  const checked = selectedPaymentOptionId === paymentProviderId
 
   return (
     <RadioGroupOption
       key={paymentProviderId}
       value={paymentProviderId}
       disabled={disabled}
-      className={clx(
-        "flex flex-col gap-y-2 text-small-regular cursor-pointer py-4 border rounded-rounded px-8 mb-2 hover:shadow-borders-interactive-with-active",
-        {
-          "border-ui-border-interactive":
-            selectedPaymentOptionId === paymentProviderId,
-        }
-      )}
+      className={
+        "flex flex-col gap-2 h-[52px] px-3.5 rounded-[12px] border cursor-pointer transition-colors justify-center " +
+        (checked ? "border-ink" : "border-line-strong") +
+        (disabled ? " opacity-40 cursor-not-allowed" : "")
+      }
     >
-      <div className="flex items-center justify-between ">
-        <div className="flex items-center gap-x-4">
-          <Radio checked={selectedPaymentOptionId === paymentProviderId} />
-          <Text className="text-base-regular">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2.5">
+          <span
+            className={
+              "w-4 h-4 rounded-full border flex items-center justify-center flex-none " +
+              (checked ? "border-ink" : "border-line-strong")
+            }
+          >
+            {checked && <span className="w-2 h-2 rounded-full bg-ink" />}
+          </span>
+          <span className="text-xs text-ink">
             {paymentInfoMap[paymentProviderId]?.title || paymentProviderId}
-          </Text>
+          </span>
           {isManual(paymentProviderId) && isDevelopment && (
-            <PaymentTest className="hidden small:block" />
+            <PaymentTest className="hidden small:inline-block" />
           )}
         </div>
-        <span className="justify-self-end text-ui-fg-base">
+        <span className="text-muted">
           {paymentInfoMap[paymentProviderId]?.icon}
         </span>
       </div>
       {isManual(paymentProviderId) && isDevelopment && (
-        <PaymentTest className="small:hidden text-[10px]" />
+        <PaymentTest className="small:hidden self-start" />
       )}
       {children}
     </RadioGroupOption>
@@ -84,15 +87,15 @@ export const StripeCardContainer = ({
     return {
       style: {
         base: {
-          fontFamily: "Inter, sans-serif",
-          color: "#424270",
+          fontFamily: "var(--font-sans), Archivo, sans-serif",
+          color: "#141414",
           "::placeholder": {
-            color: "rgb(107 114 128)",
+            color: "#9a948a",
           },
         },
       },
       classes: {
-        base: "pt-3 pb-1 block w-full h-11 px-4 mt-0 bg-ui-bg-field border rounded-md appearance-none focus:outline-none focus:ring-0 focus:shadow-borders-interactive-with-active border-ui-border-base hover:bg-ui-bg-field-hover transition-all duration-300 ease-in-out",
+        base: "pt-3 pb-1 block w-full h-11 px-4 mt-2 bg-paper-warm border border-line-strong rounded-[11px] appearance-none focus:outline-none",
       },
     }
   }, [])
@@ -106,10 +109,8 @@ export const StripeCardContainer = ({
     >
       {selectedPaymentOptionId === paymentProviderId &&
         (stripeReady ? (
-          <div className="my-4 transition-all duration-150 ease-in-out">
-            <Text className="txt-medium-plus text-ui-fg-base mb-1">
-              Enter your card details:
-            </Text>
+          <div className="transition-all duration-150 ease-in-out">
+            <span className="text-xs text-muted">Nhập thông tin thẻ:</span>
             <CardElement
               options={useOptions as StripeCardElementOptions}
               onChange={(e) => {

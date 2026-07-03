@@ -1,34 +1,33 @@
 "use client"
 
-import { Button } from "@modules/common/components/ui"
 import React from "react"
 import { useFormStatus } from "react-dom"
 
 export function SubmitButton({
   children,
   variant = "primary",
-  size = "medium",
   className,
   "data-testid": dataTestId,
 }: {
   children: React.ReactNode
-  variant?: "primary" | "secondary" | "transparent" | null
-  size?: "small" | "medium" | "large"
+  variant?: "primary" | "secondary"
   className?: string
   "data-testid"?: string
 }) {
   const { pending } = useFormStatus()
 
   return (
-    <Button
-      size={size}
-      className={className}
+    <button
       type="submit"
-      isLoading={pending}
-      variant={variant || "primary"}
+      disabled={pending}
       data-testid={dataTestId}
+      className={
+        (variant === "primary" ? "btn-primary" : "btn-outline") +
+        " disabled:opacity-60 " +
+        (className || "")
+      }
     >
-      {children}
-    </Button>
+      {pending ? "Đang xử lý…" : children}
+    </button>
   )
 }

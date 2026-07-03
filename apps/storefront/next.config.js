@@ -25,7 +25,11 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
-    unoptimized: true,
+    // Next image optimization ON (served via `next start` Node server) — emits
+    // AVIF/WebP + responsive sizes for the S3 product photos and local hero,
+    // a major LCP/bandwidth win over the starter's `unoptimized: true`.
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 60 * 60 * 24 * 7, // cache optimized variants for a week
     remotePatterns: [
       {
         protocol: "http",
