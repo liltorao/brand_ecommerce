@@ -1,37 +1,62 @@
-import { Heading, Text } from "@modules/common/components/ui"
-
+import { listProducts } from "@lib/data/products"
+import { ROUTES } from "@lib/routes"
+import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import ProductPreview from "@modules/products/components/product-preview"
 
-const EmptyCartMessage = () => {
+// Empty cart state (design_handoff screen 09 "Giỏ hàng trống"): centered icon
+// + copy + CTA, plus a "Có thể bạn thích" grid of real recommended products
+// so the empty state still drives discovery instead of a dead end.
+const EmptyCartMessage = async ({
+  region,
+}: {
+  region: HttpTypes.StoreRegion
+}) => {
+  const {
+    response: { products },
+  } = await listProducts({
+    regionId: region.id,
+    queryParams: {
+      limit: 4,
+      fields: "*images,*variants.calculated_price,+created_at",
+    },
+  })
+
   return (
-    <div className="py-24 px-6 flex flex-col justify-center items-center text-center bg-white rounded-3xl border border-slate-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.02)]" data-testid="empty-cart-message">
-      <div className="w-32 h-32 mb-8 relative">
-        <div className="absolute inset-0 bg-blue-100 rounded-full opacity-50 blur-2xl animate-pulse"></div>
-        <div className="relative bg-slate-50 w-full h-full rounded-full flex items-center justify-center border border-slate-100 shadow-inner">
-          <svg className="w-12 h-12 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-          </svg>
+    <div className="flex flex-col" data-testid="empty-cart-message">
+      <div className="flex flex-col items-center text-center py-16 small:py-20 px-6">
+        <div className="w-24 h-24 rounded-full bg-surface flex items-center justify-center text-4xl">
+          🛍
         </div>
-      </div>
-      
-      <Heading
-        level="h1"
-        className="text-2xl font-bold text-slate-900 tracking-tight"
-      >
-        Giỏ hàng của bạn đang trống
-      </Heading>
-      
-      <Text className="text-slate-500 font-medium mt-3 mb-8 max-w-md">
-        Có vẻ như bạn chưa chọn sản phẩm nào. Hãy khám phá các bộ sưu tập tuyệt vời của chúng tôi và chọn cho mình những món đồ ưng ý nhé!
-      </Text>
-      
-      <div>
-        <LocalizedClientLink href="/store">
-          <button className="px-8 py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded-xl shadow-lg shadow-slate-900/20 transition-all hover:-translate-y-0.5 active:translate-y-0">
-            Khám phá sản phẩm
+
+        <h1 className="text-xl font-bold text-ink mt-6 mb-2">
+          Giỏ hàng đang trống
+        </h1>
+
+        <p className="text-sm text-muted max-w-md leading-relaxed mb-7">
+          Hãy khám phá bộ sưu tập mới nhất và thêm những món đồ bạn yêu thích
+          vào giỏ hàng.
+        </p>
+
+        <LocalizedClientLink href={ROUTES.store}>
+          <button className="btn-primary w-[240px]">
+            TIẾP TỤC MUA SẮM
           </button>
         </LocalizedClientLink>
       </div>
+
+      {products.length > 0 && (
+        <div className="border-t border-line pt-8">
+          <h2 className="text-sm font-bold uppercase tracking-[0.05em] text-ink mb-5">
+            Có thể bạn thích
+          </h2>
+          <div className="grid grid-cols-2 small:grid-cols-4 gap-4 small:gap-6">
+            {products.map((product) => (
+              <ProductPreview key={product.id} product={product} region={region} />
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   )
 }

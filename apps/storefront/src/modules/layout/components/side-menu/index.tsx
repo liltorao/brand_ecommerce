@@ -4,6 +4,7 @@ import { Popover, PopoverPanel, Transition } from "@headlessui/react"
 import useToggleState from "@lib/hooks/use-toggle-state"
 import { ArrowRightMini, XMark } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
+import { ROUTES } from "@lib/routes"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { Text, clx } from "@modules/common/components/ui"
 import { Fragment } from "react"
@@ -13,10 +14,14 @@ import { Locale } from "@lib/data/locales"
 
 
 const SideMenuItems = {
-  "Trang Chủ": "/",
-  "Cửa Hàng": "/store",
-  "Tài Khoản": "/account",
-  "Giỏ Hàng": "/cart",
+  "Trang Chủ": ROUTES.home,
+  Nam: ROUTES.menCategory,
+  Nữ: ROUTES.womenCategory,
+  "Cửa Hàng": ROUTES.store,
+  "Ưu Đãi": ROUTES.offers,
+  "Về Routine": ROUTES.about,
+  "Tài Khoản": ROUTES.account,
+  "Giỏ Hàng": ROUTES.cart,
 }
 
 type SideMenuProps = {

@@ -25,13 +25,10 @@ export default async function CheckoutForm({
   }
 
   return (
-    <div className="w-full grid grid-cols-1 gap-y-8">
+    <div className="w-full bg-paper rounded-[16px] border border-line divide-y divide-line">
       <Addresses cart={cart} customer={customer} />
-
       <Shipping cart={cart} availableShippingMethods={shippingMethods} />
-
       <Payment cart={cart} availablePaymentMethods={paymentMethods} />
-
       <Review cart={cart} />
     </div>
   )

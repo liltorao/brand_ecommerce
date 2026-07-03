@@ -47,18 +47,17 @@ export default async function RelatedProducts({
   }
 
   return (
-    <div className="product-page-constraint">
-      <div className="flex flex-col items-center text-center mb-16">
-        <span className="text-base-regular text-gray-600 mb-6">
-          Related products
-        </span>
-        <p className="text-2xl-regular text-ui-fg-base max-w-lg">
-          You might also want to check out these products.
-        </p>
+    <div>
+      <div className="flex items-center justify-center gap-3 mb-8">
+        <span className="h-px w-10 bg-line" />
+        <h2 className="text-base font-bold uppercase tracking-[0.15em] text-ink">
+          Sản phẩm liên quan
+        </h2>
+        <span className="h-px w-10 bg-line" />
       </div>
 
-      <ul className="grid grid-cols-2 small:grid-cols-3 medium:grid-cols-4 gap-x-6 gap-y-8">
-        {products.map((product) => (
+      <ul className="grid grid-cols-2 small:grid-cols-3 medium:grid-cols-4 gap-x-4 gap-y-8">
+        {products.slice(0, 4).map((product) => (
           <li key={product.id}>
             <Product region={region} product={product} />
           </li>

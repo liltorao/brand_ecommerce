@@ -1,6 +1,7 @@
 "use client"
 
 import { convertToLocale } from "@lib/util/money"
+import { ROUTES } from "@lib/routes"
 import { CheckCircleSolid, XMark } from "@medusajs/icons"
 import {
   HttpTypes,
@@ -266,14 +267,14 @@ function FreeShippingPopup({
         <div className="flex gap-3">
           <LocalizedClientLink
             className="rounded-2xl bg-transparent shadow-none outline-none border-[1px] border-white text-[15px] py-2.5 px-4"
-            href="/cart"
+            href={ROUTES.cart}
           >
             View cart
           </LocalizedClientLink>
 
           <LocalizedClientLink
             className="flex-grow rounded-2xl bg-white text-neutral-950 shadow-none outline-none border-[1px] border-white text-[15px] py-2.5 px-4 text-center"
-            href="/store"
+            href={ROUTES.store}
           >
             View products
           </LocalizedClientLink>

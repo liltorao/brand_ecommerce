@@ -1,119 +1,123 @@
 "use client"
 
-import Back from "@modules/common/icons/back"
-import FastDelivery from "@modules/common/icons/fast-delivery"
-import Refresh from "@modules/common/icons/refresh"
-
-import Accordion from "./accordion"
 import { HttpTypes } from "@medusajs/types"
+import { useState } from "react"
+import ReviewsSection from "@modules/products/components/reviews-section"
+import type { ProductReviewsResult } from "@lib/data/reviews"
 
 type ProductTabsProps = {
   product: HttpTypes.StoreProduct
 }
 
-const ProductTabs = ({ product }: ProductTabsProps) => {
-  const tabs = [
-    {
-      label: "Product Information",
-      component: <ProductInfoTab product={product} />,
-    },
-    {
-      label: "Shipping & Returns",
-      component: <ShippingInfoTab />,
-    },
-  ]
+type ProductTabsWithReviews = ProductTabsProps & {
+  reviewData?: ProductReviewsResult
+}
+
+type TabKey = "description" | "material" | "reviews"
+
+const TABS: { key: TabKey; label: string }[] = [
+  { key: "description", label: "Mô tả" },
+  { key: "material", label: "Chất liệu" },
+  { key: "reviews", label: "Đánh giá" },
+]
+
+// PDP tab strip (design_handoff wireframe screen 03): Mô tả / Chất liệu /
+// Đánh giá, underline-active style. Simple local tab state — no need for a
+// routed/URL-synced tab here.
+const ProductTabs = ({ product, reviewData }: ProductTabsWithReviews) => {
+  const [active, setActive] = useState<TabKey>("description")
 
   return (
     <div className="w-full">
-      <Accordion type="multiple">
-        {tabs.map((tab, i) => (
-          <Accordion.Item
-            key={i}
-            title={tab.label}
-            headingSize="medium"
-            value={tab.label}
+      <div
+        role="tablist"
+        aria-label="Thông tin sản phẩm"
+        className="flex gap-6 border-b border-line text-sm font-semibold"
+      >
+        {TABS.map((tab) => (
+          <button
+            key={tab.key}
+            role="tab"
+            aria-selected={active === tab.key}
+            onClick={() => setActive(tab.key)}
+            className={`pb-3 -mb-px border-b-2 transition-colors ${
+              active === tab.key
+                ? "border-ink text-ink"
+                : "border-transparent text-muted hover:text-ink"
+            }`}
           >
-            {tab.component}
-          </Accordion.Item>
+            {tab.label}
+          </button>
         ))}
-      </Accordion>
-    </div>
-  )
-}
+      </div>
 
-const ProductInfoTab = ({ product }: ProductTabsProps) => {
-  return (
-    <div className="text-small-regular py-8">
-      <div className="grid grid-cols-2 gap-x-8">
-        <div className="flex flex-col gap-y-4">
-          <div>
-            <span className="font-semibold">Material</span>
-            <p>{product.material ? product.material : "-"}</p>
-          </div>
-          <div>
-            <span className="font-semibold">Country of origin</span>
-            <p>{product.origin_country ? product.origin_country : "-"}</p>
-          </div>
-          <div>
-            <span className="font-semibold">Type</span>
-            <p>{product.type ? product.type.value : "-"}</p>
-          </div>
-        </div>
-        <div className="flex flex-col gap-y-4">
-          <div>
-            <span className="font-semibold">Weight</span>
-            <p>{product.weight ? `${product.weight} g` : "-"}</p>
-          </div>
-          <div>
-            <span className="font-semibold">Dimensions</span>
-            <p>
-              {product.length && product.width && product.height
-                ? `${product.length}L x ${product.width}W x ${product.height}H`
-                : "-"}
-            </p>
-          </div>
-        </div>
+      <div className="pt-6">
+        {active === "description" && <DescriptionTab product={product} />}
+        {active === "material" && <MaterialTab product={product} />}
+        {active === "reviews" && <ReviewsSection reviewData={reviewData} />}
       </div>
     </div>
   )
 }
 
-const ShippingInfoTab = () => {
+const DescriptionTab = ({ product }: ProductTabsProps) => {
+  if (!product.description) {
+    return (
+      <p className="text-sm text-muted">Đang cập nhật mô tả sản phẩm.</p>
+    )
+  }
+
   return (
-    <div className="text-small-regular py-8">
-      <div className="grid grid-cols-1 gap-y-8">
-        <div className="flex items-start gap-x-2">
-          <FastDelivery />
-          <div>
-            <span className="font-semibold">Fast delivery</span>
-            <p className="max-w-sm">
-              Your package will arrive in 3-5 business days at your pick up
-              location or in the comfort of your home.
-            </p>
-          </div>
+    <p className="text-sm text-ink whitespace-pre-line leading-relaxed max-w-2xl">
+      {product.description}
+    </p>
+  )
+}
+
+const MaterialTab = ({ product }: ProductTabsProps) => {
+  const rows: { label: string; value: string }[] = []
+
+  if (product.material) {
+    rows.push({ label: "Chất liệu", value: product.material })
+  }
+  if (product.origin_country) {
+    rows.push({ label: "Xuất xứ", value: product.origin_country })
+  }
+  if (product.weight) {
+    rows.push({ label: "Trọng lượng", value: `${product.weight}g` })
+  }
+  if (product.length && product.width && product.height) {
+    rows.push({
+      label: "Kích thước đóng gói",
+      value: `${product.length} x ${product.width} x ${product.height} cm`,
+    })
+  }
+
+  if (!rows.length) {
+    return (
+      <p className="text-sm text-muted">
+        Thông tin chất liệu đang được cập nhật.
+      </p>
+    )
+  }
+
+  return (
+    <div className="flex flex-col gap-3 max-w-md">
+      {rows.map((row) => (
+        <div
+          key={row.label}
+          className="flex justify-between gap-4 text-sm border-b border-line pb-3"
+        >
+          <span className="text-muted">{row.label}</span>
+          <span className="text-ink font-medium text-right">
+            {row.value}
+          </span>
         </div>
-        <div className="flex items-start gap-x-2">
-          <Refresh />
-          <div>
-            <span className="font-semibold">Simple exchanges</span>
-            <p className="max-w-sm">
-              Is the fit not quite right? No worries - we&apos;ll exchange your
-              product for a new one.
-            </p>
-          </div>
-        </div>
-        <div className="flex items-start gap-x-2">
-          <Back />
-          <div>
-            <span className="font-semibold">Easy returns</span>
-            <p className="max-w-sm">
-              Just return your product and we&apos;ll refund your money. No
-              questions asked – we&apos;ll do our best to make sure your return
-              is hassle-free.
-            </p>
-          </div>
-        </div>
-      </div>
+      ))}
+      <p className="text-xs text-muted pt-1">
+        Thông tin bảo quản tham khảo, vui lòng xem thêm trên nhãn mác sản
+        phẩm.
+      </p>
     </div>
   )
 }

@@ -1,23 +1,28 @@
 "use client"
 import { RadioGroup } from "@headlessui/react"
-import { isStripeLike, paymentInfoMap } from "@lib/constants"
+import { isManual, isStripeLike, paymentInfoMap } from "@lib/constants"
 import { initiatePaymentSession } from "@lib/data/cart"
-import { CheckCircleSolid, CreditCard } from "@medusajs/icons"
 import ErrorMessage from "@modules/checkout/components/error-message"
 import PaymentContainer, {
   StripeCardContainer,
 } from "@modules/checkout/components/payment-container"
-import Divider from "@modules/common/components/divider"
-import {
-  Button,
-  Container,
-  Heading,
-  Text,
-  clx,
-} from "@modules/common/components/ui"
 import { HttpTypes } from "@medusajs/types"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useCallback, useEffect, useState } from "react"
+
+// Payment methods that are shown for parity with the design (screen 05:
+// COD / Thẻ ATM-Visa / Ví Momo-ZaloPay) but have no configured Medusa
+// provider in this backend yet — rendered disabled with a "sắp ra mắt" tag
+// instead of pretending they work. See report for the backend dependency.
+const UNAVAILABLE_METHODS = [
+  { id: "card", title: "Thẻ ATM / Visa" },
+  { id: "ewallet", title: "Ví Momo / ZaloPay" },
+]
+
+const getLabel = (providerId: string) => {
+  if (isManual(providerId)) return "COD - Thanh toán khi nhận hàng"
+  return paymentInfoMap[providerId]?.title || providerId
+}
 
 const Payment = ({
   cart,
@@ -55,11 +60,15 @@ const Payment = ({
   }
 
   const paidByGiftcard = !!(
-    (cart as unknown as Record<string, unknown>)?.gift_cards && ((cart as unknown as Record<string, unknown>)?.gift_cards as unknown[])?.length > 0 && cart?.total === 0
+    (cart as unknown as Record<string, unknown>)?.gift_cards &&
+    ((cart as unknown as Record<string, unknown>)?.gift_cards as unknown[])
+      ?.length > 0 &&
+    cart?.total === 0
   )
 
   const paymentReady =
-    (activeSession && (cart?.shipping_methods?.length ?? 0) !== 0) || paidByGiftcard
+    (activeSession && (cart?.shipping_methods?.length ?? 0) !== 0) ||
+    paidByGiftcard
 
   const createQueryString = useCallback(
     (name: string, value: string) => {
@@ -112,153 +121,137 @@ const Payment = ({
   }, [isOpen])
 
   return (
-    <div className="bg-white">
-      <div className="flex flex-row items-center justify-between mb-6">
-        <Heading
-          level="h2"
-          className={clx(
-            "flex flex-row text-3xl-regular gap-x-2 items-baseline",
-            {
-              "opacity-50 pointer-events-none select-none":
-                !isOpen && !paymentReady,
-            }
-          )}
+    <div className="p-6">
+      <div className="flex items-center justify-between mb-5">
+        <h2
+          className={
+            "flex items-center gap-2 text-sm font-bold text-ink tracking-wide " +
+            (!isOpen && !paymentReady
+              ? "opacity-40 pointer-events-none select-none"
+              : "")
+          }
         >
-          Payment
-          {!isOpen && paymentReady && <CheckCircleSolid />}
-        </Heading>
+          PHƯƠNG THỨC THANH TOÁN
+          {!isOpen && paymentReady && <span className="text-accent text-xs">✓</span>}
+        </h2>
         {!isOpen && paymentReady && (
-          <Text>
-            <button
-              onClick={handleEdit}
-              className="text-ui-fg-interactive hover:text-ui-fg-interactive-hover"
-              data-testid="edit-payment-button"
-            >
-              Edit
-            </button>
-          </Text>
+          <button
+            onClick={handleEdit}
+            className="text-xs font-semibold text-muted hover:text-ink transition-colors"
+            data-testid="edit-payment-button"
+          >
+            Sửa
+          </button>
         )}
       </div>
+
       <div>
         <div className={isOpen ? "block" : "hidden"}>
           {!paidByGiftcard && availablePaymentMethods?.length && (
-            <>
-              <RadioGroup
-                value={selectedPaymentMethod}
-                onChange={(value: string) => setPaymentMethod(value)}
-              >
-                {availablePaymentMethods.map((paymentMethod) => (
-                  <div key={paymentMethod.id}>
-                    {isStripeLike(paymentMethod.id) ? (
-                      <StripeCardContainer
-                        paymentProviderId={paymentMethod.id}
-                        selectedPaymentOptionId={selectedPaymentMethod}
-                        paymentInfoMap={paymentInfoMap}
-                        setCardBrand={setCardBrand}
-                        setError={setError}
-                        setCardComplete={setCardComplete}
-                      />
-                    ) : (
-                      <PaymentContainer
-                        paymentInfoMap={paymentInfoMap}
-                        paymentProviderId={paymentMethod.id}
-                        selectedPaymentOptionId={selectedPaymentMethod}
-                      />
-                    )}
+            <RadioGroup
+              value={selectedPaymentMethod}
+              onChange={(value: string) => setPaymentMethod(value)}
+              className="grid grid-cols-1 small:grid-cols-2 gap-3"
+            >
+              {availablePaymentMethods.map((paymentMethod) => (
+                <div key={paymentMethod.id}>
+                  {isStripeLike(paymentMethod.id) ? (
+                    <StripeCardContainer
+                      paymentProviderId={paymentMethod.id}
+                      selectedPaymentOptionId={selectedPaymentMethod}
+                      paymentInfoMap={{
+                        [paymentMethod.id]: {
+                          title: getLabel(paymentMethod.id),
+                          icon: paymentInfoMap[paymentMethod.id]?.icon,
+                        },
+                      }}
+                      setCardBrand={setCardBrand}
+                      setError={setError}
+                      setCardComplete={setCardComplete}
+                    />
+                  ) : (
+                    <PaymentContainer
+                      paymentInfoMap={{
+                        [paymentMethod.id]: {
+                          title: getLabel(paymentMethod.id),
+                          icon: paymentInfoMap[paymentMethod.id]?.icon,
+                        },
+                      }}
+                      paymentProviderId={paymentMethod.id}
+                      selectedPaymentOptionId={selectedPaymentMethod}
+                    />
+                  )}
+                </div>
+              ))}
+
+              {UNAVAILABLE_METHODS.filter(
+                (m) => !availablePaymentMethods.some((p) => p.id === m.id)
+              ).map((method) => (
+                <div
+                  key={method.id}
+                  className="flex items-center justify-between h-[52px] px-3.5 rounded-[12px] border border-line-strong opacity-40 cursor-not-allowed"
+                  title="Cần cấu hình payment provider trên backend"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-4 h-4 rounded-full border border-line-strong flex-none" />
+                    <span className="text-xs text-ink">{method.title}</span>
                   </div>
-                ))}
-              </RadioGroup>
-            </>
+                  <span className="text-[10px] font-semibold text-muted uppercase">
+                    Sắp ra mắt
+                  </span>
+                </div>
+              ))}
+            </RadioGroup>
           )}
 
           {paidByGiftcard && (
-            <div className="flex flex-col w-1/3">
-              <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                Payment method
-              </Text>
-              <Text
-                className="txt-medium text-ui-fg-subtle"
-                data-testid="payment-method-summary"
-              >
-                Gift card
-              </Text>
+            <div className="flex flex-col gap-1">
+              <span className="text-xs font-semibold text-ink">
+                Phương thức thanh toán
+              </span>
+              <span className="text-xs text-muted" data-testid="payment-method-summary">
+                Thẻ quà tặng
+              </span>
             </div>
           )}
 
-          <ErrorMessage
-            error={error}
-            data-testid="payment-method-error-message"
-          />
+          <ErrorMessage error={error} data-testid="payment-method-error-message" />
 
-          <Button
-            size="large"
-            className="mt-6"
+          <button
             onClick={handleSubmit}
-            isLoading={isLoading}
             disabled={
+              isLoading ||
               (isStripeLike(selectedPaymentMethod) && !cardComplete) ||
               (!selectedPaymentMethod && !paidByGiftcard)
             }
             data-testid="submit-payment-button"
+            className="btn-primary w-full mt-6 disabled:opacity-60"
           >
-            {!activeSession && isStripeLike(selectedPaymentMethod)
-              ? " Enter card details"
-              : "Continue to review"}
-          </Button>
+            {isLoading
+              ? "Đang xử lý…"
+              : !activeSession && isStripeLike(selectedPaymentMethod)
+                ? "Nhập thông tin thẻ"
+                : "Tiếp tục xem lại đơn"}
+          </button>
         </div>
 
         <div className={isOpen ? "hidden" : "block"}>
           {cart && paymentReady && activeSession ? (
-            <div className="flex items-start gap-x-1 w-full">
-              <div className="flex flex-col w-1/3">
-                <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                  Payment method
-                </Text>
-                <Text
-                  className="txt-medium text-ui-fg-subtle"
-                  data-testid="payment-method-summary"
-                >
-                  {paymentInfoMap[activeSession?.provider_id]?.title ||
-                    activeSession?.provider_id}
-                </Text>
-              </div>
-              <div className="flex flex-col w-1/3">
-                <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                  Payment details
-                </Text>
-                <div
-                  className="flex gap-2 txt-medium text-ui-fg-subtle items-center"
-                  data-testid="payment-details-summary"
-                >
-                  <Container className="flex items-center h-7 w-fit p-2 bg-ui-button-neutral-hover">
-                    {paymentInfoMap[selectedPaymentMethod]?.icon || (
-                      <CreditCard />
-                    )}
-                  </Container>
-                  <Text>
-                    {isStripeLike(selectedPaymentMethod) && cardBrand
-                      ? cardBrand
-                      : "Another step will appear"}
-                  </Text>
-                </div>
-              </div>
+            <div className="flex flex-col gap-1 text-xs">
+              <span className="font-semibold text-ink">
+                {getLabel(activeSession?.provider_id)}
+              </span>
+              {isStripeLike(selectedPaymentMethod) && cardBrand && (
+                <span className="text-muted">{cardBrand}</span>
+              )}
             </div>
           ) : paidByGiftcard ? (
-            <div className="flex flex-col w-1/3">
-              <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                Payment method
-              </Text>
-              <Text
-                className="txt-medium text-ui-fg-subtle"
-                data-testid="payment-method-summary"
-              >
-                Gift card
-              </Text>
+            <div className="flex flex-col gap-1 text-xs">
+              <span className="font-semibold text-ink">Thẻ quà tặng</span>
             </div>
           ) : null}
         </div>
       </div>
-      <Divider className="mt-8" />
     </div>
   )
 }

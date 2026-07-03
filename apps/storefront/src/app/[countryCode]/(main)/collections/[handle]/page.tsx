@@ -12,6 +12,11 @@ type Props = {
   searchParams: Promise<{
     page?: string
     sortBy?: SortOptions
+    size?: string
+    color?: string
+    minPrice?: string
+    maxPrice?: string
+    cols?: string
   }>
 }
 
@@ -58,18 +63,23 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     notFound()
   }
 
-  const metadata = {
-    title: `${collection.title} | Medusa Store`,
-    description: `${collection.title} collection`,
-  } as Metadata
+  const title = `${collection.title} | Routine`
+  const description = `Bộ sưu tập ${collection.title} tại Routine.`
 
-  return metadata
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: `/${params.countryCode}/collections/${collection.handle}`,
+    },
+    openGraph: { title, description, type: "website" },
+  }
 }
 
 export default async function CollectionPage(props: Props) {
   const searchParams = await props.searchParams
   const params = await props.params
-  const { sortBy, page } = searchParams
+  const { sortBy, page, size, color, minPrice, maxPrice, cols } = searchParams
 
   const collection = await getCollectionByHandle(params.handle).then(
     (collection) => collection
@@ -84,6 +94,11 @@ export default async function CollectionPage(props: Props) {
       collection={collection}
       page={page}
       sortBy={sortBy}
+      size={size}
+      color={color}
+      minPrice={minPrice}
+      maxPrice={maxPrice}
+      cols={cols}
       countryCode={params.countryCode}
     />
   )

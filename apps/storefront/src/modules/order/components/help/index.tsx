@@ -1,23 +1,24 @@
-import { Heading } from "@modules/common/components/ui"
+import { ROUTES } from "@lib/routes"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import React from "react"
 
+// Confirmation-page support links (order-completed-template). Screen 10's
+// "Hỗ trợ"/"Mua lại" action row lives in order-actions instead.
 const Help = () => {
   return (
-    <div className="mt-6">
-      <Heading className="text-base-semi">Need help?</Heading>
-      <div className="text-base-regular my-2">
-        <ul className="gap-y-2 flex flex-col">
-          <li>
-            <LocalizedClientLink href="/contact">Contact</LocalizedClientLink>
-          </li>
-          <li>
-            <LocalizedClientLink href="/contact">
-              Returns & Exchanges
-            </LocalizedClientLink>
-          </li>
-        </ul>
-      </div>
+    <div className="mt-4">
+      <h3 className="text-sm font-bold text-ink">Cần hỗ trợ?</h3>
+      <ul className="mt-2 flex flex-col gap-y-1.5 text-sm">
+        <li>
+          <LocalizedClientLink href={ROUTES.contact} className="text-accent underline">
+            Liên hệ hỗ trợ
+          </LocalizedClientLink>
+        </li>
+        <li>
+          <LocalizedClientLink href={ROUTES.contact} className="text-accent underline">
+            Đổi trả hàng
+          </LocalizedClientLink>
+        </li>
+      </ul>
     </div>
   )
 }

@@ -1,7 +1,7 @@
 "use client"
 
-import CartTotals from "@modules/common/components/cart-totals"
-import Divider from "@modules/common/components/divider"
+import { convertToLocale } from "@lib/util/money"
+import { ROUTES } from "@lib/routes"
 import DiscountCode from "@modules/checkout/components/discount-code"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { HttpTypes } from "@medusajs/types"
@@ -20,36 +20,85 @@ function getCheckoutStep(cart: HttpTypes.StoreCart) {
   }
 }
 
+const Row = ({
+  label,
+  value,
+  emphasis,
+}: {
+  label: string
+  value: React.ReactNode
+  emphasis?: boolean
+}) => (
+  <div className="flex items-center justify-between text-sm">
+    <span className="text-muted">{label}</span>
+    <span className={emphasis ? "text-accent font-medium" : "text-ink"}>
+      {value}
+    </span>
+  </div>
+)
+
 const Summary = ({ cart }: SummaryProps) => {
   const step = getCheckoutStep(cart)
+  const currency_code = cart.currency_code
+
+  const subtotal = cart.item_subtotal ?? 0
+  const discountTotal = cart.discount_total ?? 0
+  const shippingTotal = cart.shipping_subtotal ?? 0
+  const total = cart.total ?? 0
 
   return (
-    <div className="flex flex-col gap-y-6 bg-white p-6 rounded-3xl border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-      <h3 className="text-xl font-bold text-slate-900 border-b border-slate-100 pb-4">
-        Tổng Đơn Hàng
-      </h3>
-      
-      <div className="bg-slate-50/50 rounded-2xl p-4 border border-slate-100/50">
-        <DiscountCode cart={cart} />
+    <div className="flex flex-col gap-y-4 bg-surface rounded-[14px] p-5">
+      <span className="text-sm font-bold text-ink tracking-wide">
+        TÓM TẮT ĐƠN HÀNG
+      </span>
+
+      <DiscountCode cart={cart} />
+
+      <div className="flex flex-col gap-y-2.5 border-t border-line-strong pt-4">
+        <Row
+          label="Tạm tính"
+          value={convertToLocale({ amount: subtotal, currency_code })}
+        />
+        {discountTotal > 0 && (
+          <Row
+            label="Giảm giá"
+            emphasis
+            value={`−${convertToLocale({
+              amount: discountTotal,
+              currency_code,
+            })}`}
+          />
+        )}
+        <Row
+          label="Phí vận chuyển"
+          value={
+            shippingTotal > 0
+              ? convertToLocale({ amount: shippingTotal, currency_code })
+              : "Miễn phí"
+          }
+        />
       </div>
-      
-      <CartTotals totals={cart} />
-      
+
+      <div className="flex items-center justify-between border-t border-line-strong pt-4">
+        <span className="text-base font-bold text-ink">Tổng cộng</span>
+        <span className="text-lg font-bold text-accent">
+          {convertToLocale({ amount: total, currency_code })}
+        </span>
+      </div>
+
       <LocalizedClientLink
         href={"/checkout?step=" + step}
         data-testid="checkout-button"
       >
-        <button className="w-full py-4 mt-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold rounded-2xl shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
-          Tiến Hành Thanh Toán
-        </button>
+        <button className="btn-primary w-full">TIẾN HÀNH THANH TOÁN</button>
       </LocalizedClientLink>
 
-      <div className="flex items-center justify-center gap-x-2 text-xs text-slate-400 mt-2">
-        <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-        </svg>
-        <span>Thanh toán bảo mật 100%</span>
-      </div>
+      <LocalizedClientLink
+        href={ROUTES.store}
+        className="text-center text-xs text-muted hover:text-ink transition-colors"
+      >
+        ← Tiếp tục mua sắm
+      </LocalizedClientLink>
     </div>
   )
 }

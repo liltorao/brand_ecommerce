@@ -49,6 +49,36 @@
   }
 }
 
+@layer base {
+  /* Routine baseline — white paper, near-black ink, Archivo body / Bricolage display. */
+  body {
+    @apply bg-paper text-ink antialiased font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-bold tracking-tight text-ink;
+  }
+
+  /* Keyboard focus ring — visible only for keyboard/AT users (:focus-visible),
+     never on mouse click. A box-shadow ring is used (not outline) so it can't
+     be cancelled by the `focus:outline-none` some inputs/selects set, and it
+     follows each element's border-radius. Accent colour reads on both light
+     surfaces and the dark ink buttons. */
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  [role="tab"]:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid transparent; /* Windows high-contrast fallback */
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #b23a2e;
+  }
+}
+
 @layer components {
   .content-container {
     @apply max-w-[1440px] w-full mx-auto px-6;
@@ -56,6 +86,36 @@
 
   .contrast-btn {
     @apply px-4 py-2 border border-black rounded-full hover:bg-black hover:text-white transition-colors duration-200 ease-in;
+  }
+
+  /* Reusable fashion UI primitives — keep button/badge styling centralized
+     (DRY) so cards, hero, and PDP share one look. */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 h-[52px] rounded-[12px] bg-ink text-white text-sm font-semibold tracking-wide hover:bg-ink/90 active:scale-[0.98] transition-all duration-200;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-8 h-[52px] rounded-[12px] border border-ink text-ink text-sm font-semibold tracking-wide hover:bg-ink hover:text-white active:scale-[0.98] transition-all duration-200;
+  }
+
+  /* Animated underline for header nav links — grows from the left on hover. */
+  .nav-underline {
+    @apply relative;
+  }
+  .nav-underline::after {
+    content: "";
+    @apply absolute left-0 -bottom-1 h-[1.5px] w-full bg-current origin-left;
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+  }
+  .nav-underline:hover::after,
+  .nav-underline[data-active="true"]::after {
+    transform: scaleX(1);
+  }
+  .badge-new {
+    @apply inline-block px-2 py-0.5 bg-ink text-white text-[10px] font-semibold uppercase tracking-wider;
+  }
+  .badge-sale {
+    @apply inline-block px-2 py-0.5 bg-accent text-white text-[10px] font-semibold uppercase tracking-wider;
   }
 
   .text-xsmall-regular {
@@ -108,5 +168,56 @@
 
   .text-3xl-semi {
     @apply text-[32px] leading-[44px] font-semibold;
+  }
+
+  /* Mobile PWA sticky bottom bar (PDP add-to-cart, cart summary, checkout,
+     review submit). Blur + hairline top, padded for the home-indicator safe
+     area. Mobile-only (small: overrides restore the desktop flow layout). */
+  .sticky-bottom-bar {
+    @apply fixed bottom-0 inset-x-0 z-40 border-t border-line bg-paper/95 backdrop-blur-md;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem);
+  }
+}
+
+@layer utilities {
+  /* Safe-area helpers for notch / home-indicator on installed PWA. */
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .mb-safe {
+    margin-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Shimmer placeholder shown behind product images while they lazy-load.
+     Sits under the (opaque, object-cover) <Image>, so it's fully covered
+     once the image paints — no client JS needed. */
+  .img-skeleton {
+    background-color: var(--surface, #f2efe9);
+    background-image: linear-gradient(
+      100deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.55) 45%,
+      transparent 70%
+    );
+    background-size: 200% 100%;
+    animation: img-shimmer 1.4s ease-in-out infinite;
+  }
+
+  @keyframes img-shimmer {
+    0% {
+      background-position: 150% 0;
+    }
+    100% {
+      background-position: -50% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .img-skeleton {
+      animation: none;
+    }
   }
 }

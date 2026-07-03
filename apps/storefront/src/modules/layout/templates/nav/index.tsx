@@ -1,68 +1,88 @@
 import { Suspense } from "react"
 
-import { listLocales } from "@lib/data/locales"
-import { getLocale } from "@lib/data/locale-actions"
-import { listRegions } from "@lib/data/regions"
-import { StoreRegion } from "@medusajs/types"
+import { retrieveCustomer } from "@lib/data/customer"
+import { ROUTES } from "@lib/routes"
+import { ArrowRightOnRectangle, Heart, ShoppingBag, User } from "@medusajs/icons"
+import AnnouncementBar from "@modules/layout/components/announcement-bar"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import CartButton from "@modules/layout/components/cart-button"
-import SideMenu from "@modules/layout/components/side-menu"
+import NavLinks, { NavLink } from "@modules/layout/components/nav-links"
+import NavSearch from "@modules/layout/components/nav-search"
+
+// Shared Routine header (design_handoff wireframe screen 01): dark utility strip
+// → header with logo, primary menu, search, account/wishlist/cart. NAM/NỮ point
+// at the gender product categories (seeded handles men/women; unisex → both).
+// Active-page highlighting lives in <NavLinks/>.
+//
+// Responsive strategy (Medusa breakpoints: small=1024, large=1440):
+// ≥ small → full web header (horizontal menu, search, account, wishlist, cart).
+// < small → mobile: logo + cart icon only; the bottom tab bar handles nav.
+// No hamburger — every width is covered by either the web menu or the bottom nav.
+const MENU: NavLink[] = [
+  { label: "NAM", href: ROUTES.menCategory },
+  { label: "NỮ", href: ROUTES.womenCategory },
+  { label: "VỀ ROUTINE", href: ROUTES.about },
+  { label: "ƯU ĐÃI", href: ROUTES.offers, accent: true },
+]
 
 export default async function Nav() {
-  const [regions, locales, currentLocale] = await Promise.all([
-    listRegions().then((regions: StoreRegion[]) => regions),
-    listLocales(),
-    getLocale(),
-  ])
+  const customer = await retrieveCustomer().catch(() => null)
 
   return (
-    <div className="sticky top-0 inset-x-0 z-50 group">
-      <header className="relative h-16 mx-auto border-b bg-white/80 backdrop-blur-md border-slate-100/80 shadow-sm/50 transition-colors duration-200">
-        <nav className="content-container flex items-center justify-between w-full h-full text-small-regular text-slate-700">
-          <div className="flex-1 basis-0 h-full flex items-center gap-x-6">
-            <div className="h-full flex items-center">
-              <SideMenu regions={regions} locales={locales} currentLocale={currentLocale} />
-            </div>
-            {/* Direct Links */}
-            <div className="hidden large:flex items-center gap-x-6 h-full">
-              <LocalizedClientLink
-                className="font-medium text-slate-600 hover:text-slate-900 transition-colors"
-                href="/store"
-                data-testid="nav-store-link-direct"
-              >
-                Cửa Hàng
-              </LocalizedClientLink>
-            </div>
-          </div>
+    <div className="sticky top-0 inset-x-0 z-50">
+      {/* Utility strip (dismissible) */}
+      <AnnouncementBar />
 
-          <div className="flex items-center h-full">
+      <header className="relative h-16 border-b border-line bg-paper/95 backdrop-blur-md">
+        <nav className="content-container flex items-center gap-6 w-full h-full text-sm text-ink">
+          {/* Logo */}
+          <LocalizedClientLink
+            href={ROUTES.home}
+            className="font-display text-xl font-extrabold text-ink uppercase tracking-[0.2em] hover:opacity-80 transition-opacity"
+            data-testid="nav-store-link"
+          >
+            ROUTINE
+          </LocalizedClientLink>
+
+          {/* Primary menu */}
+          <NavLinks links={MENU} />
+
+          <div className="flex-1" />
+
+          {/* Search box */}
+          <NavSearch />
+
+          {/* Right icons — uniform 22px. Account shows the user icon + name when
+              signed in, or a login (door) icon + "Đăng nhập" for guests. */}
+          <div className="flex items-center gap-4 text-[13px] font-semibold">
             <LocalizedClientLink
-              href="/"
-              className="text-xl font-black text-slate-900 tracking-tight hover:opacity-80 transition-opacity"
-              data-testid="nav-store-link"
+              href={ROUTES.account}
+              className="hidden small:flex items-center gap-1.5 text-ink hover:text-accent transition-colors"
+              data-testid="nav-account-link"
             >
-              MEDUSA <span className="text-blue-600">STORE</span>
+              {customer ? (
+                <User className="h-[22px] w-[22px]" />
+              ) : (
+                <ArrowRightOnRectangle className="h-[22px] w-[22px]" />
+              )}
+              <span>{customer ? customer.first_name || "Tài khoản" : "Đăng nhập"}</span>
             </LocalizedClientLink>
-          </div>
-
-          <div className="flex items-center gap-x-6 h-full flex-1 basis-0 justify-end">
-            <div className="hidden small:flex items-center gap-x-6 h-full">
-              <LocalizedClientLink
-                className="font-medium text-slate-600 hover:text-slate-900 transition-colors"
-                href="/account"
-                data-testid="nav-account-link"
-              >
-                Tài Khoản
-              </LocalizedClientLink>
-            </div>
+            <LocalizedClientLink
+              href={ROUTES.wishlist}
+              className="hidden small:flex items-center text-ink hover:text-accent transition-colors"
+              aria-label="Yêu thích"
+            >
+              <Heart className="h-[22px] w-[22px]" />
+            </LocalizedClientLink>
             <Suspense
               fallback={
                 <LocalizedClientLink
-                  className="font-medium text-slate-600 hover:text-slate-900 flex gap-2 transition-colors"
-                  href="/cart"
+                  href={ROUTES.cart}
+                  className="flex items-center text-ink hover:text-accent transition-colors"
                   data-testid="nav-cart-link"
+                  aria-label="Giỏ hàng"
                 >
-                  Giỏ Hàng (0)
+                  <ShoppingBag className="h-[22px] w-[22px]" />
                 </LocalizedClientLink>
               }
             >

@@ -35,9 +35,12 @@ export function Pagination({
   ) => (
     <button
       key={p}
-      className={clx("txt-xlarge-plus text-ui-fg-muted", {
-        "text-ui-fg-base hover:text-ui-fg-subtle": isCurrent,
-      })}
+      className={clx(
+        "flex h-[34px] w-[34px] items-center justify-center rounded-[10px] text-xs font-semibold text-ink hover:border-ink border border-transparent transition-colors",
+        {
+          "bg-ink text-white hover:border-transparent": isCurrent,
+        }
+      )}
       disabled={isCurrent}
       onClick={() => handlePageChange(p)}
     >
@@ -49,9 +52,9 @@ export function Pagination({
   const renderEllipsis = (key: string) => (
     <span
       key={key}
-      className="txt-xlarge-plus text-ui-fg-muted items-center cursor-default"
+      className="flex h-[34px] w-[34px] items-center justify-center text-xs text-faint cursor-default"
     >
-      ...
+      ···
     </span>
   )
 
@@ -108,7 +111,27 @@ export function Pagination({
   // Render the component
   return (
     <div className="flex justify-center w-full mt-12">
-      <div className="flex gap-3 items-end" data-testid={dataTestid}>{renderPageButtons()}</div>
+      <div className="flex gap-2 items-center" data-testid={dataTestid}>
+        <button
+          type="button"
+          aria-label="Trang trước"
+          disabled={page <= 1}
+          onClick={() => handlePageChange(page - 1)}
+          className="flex h-[34px] w-[34px] items-center justify-center rounded-[10px] border border-line-strong text-xs text-ink disabled:text-faint disabled:cursor-not-allowed hover:border-ink transition-colors"
+        >
+          ‹
+        </button>
+        {renderPageButtons()}
+        <button
+          type="button"
+          aria-label="Trang sau"
+          disabled={page >= totalPages}
+          onClick={() => handlePageChange(page + 1)}
+          className="flex h-[34px] w-[34px] items-center justify-center rounded-[10px] border border-line-strong text-xs text-ink disabled:text-faint disabled:cursor-not-allowed hover:border-ink transition-colors"
+        >
+          ›
+        </button>
+      </div>
     </div>
   )
 }

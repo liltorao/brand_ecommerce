@@ -1,14 +1,30 @@
 import { Metadata } from "next"
 
-import FeaturedProducts from "@modules/home/components/featured-products"
-import Hero from "@modules/home/components/hero"
-import { listCollections } from "@lib/data/collections"
 import { getRegion } from "@lib/data/regions"
+import { organizationJsonLd, websiteJsonLd } from "@lib/util/structured-data"
+import JsonLd from "@modules/common/components/json-ld"
+import CategoryTiles from "@modules/home/components/category-tiles"
+import GenderBanners from "@modules/home/components/gender-banners"
+import Hero from "@modules/home/components/hero"
+import Lookbook from "@modules/home/components/lookbook"
+import NewArrivals from "@modules/home/components/new-arrivals"
+import Newsletter from "@modules/home/components/newsletter"
+import UspStrip from "@modules/home/components/usp-strip"
 
-export const metadata: Metadata = {
-  title: "Medusa Next.js Starter Template",
-  description:
-    "A performant frontend ecommerce starter template with Next.js 15 and Medusa.",
+export async function generateMetadata(props: {
+  params: Promise<{ countryCode: string }>
+}): Promise<Metadata> {
+  const { countryCode } = await props.params
+  const title = "Thời trang tối giản hiện đại | Routine"
+  const description =
+    "Cửa hàng thời trang tối giản: quần áo Nam, Nữ, Trẻ em. Chất liệu tốt, phom dáng chuẩn, giao hàng toàn quốc."
+
+  return {
+    title,
+    description,
+    alternates: { canonical: `/${countryCode}` },
+    openGraph: { title, description, type: "website" },
+  }
 }
 
 export default async function Home(props: {
@@ -20,22 +36,21 @@ export default async function Home(props: {
 
   const region = await getRegion(countryCode)
 
-  const { collections } = await listCollections({
-    fields: "id, handle, title",
-  })
-
-  if (!collections || !region) {
+  if (!region) {
     return null
   }
 
   return (
     <>
+      <JsonLd data={organizationJsonLd()} />
+      <JsonLd data={websiteJsonLd(countryCode)} />
       <Hero />
-      <div className="py-12">
-        <ul className="flex flex-col gap-x-6">
-          <FeaturedProducts collections={collections} region={region} />
-        </ul>
-      </div>
+      <CategoryTiles />
+      <GenderBanners />
+      <NewArrivals region={region} />
+      <Lookbook />
+      <UspStrip />
+      <Newsletter />
     </>
   )
 }

@@ -1,11 +1,13 @@
-import { Badge } from "@modules/common/components/ui"
-
 const PaymentTest = ({ className }: { className?: string }) => {
   return (
-    <Badge color="orange" className={className}>
-      <span className="font-semibold">Attention:</span> For testing purposes
-      only.
-    </Badge>
+    <span
+      className={
+        "inline-block px-2 py-0.5 rounded-full bg-accent/10 text-accent text-[10px] font-semibold " +
+        (className || "")
+      }
+    >
+      Chỉ dùng để kiểm thử
+    </span>
   )
 }
 

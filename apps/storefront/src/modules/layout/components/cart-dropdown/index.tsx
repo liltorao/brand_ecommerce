@@ -7,6 +7,8 @@ import {
   Transition,
 } from "@headlessui/react"
 import { convertToLocale } from "@lib/util/money"
+import { ROUTES } from "@lib/routes"
+import { ShoppingBag } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
 import { Button } from "@modules/common/components/ui"
 import DeleteButton from "@modules/common/components/delete-button"
@@ -82,14 +84,17 @@ const CartDropdown = ({
       <Popover className="relative h-full">
         <PopoverButton className="h-full focus:outline-none">
           <LocalizedClientLink
-            className="font-medium text-slate-600 hover:text-slate-900 transition-colors flex items-center gap-1"
-            href="/cart"
+            className="relative flex items-center text-ink hover:text-accent transition-colors"
+            href={ROUTES.cart}
             data-testid="nav-cart-link"
+            aria-label={`Giỏ hàng (${totalItems})`}
           >
-            <span>Giỏ Hàng</span>
-            <span className="bg-slate-100 text-slate-700 text-[10px] px-2 py-0.5 rounded-full font-bold">
-              {totalItems}
-            </span>
+            <ShoppingBag className="h-[22px] w-[22px]" />
+            {totalItems > 0 && (
+              <span className="absolute -right-2 -top-2 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold leading-none text-white">
+                {totalItems}
+              </span>
+            )}
           </LocalizedClientLink>
         </PopoverButton>
         <Transition
@@ -127,7 +132,7 @@ const CartDropdown = ({
                         data-testid="cart-item"
                       >
                         <LocalizedClientLink
-                          href={`/products/${item.product_handle}`}
+                          href={ROUTES.product(item.product_handle!)}
                           className="w-20 h-20 overflow-hidden rounded-xl border border-slate-100 bg-slate-50"
                         >
                           <Thumbnail
@@ -143,7 +148,7 @@ const CartDropdown = ({
                               <div className="flex flex-col overflow-hidden mr-3">
                                 <h3 className="text-sm font-bold text-slate-900 truncate hover:text-blue-600 transition-colors">
                                   <LocalizedClientLink
-                                    href={`/products/${item.product_handle}`}
+                                    href={ROUTES.product(item.product_handle!)}
                                     data-testid="product-link"
                                   >
                                     {item.title}
@@ -201,7 +206,7 @@ const CartDropdown = ({
                       })}
                     </span>
                   </div>
-                  <LocalizedClientLink href="/cart" passHref>
+                  <LocalizedClientLink href={ROUTES.cart} passHref>
                     <button
                       className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded-xl transition-colors active:scale-[0.98]"
                       data-testid="go-to-cart-button"
@@ -221,7 +226,7 @@ const CartDropdown = ({
                   </div>
                   <span className="text-sm font-medium text-slate-600">Chưa có sản phẩm nào trong giỏ hàng.</span>
                   <div className="mt-2">
-                    <LocalizedClientLink href="/store">
+                    <LocalizedClientLink href={ROUTES.store}>
                       <>
                         <span className="sr-only">Go to all products page</span>
                         <button 
