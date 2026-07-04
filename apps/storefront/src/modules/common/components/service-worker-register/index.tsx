@@ -2,7 +2,7 @@
 
 import { useEffect } from "react"
 
-// Registers the Routine PWA service worker (public/sw.js) — MOBILE ONLY.
+// Registers the Puzzles PWA service worker (public/sw.js) — MOBILE ONLY.
 // The PWA (offline shell + installability) is scoped to mobile viewports
 // (< 1024px, matching the mobile chrome breakpoint), so desktop gets neither
 // the service worker nor an install prompt. Skipped in dev so it never

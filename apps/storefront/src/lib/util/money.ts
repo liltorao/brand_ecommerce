@@ -15,6 +15,13 @@ export const convertToLocale = ({
   maximumFractionDigits,
   locale,
 }: ConvertToLocaleParams) => {
+  // Guard against a missing/invalid amount so the UI never renders "NaN ₫"
+  // (e.g. a shipping option whose price failed to resolve). Show an em dash
+  // placeholder instead.
+  if (typeof amount !== "number" || !Number.isFinite(amount)) {
+    return "—"
+  }
+
   // VND is displayed with Vietnamese grouping (199.000 ₫). Fall back to en-US
   // for other currencies (e.g. the dev seed's EUR region).
   const resolvedLocale =

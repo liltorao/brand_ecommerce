@@ -16,8 +16,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const { countryCode } = await props.params
 
   return {
-    title: "Tìm kiếm | Routine",
-    description: "Tìm kiếm sản phẩm thời trang tại Routine.",
+    title: "Tìm kiếm | Puzzles",
+    description: "Tìm kiếm sản phẩm thời trang tại Puzzles.",
     alternates: { canonical: `/${countryCode}/search` },
     // Query-driven result pages carry no standalone SEO value.
     robots: { index: false, follow: true },

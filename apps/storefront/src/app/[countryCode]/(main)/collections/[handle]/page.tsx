@@ -63,8 +63,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     notFound()
   }
 
-  const title = `${collection.title} | Routine`
-  const description = `Bộ sưu tập ${collection.title} tại Routine.`
+  const title = `${collection.title} | Puzzles`
+  const description = `Bộ sưu tập ${collection.title} tại Puzzles.`
 
   return {
     title,

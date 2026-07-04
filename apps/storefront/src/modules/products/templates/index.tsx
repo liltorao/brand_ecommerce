@@ -73,12 +73,18 @@ const ProductTemplate = async ({
       <JsonLd data={breadcrumbJsonLd(breadcrumbItems)} />
       <ProductOnboardingCta />
 
-      <div className="content-container py-6 small:py-10" data-testid="product-container">
+      <div
+        className="content-container py-6 small:py-10"
+        data-testid="product-container"
+      >
         <nav
           aria-label="Breadcrumb"
           className="flex items-center gap-2 text-xs text-muted mb-6"
         >
-          <LocalizedClientLink href="/" className="hover:text-ink transition-colors">
+          <LocalizedClientLink
+            href="/"
+            className="hover:text-ink transition-colors"
+          >
             Trang chủ
           </LocalizedClientLink>
           {primaryCategory && (
@@ -96,7 +102,9 @@ const ProductTemplate = async ({
           <span className="text-ink font-medium truncate">{product.title}</span>
         </nav>
 
-        <div className="grid gap-8 small:gap-10 small:grid-cols-[minmax(0,1fr)_400px] small:items-start">
+        {/* Gallery column capped so a 3:4 image + the buy panel fit above the
+            fold without scrolling; both columns centered for balance. */}
+        <div className="grid gap-8 small:grid-cols-[minmax(0,545px)_400px] small:items-start small:justify-center small:gap-12">
           <ImageGallery images={images} title={product.title} />
 
           <div className="flex flex-col gap-y-6 small:sticky small:top-24">
@@ -107,7 +115,11 @@ const ProductTemplate = async ({
             />
             <Suspense
               fallback={
-                <ProductActions disabled={true} product={product} region={region} />
+                <ProductActions
+                  disabled={true}
+                  product={product}
+                  region={region}
+                />
               }
             >
               <ProductActionsWrapper id={product.id} region={region} />

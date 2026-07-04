@@ -290,7 +290,7 @@ new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" }).format(am
 - Reuse shared leaves from `modules/common/components`. One product card, used by listing / related / wishlist / recently-viewed (DRY).
 - Import via aliases `@lib/*`, `@modules/*`.
 
-### 3.8 Design tokens — Routine design system (AUTHORITATIVE)
+### 3.8 Design tokens — Puzzles design system (AUTHORITATIVE)
 
 Source of truth: `design_handoff_routine_ecommerce/` (`README.md` tokens; `Routine Mobile Hi-fi.dc.html` for exact values). Palette + fonts centralized in `apps/storefront/tailwind.config.js` + `app/layout.tsx`. **Use these tokens — do not reintroduce ad-hoc `slate-*` / `blue-*` or old taupe/red:**
 
@@ -298,7 +298,7 @@ Source of truth: `design_handoff_routine_ecommerce/` (`README.md` tokens; `Routi
 - `paper` (`#fff`), `paper-warm` (`#faf8f4`, cart/checkout/account bg), `surface` (`#f2efe9`, chips/inputs/placeholders).
 - `line` (`#eee7db`) — hairlines/borders. `muted` (`#8a8578`) — secondary text. `faint` (`#b3ac9f`) — placeholder/empty stars/chevrons.
 - `accent` (`#b23a2e`) — sale tag, sale price, emphasis CTA, stars, progress. **Tweakable.**
-- **Fonts:** `font-display` = Bricolage Grotesque (headings, ROUTINE logo, weights 700/800, negative tracking); `font-sans` = Archivo (body/UI). Loaded via `next/font` in `app/layout.tsx`.
+- **Fonts:** `font-display` = Bricolage Grotesque (headings, PUZZLES logo, weights 700/800, negative tracking); `font-sans` = Archivo (body/UI). Loaded via `next/font` in `app/layout.tsx`.
 - Shape: product card radius `10px`, CTA height 52–54px, product image `aspect-[3/4]`, screen padding 20–22px.
 - Reusable primitives in `globals.css`: `.btn-primary` (ink/black), `.btn-outline`, `.badge-sale` (accent).
 - Rebuild rule: **layout ← wireframe web, style ← hi-fi**. Use real Medusa data + region price helper — never hardcode `"349.000đ"`.

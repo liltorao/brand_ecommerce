@@ -87,6 +87,7 @@ const CartDropdown = ({
             className="relative flex items-center text-ink hover:text-accent transition-colors"
             href={ROUTES.cart}
             data-testid="nav-cart-link"
+            data-fly-target="cart"
             aria-label={`Giỏ hàng (${totalItems})`}
           >
             <ShoppingBag className="h-[22px] w-[22px]" />

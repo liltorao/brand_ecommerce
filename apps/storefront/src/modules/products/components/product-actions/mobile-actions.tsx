@@ -17,7 +17,7 @@ type MobileActionsProps = {
   updateOptions: (optionId: string, value: string) => void
   isValueDisabled: (optionId: string, value: string) => boolean
   inStock?: boolean
-  handleAddToCart: () => void
+  handleAddToCart: (source?: HTMLElement | null) => void
   isAdding?: boolean
   show: boolean
   optionsDisabled: boolean
@@ -96,7 +96,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
 
             <button
               type="button"
-              onClick={handleAddToCart}
+              onClick={(e) => handleAddToCart(e.currentTarget)}
               disabled={!inStock || !variant}
               className="flex-1 h-[52px] rounded-[12px] bg-ink text-white text-xs font-semibold uppercase tracking-wide flex items-center justify-center gap-2 disabled:opacity-40 disabled:pointer-events-none"
               data-testid="mobile-cart-button"

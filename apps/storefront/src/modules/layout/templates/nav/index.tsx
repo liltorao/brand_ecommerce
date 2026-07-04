@@ -9,7 +9,7 @@ import CartButton from "@modules/layout/components/cart-button"
 import NavLinks, { NavLink } from "@modules/layout/components/nav-links"
 import NavSearch from "@modules/layout/components/nav-search"
 
-// Shared Routine header (design_handoff wireframe screen 01): dark utility strip
+// Shared Puzzles header (design_handoff wireframe screen 01): dark utility strip
 // → header with logo, primary menu, search, account/wishlist/cart. NAM/NỮ point
 // at the gender product categories (seeded handles men/women; unisex → both).
 // Active-page highlighting lives in <NavLinks/>.
@@ -21,7 +21,7 @@ import NavSearch from "@modules/layout/components/nav-search"
 const MENU: NavLink[] = [
   { label: "NAM", href: ROUTES.menCategory },
   { label: "NỮ", href: ROUTES.womenCategory },
-  { label: "VỀ ROUTINE", href: ROUTES.about },
+  { label: "VỀ PUZZLES", href: ROUTES.about },
   { label: "ƯU ĐÃI", href: ROUTES.offers, accent: true },
 ]
 
@@ -41,7 +41,7 @@ export default async function Nav() {
             className="font-display text-xl font-extrabold text-ink uppercase tracking-[0.2em] hover:opacity-80 transition-opacity"
             data-testid="nav-store-link"
           >
-            ROUTINE
+            PUZZLES
           </LocalizedClientLink>
 
           {/* Primary menu */}
@@ -70,6 +70,7 @@ export default async function Nav() {
             <LocalizedClientLink
               href={ROUTES.wishlist}
               className="hidden small:flex items-center text-ink hover:text-accent transition-colors"
+              data-fly-target="wishlist"
               aria-label="Yêu thích"
             >
               <Heart className="h-[22px] w-[22px]" />
@@ -80,6 +81,7 @@ export default async function Nav() {
                   href={ROUTES.cart}
                   className="flex items-center text-ink hover:text-accent transition-colors"
                   data-testid="nav-cart-link"
+                  data-fly-target="cart"
                   aria-label="Giỏ hàng"
                 >
                   <ShoppingBag className="h-[22px] w-[22px]" />

@@ -26,7 +26,7 @@ const OrderOverview = ({ orders }: { orders: HttpTypes.StoreOrder[] }) => {
         Chưa có đơn hàng nào
       </h2>
       <p className="text-sm text-muted">
-        Bạn chưa đặt đơn hàng nào, hãy khám phá bộ sưu tập của Routine.
+        Bạn chưa đặt đơn hàng nào, hãy khám phá bộ sưu tập của Puzzles.
       </p>
       <LocalizedClientLink href="/" className="btn-outline h-[42px] px-6 text-xs">
         Tiếp tục mua sắm

@@ -1,11 +1,11 @@
 /*
- * Routine PWA service worker (hand-written, no build plugin).
+ * Puzzles PWA service worker (hand-written, no build plugin).
  * Strategy:
  *  - Navigations: network-first, fall back to cached page, then /offline.
  *  - Static assets (_next/static, fonts, images, icons): stale-while-revalidate.
  *  - Never caches Medusa API / store data (always fresh commerce data).
  */
-const VERSION = "routine-v1"
+const VERSION = "puzzles-v1"
 const SHELL_CACHE = `${VERSION}-shell`
 const ASSET_CACHE = `${VERSION}-assets`
 const OFFLINE_URL = "/offline"

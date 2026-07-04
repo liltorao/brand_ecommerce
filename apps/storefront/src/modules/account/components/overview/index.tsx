@@ -28,6 +28,22 @@ const TABS: { key: OrderStatusBucket | "all"; label: string }[] = [
 const Overview = ({ customer, orders }: OverviewProps) => {
   const [activeTab, setActiveTab] = useState<OrderStatusBucket | "all">("all")
 
+  // Per-status counts so each tab shows how many orders it holds (empty tabs
+  // read "0"), making the status filter self-explanatory.
+  const counts = useMemo(() => {
+    const base: Record<OrderStatusBucket | "all", number> = {
+      all: orders?.length ?? 0,
+      pending: 0,
+      shipping: 0,
+      delivered: 0,
+      canceled: 0,
+    }
+    for (const order of orders ?? []) {
+      base[getOrderStatusBucket(order)] += 1
+    }
+    return base
+  }, [orders])
+
   const filteredOrders = useMemo(() => {
     if (!orders) return []
     if (activeTab === "all") return orders
@@ -62,12 +78,25 @@ const Overview = ({ customer, orders }: OverviewProps) => {
             key={tab.key}
             type="button"
             onClick={() => setActiveTab(tab.key)}
+            aria-pressed={activeTab === tab.key}
             className={clx(
-              "shrink-0 whitespace-nowrap border-b-2 border-transparent pb-2.5 text-muted transition-colors",
-              { "border-ink text-ink": activeTab === tab.key }
+              "flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 pb-2.5 transition-colors",
+              activeTab === tab.key
+                ? "border-ink text-ink"
+                : "border-transparent text-muted hover:text-ink"
             )}
           >
             {tab.label}
+            <span
+              className={clx(
+                "rounded-full px-1.5 py-0.5 text-[11px] font-bold leading-none transition-colors",
+                activeTab === tab.key
+                  ? "bg-ink text-white"
+                  : "bg-surface text-muted"
+              )}
+            >
+              {counts[tab.key]}
+            </span>
           </button>
         ))}
       </div>

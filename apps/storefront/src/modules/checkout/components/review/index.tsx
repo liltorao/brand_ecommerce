@@ -36,7 +36,7 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
           <p className="text-xs text-muted leading-relaxed mt-3 mb-5">
             Bằng việc nhấn nút Đặt hàng, bạn xác nhận đã đọc, hiểu và đồng ý
             với Điều khoản sử dụng, Điều khoản bán hàng và Chính sách đổi trả
-            của Routine.
+            của Puzzles.
           </p>
           <PaymentButton cart={cart} data-testid="submit-order-button" />
         </>

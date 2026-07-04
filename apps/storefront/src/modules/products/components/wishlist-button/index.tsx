@@ -1,16 +1,21 @@
 "use client"
 
 import { addToWishlist, removeFromWishlist } from "@lib/data/wishlist"
+import { flyToTarget } from "@lib/util/fly-to-target"
 import { toast } from "@medusajs/ui"
 import { useParams, useRouter } from "next/navigation"
-import { useState, useTransition } from "react"
+import { useRef, useState, useTransition } from "react"
 
 // Heart toggle (design_handoff hi-fi: ♡ pill on product cards / PDP). Optimistic
-// local state; persists via the wishlist store module. Guests are sent to login
-// (with a toast) instead of silently reverting. Rendered OUTSIDE the card's <a>
-// so it never nests a button in a link.
+// local state; persists via the wishlist store module. On a successful *add* the
+// product image flies into the wishlist icon (no toast); guests are sent to
+// login instead. Rendered OUTSIDE the card's <a> so it never nests a button in a
+// link.
 type WishlistButtonProps = {
   productId: string
+  // Product image flown into the wishlist icon on add (falls back to a neutral
+  // tile when absent).
+  imageUrl?: string | null
   initiallyActive?: boolean
   className?: string
   size?: "sm" | "lg"
@@ -18,6 +23,7 @@ type WishlistButtonProps = {
 
 const WishlistButton = ({
   productId,
+  imageUrl,
   initiallyActive = false,
   className = "",
   size = "sm",
@@ -26,6 +32,7 @@ const WishlistButton = ({
   const { countryCode } = useParams()
   const [active, setActive] = useState(initiallyActive)
   const [isPending, startTransition] = useTransition()
+  const buttonRef = useRef<HTMLButtonElement>(null)
 
   const cc = typeof countryCode === "string" ? countryCode : ""
 
@@ -36,15 +43,17 @@ const WishlistButton = ({
     const next = !active
     setActive(next) // optimistic
 
+    // Fire the fly-in immediately on add so it tracks the tap, not the network.
+    if (next) {
+      flyToTarget("wishlist", buttonRef.current, imageUrl)
+    }
+
     startTransition(async () => {
       const res = next
         ? await addToWishlist(productId)
         : await removeFromWishlist(productId)
 
       if (res.ok) {
-        toast.success(
-          next ? "Đã thêm vào yêu thích" : "Đã xoá khỏi yêu thích"
-        )
         return
       }
 
@@ -63,6 +72,7 @@ const WishlistButton = ({
 
   return (
     <button
+      ref={buttonRef}
       type="button"
       onClick={toggle}
       disabled={isPending}

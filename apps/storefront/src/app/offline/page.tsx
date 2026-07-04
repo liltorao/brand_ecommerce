@@ -1,7 +1,7 @@
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Ngoại tuyến — Routine",
+  title: "Ngoại tuyến — Puzzles",
 }
 
 // Offline fallback served by the service worker when a navigation fails and

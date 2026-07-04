@@ -2,9 +2,9 @@
 
 import { addToCart } from "@lib/data/cart"
 import { useIntersection } from "@lib/hooks/use-in-view"
+import { flyToTarget } from "@lib/util/fly-to-target"
 import { getProductPrice } from "@lib/util/get-product-price"
 import { HttpTypes } from "@medusajs/types"
-import { toast } from "@medusajs/ui"
 import { clx } from "@modules/common/components/ui"
 import SizeGuide from "@modules/products/components/size-guide"
 import { VariantPrice } from "types/global"
@@ -41,7 +41,7 @@ const isVariantInStock = (variant: HttpTypes.StoreProductVariant): boolean => {
 }
 
 // Price block — intentionally not reusing `../product-price` (out of this
-// phase's file ownership); the Routine PDP wants a larger accent price +
+// phase's file ownership); the Puzzles PDP wants a larger accent price +
 // strike + sale tag than that shared preview-card component renders.
 const PriceBlock = ({ price }: { price: VariantPrice | null }) => {
   if (!price) {
@@ -187,22 +187,25 @@ export default function ProductActions({
   const canPurchase =
     inStock && !!selectedVariant && !disabled && !!isValidVariant
 
-  const handleAddToCart = async () => {
+  const handleAddToCart = async (source?: HTMLElement | null) => {
     if (!selectedVariant?.id) return
 
     setActionError(null)
     setIsAdding(true)
+
+    // Fly the product image into the cart icon (replaces the old toast). Fired
+    // before the request so it tracks the tap, not the network round-trip.
+    flyToTarget(
+      "cart",
+      source,
+      product.thumbnail || product.images?.[0]?.url
+    )
 
     try {
       await addToCart({
         variantId: selectedVariant.id,
         quantity,
         countryCode,
-      })
-      toast.success("Đã thêm vào giỏ hàng", {
-        description: `${product.title}${
-          selectedVariant.title ? ` · ${selectedVariant.title}` : ""
-        }`,
       })
     } catch (error) {
       setActionError(
@@ -304,7 +307,7 @@ export default function ProductActions({
 
           <button
             type="button"
-            onClick={handleAddToCart}
+            onClick={(e) => handleAddToCart(e.currentTarget)}
             disabled={!canPurchase || isAdding || isBuyingNow}
             className="btn-primary flex-1 disabled:opacity-40 disabled:pointer-events-none"
             data-testid="add-product-button"

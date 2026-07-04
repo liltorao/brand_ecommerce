@@ -1,13 +1,13 @@
 import { MetadataRoute } from "next"
 
-// PWA manifest for the Routine mobile web app. Served at /manifest.webmanifest.
+// PWA manifest for the Puzzles mobile web app. Served at /manifest.webmanifest.
 // Monochrome brand: near-black ink chrome (#141414) on warm paper background.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Routine — Thời trang",
-    short_name: "Routine",
+    name: "Puzzles — Thời trang",
+    short_name: "Puzzles",
     description:
-      "Routine — thời trang nam nữ. Mua sắm áo phông, hoodie, sơ mi chính hãng.",
+      "Puzzles — thời trang nam nữ. Mua sắm áo phông, hoodie, sơ mi chính hãng.",
     lang: "vi",
     start_url: "/",
     scope: "/",

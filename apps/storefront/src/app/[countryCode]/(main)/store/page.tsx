@@ -20,9 +20,9 @@ type Params = {
 
 export async function generateMetadata(props: Params): Promise<Metadata> {
   const { countryCode } = await props.params
-  const title = "Cửa hàng | Routine"
+  const title = "Cửa hàng | Puzzles"
   const description =
-    "Khám phá toàn bộ sản phẩm thời trang Routine — áo thun, hoodie, sơ mi."
+    "Khám phá toàn bộ sản phẩm thời trang Puzzles — áo thun, hoodie, sơ mi."
 
   return {
     title,
