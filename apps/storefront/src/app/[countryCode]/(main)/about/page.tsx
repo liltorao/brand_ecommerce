@@ -11,30 +11,30 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const { countryCode } = await props.params
 
   return {
-    title: "Về Routine | Routine",
+    title: "Về Puzzles | Puzzles",
     description:
-      "Routine — thương hiệu thời trang tối giản hiện đại cho người Việt. Câu chuyện, giá trị và cam kết của chúng tôi.",
+      "Puzzles — thương hiệu thời trang lấy cảm hứng từ quán bar huyền thoại trong sitcom. Mỗi món đồ là một mảnh ghép để bạn tự lắp nên phong cách của riêng mình.",
     alternates: { canonical: `/${countryCode}/about` },
   }
 }
 
-// Cột giá trị thương hiệu — nội dung tĩnh, dựng theo design tokens Routine.
+// Cột giá trị thương hiệu — nội dung tĩnh, dựng theo design tokens Puzzles.
 const PILLARS = [
+  {
+    title: "Mảnh ghép linh hoạt",
+    body: "Mỗi thiết kế phối được với phần còn lại trong tủ đồ. Bảng màu trung tính, phom gọn — ghép kiểu nào cũng ăn nhập.",
+  },
   {
     title: "Chất liệu bền vững",
     body: "Cotton, nỉ bông và vải kỹ thuật được tuyển chọn kỹ — thoáng, giữ form và bền qua nhiều lần giặt.",
-  },
-  {
-    title: "Thiết kế tối giản",
-    body: "Phom dáng gọn gàng, bảng màu trung tính, dễ phối. Ít chi tiết thừa, tôn vẻ ngoài mỗi ngày.",
   },
   {
     title: "Giá minh bạch",
     body: "Bán trực tiếp không qua trung gian, giữ mức giá hợp lý cho chất lượng bạn thực sự nhận được.",
   },
   {
-    title: "Dịch vụ tận tâm",
-    body: "Freeship đơn từ 500K, đổi trả trong 30 ngày và đội ngũ tư vấn size sẵn sàng hỗ trợ.",
+    title: "Câu chuyện của bạn",
+    body: "Không có luật mặc cố định. Chúng tôi làm nền, bạn viết nên phong cách — mỗi người một lời giải.",
   },
 ]
 
@@ -48,12 +48,13 @@ export default function AboutPage() {
             Về chúng tôi
           </span>
           <h1 className="font-display text-3xl font-extrabold uppercase tracking-tight text-ink small:text-5xl">
-            Routine
+            Puzzles
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted small:text-base">
-            Routine là thương hiệu thời trang tối giản hiện đại dành cho người
-            Việt — nơi những món đồ cơ bản được làm chỉn chu để bạn mặc mỗi ngày,
-            tự tin trong mọi hoàn cảnh.
+            Puzzles lấy cảm hứng từ một quán bar huyền thoại trong sitcom — nơi
+            một nhóm bạn biến những buổi tối bình thường thành câu chuyện đáng
+            nhớ. Chúng tôi mang tinh thần ấy vào tủ đồ: mỗi món là một mảnh ghép
+            để bạn tự lắp nên phong cách của riêng mình.
           </p>
         </div>
       </section>
@@ -65,15 +66,20 @@ export default function AboutPage() {
             Câu chuyện của chúng tôi
           </h2>
           <p className="text-sm leading-relaxed text-muted">
-            Chúng tôi bắt đầu từ một câu hỏi đơn giản: vì sao khó tìm được những
-            món đồ cơ bản vừa vặn, chất lượng tốt với mức giá hợp lý? Routine ra
-            đời để trả lời câu hỏi đó — tập trung vào áo thun, hoodie và sơ mi
-            được chăm chút từ chất liệu đến đường may.
+            Trong một bộ sitcom được nhiều người yêu thích, có một quán bar tên
+            là Puzzles. Điều buồn cười là: chẳng ai giải thích nổi vì sao nó lại
+            mang cái tên đó. Và đó mới chính là điều hay. Cái tên là một câu đố —
+            một lời mời để mỗi người tự tìm câu trả lời cho riêng mình.
           </p>
           <p className="text-sm leading-relaxed text-muted">
-            Mỗi sản phẩm là một phần trong “routine” — thói quen mặc đẹp mỗi
-            ngày mà không cần cố gắng. Ít hơn nhưng tốt hơn, đó là cách chúng tôi
-            làm thời trang.
+            Chúng tôi mê ý tưởng đó. Với chúng tôi, thời trang cũng là một trò
+            ghép hình: những mảnh cơ bản — áo thun, hoodie, sơ mi — không có một
+            cách mặc “đúng” duy nhất. Bạn xếp chúng lại theo cách của bạn, và lời
+            giải của mỗi người luôn khác nhau.
+          </p>
+          <p className="text-sm font-medium leading-relaxed text-ink">
+            Vì sao lại là Puzzles? Đó chính là câu đố — và câu trả lời nằm ở cách
+            bạn mặc.
           </p>
         </div>
         <div className="grid grid-cols-3 gap-4 self-center">
@@ -121,10 +127,11 @@ export default function AboutPage() {
       <section className="bg-ink">
         <div className="content-container flex flex-col items-center gap-5 py-14 text-center small:py-20">
           <h2 className="font-display text-2xl font-bold text-white small:text-3xl">
-            Bắt đầu routine của bạn
+            Ghép nên phong cách của bạn
           </h2>
           <p className="max-w-md text-sm text-white/70">
-            Khám phá bộ sưu tập áo thun, hoodie và sơ mi được yêu thích nhất.
+            Khám phá những mảnh ghép cơ bản — áo thun, hoodie và sơ mi — và tự
+            tìm lời giải cho riêng mình.
           </p>
           <LocalizedClientLink
             href={ROUTES.store}

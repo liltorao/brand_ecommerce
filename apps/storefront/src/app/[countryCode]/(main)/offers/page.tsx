@@ -16,9 +16,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const { countryCode } = await props.params
 
   return {
-    title: "Ưu đãi | Routine",
+    title: "Ưu đãi | Puzzles",
     description:
-      "Ưu đãi và quyền lợi thành viên tại Routine: freeship, tích điểm, đổi trả 30 ngày cùng các sản phẩm nổi bật.",
+      "Ưu đãi và quyền lợi thành viên tại Puzzles: freeship, tích điểm, đổi trả 30 ngày cùng các sản phẩm nổi bật.",
     alternates: { canonical: `/${countryCode}/offers` },
   }
 }
@@ -76,7 +76,7 @@ export default async function OffersPage(props: Props) {
             Ưu đãi &amp; Quyền lợi
           </h1>
           <p className="max-w-xl text-sm leading-relaxed text-white/70 small:text-base">
-            Mua sắm tại Routine luôn kèm những quyền lợi thiết thực — giao nhanh,
+            Mua sắm tại Puzzles luôn kèm những quyền lợi thiết thực — giao nhanh,
             đổi trả dễ dàng và tích điểm cho mỗi đơn hàng.
           </p>
         </div>
@@ -107,7 +107,7 @@ export default async function OffersPage(props: Props) {
                   Sản phẩm nổi bật
                 </h2>
                 <p className="text-sm text-muted">
-                  Những thiết kế mới và được yêu thích nhất tại Routine.
+                  Những thiết kế mới và được yêu thích nhất tại Puzzles.
                 </p>
               </div>
               <LocalizedClientLink

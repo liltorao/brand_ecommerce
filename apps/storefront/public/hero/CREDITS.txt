@@ -1,0 +1,16 @@
+Hero / banner photography — source & license
+=============================================
+
+All images in this folder are from Unsplash and used under the Unsplash License
+(https://unsplash.com/license): free to use for commercial and non-commercial
+purposes, no permission or attribution required. Attribution is kept here as good
+practice / provenance.
+
+hero-collection.jpg  https://unsplash.com/photos/1490114538077-0a7f8cb49891
+hero-sale.jpg        https://unsplash.com/photos/1483985988355-763728e1935b
+hero-basics.jpg      https://unsplash.com/photos/1521572163474-6864f9cf17ab
+banner-women.jpg     https://unsplash.com/photos/1479064555552-3ef4979f8908
+
+These are placeholder brand visuals. Replace with your own licensed campaign
+photography when available (drop-in same filenames, or update the paths in
+modules/home/components/hero and gender-banners).

@@ -88,17 +88,17 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   }
 
   const description =
-    product.description?.slice(0, 160) || `${product.title} — Routine.`
+    product.description?.slice(0, 160) || `${product.title} — Puzzles.`
 
   return {
-    title: `${product.title} | Routine`,
+    title: `${product.title} | Puzzles`,
     description,
     alternates: {
       canonical: `/${params.countryCode}/products/${product.handle}`,
     },
     openGraph: {
       type: "website",
-      title: `${product.title} | Routine`,
+      title: `${product.title} | Puzzles`,
       description,
       images: product.thumbnail ? [product.thumbnail] : [],
     },

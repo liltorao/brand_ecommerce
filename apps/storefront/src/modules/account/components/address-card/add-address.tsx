@@ -7,7 +7,6 @@ import { useActionState, useEffect, useState } from "react"
 import { addCustomerAddress } from "@lib/data/customer"
 import useToggleState from "@lib/hooks/use-toggle-state"
 import { HttpTypes } from "@medusajs/types"
-import CountrySelect from "@modules/checkout/components/country-select"
 import ProvinceSelect from "@modules/checkout/components/province-select"
 import { SubmitButton } from "@modules/checkout/components/submit-button"
 import Input from "@modules/common/components/input"
@@ -15,7 +14,7 @@ import Modal from "@modules/common/components/modal"
 import { VN_PHONE_PATTERN, VN_PHONE_TITLE } from "@lib/util/vn-provinces"
 
 const AddAddress = ({
-  region,
+  region: _region,
 }: {
   region: HttpTypes.StoreRegion
   addresses: HttpTypes.StoreCustomerAddress[]
@@ -81,48 +80,35 @@ const AddAddress = ({
                 />
               </div>
               <Input
-                label="Phường/Xã"
-                name="company"
-                autoComplete="organization"
-                data-testid="company-input"
-              />
-              <Input
                 label="Địa chỉ cụ thể"
                 name="address_1"
                 required
                 autoComplete="address-line1"
                 data-testid="address-1-input"
               />
-              <div className="grid grid-cols-[144px_1fr] gap-x-2">
-                <Input
-                  label="Mã bưu điện"
-                  name="postal_code"
+              <div className="grid grid-cols-2 gap-x-2">
+                <ProvinceSelect
+                  name="province"
                   required
-                  autoComplete="postal-code"
-                  data-testid="postal-code-input"
+                  autoComplete="address-level1"
+                  data-testid="state-input"
                 />
                 <Input
-                  label="Quận/Huyện"
+                  label="Phường/Xã"
                   name="city"
                   required
-                  autoComplete="locality"
+                  autoComplete="address-level2"
                   data-testid="city-input"
                 />
               </div>
-              <ProvinceSelect
-                name="province"
-                required
-                autoComplete="address-level1"
-                data-testid="state-input"
+              <Input
+                label="Mã bưu điện (không bắt buộc)"
+                name="postal_code"
+                autoComplete="postal-code"
+                data-testid="postal-code-input"
               />
-              <CountrySelect
-                region={region}
-                name="country_code"
-                placeholder="Quốc gia"
-                required
-                autoComplete="country"
-                data-testid="country-select"
-              />
+              {/* VN-only store: country is fixed. */}
+              <input type="hidden" name="country_code" defaultValue="vn" />
               <Input
                 label="Số điện thoại"
                 name="phone"

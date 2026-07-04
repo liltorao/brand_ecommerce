@@ -13,7 +13,7 @@ type OptionSelectProps = {
   "data-testid"?: string
 }
 
-// Renders a product option as the Routine PDP expects: "Color" → swatch
+// Renders a product option as the Puzzles PDP expects: "Color" → swatch
 // dots, "Size" → button row (sold-out sizes disabled), anything else →
 // generic pill row. Shared by desktop ProductActions and the mobile sticky
 // bar's option sheet.

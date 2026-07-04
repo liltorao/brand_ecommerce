@@ -60,7 +60,7 @@ const AccountNav = ({
                   {customer?.first_name} {customer?.last_name}
                 </span>
                 <span className="inline-flex w-fit items-center rounded-full bg-gradient-to-r from-[#c9a227] to-gold px-2.5 py-0.5 text-[10px] font-bold text-ink">
-                  Thành viên Routine
+                  Thành viên Puzzles
                 </span>
               </div>
             </div>
@@ -109,7 +109,7 @@ const AccountNav = ({
                 {customer?.first_name} {customer?.last_name}
               </span>
               <span className="inline-flex w-fit items-center rounded-full bg-gradient-to-r from-[#c9a227] to-gold px-2.5 py-0.5 text-[10px] font-bold text-ink">
-                Thành viên Routine
+                Thành viên Puzzles
               </span>
             </div>
           </div>
@@ -156,10 +156,10 @@ const AccountNavLink = ({ href, route, children, icon: Icon }: AccountNavLinkPro
     <LocalizedClientLink
       href={href}
       className={clx(
-        "flex items-center gap-2.5 rounded-[8px] px-3 py-2.5 text-sm text-muted transition-colors hover:bg-surface hover:text-ink",
-        {
-          "bg-ink text-white hover:bg-ink hover:text-white": active,
-        }
+        "flex items-center gap-2.5 rounded-[8px] px-3 py-2.5 text-sm transition-colors",
+        active
+          ? "bg-ink text-white"
+          : "text-muted hover:bg-surface hover:text-ink"
       )}
       data-testid={`${href}-link`}
     >

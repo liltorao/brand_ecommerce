@@ -19,7 +19,7 @@ const SideMenuItems = {
   Nữ: ROUTES.womenCategory,
   "Cửa Hàng": ROUTES.store,
   "Ưu Đãi": ROUTES.offers,
-  "Về Routine": ROUTES.about,
+  "Về Puzzles": ROUTES.about,
   "Tài Khoản": ROUTES.account,
   "Giỏ Hàng": ROUTES.cart,
 }

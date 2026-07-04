@@ -12,7 +12,7 @@ type AuthInputProps = React.InputHTMLAttributes<HTMLInputElement> & {
 // with a show/hide toggle for password fields. Deliberately bypasses the
 // shared `modules/common/components/input` (floating-label, ui-* tokens)
 // since this phase doesn't own that file and its look doesn't match the
-// Routine auth screen.
+// Puzzles auth screen.
 const AuthInput = React.forwardRef<HTMLInputElement, AuthInputProps>(
   ({ label, className: _className, type, required, name, ...props }, ref) => {
     const [showPassword, setShowPassword] = useState(false)

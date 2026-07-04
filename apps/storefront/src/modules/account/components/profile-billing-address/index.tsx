@@ -3,7 +3,6 @@
 import React, { useActionState, useEffect, useMemo } from "react"
 
 import Input from "@modules/common/components/input"
-import NativeSelect from "@modules/common/components/native-select"
 import ProvinceSelect from "@modules/checkout/components/province-select"
 import { VN_PHONE_PATTERN, VN_PHONE_TITLE } from "@lib/util/vn-provinces"
 
@@ -120,12 +119,6 @@ const ProfileBillingAddress: React.FC<MyInformationProps> = ({
             />
           </div>
           <Input
-            label="Phường/Xã"
-            name="company"
-            defaultValue={billingAddress?.company || undefined}
-            data-testid="billing-company-input"
-          />
-          <Input
             label="Số điện thoại"
             name="phone"
             type="tel"
@@ -143,42 +136,33 @@ const ProfileBillingAddress: React.FC<MyInformationProps> = ({
             required
             data-testid="billing-address-1-input"
           />
-          <div className="grid grid-cols-[144px_1fr] gap-x-2">
-            <Input
-              label="Mã bưu điện"
-              name="postal_code"
-              defaultValue={billingAddress?.postal_code || undefined}
+          <div className="grid grid-cols-2 gap-x-2">
+            <ProvinceSelect
+              name="province"
+              defaultValue={billingAddress?.province || undefined}
               required
-              data-testid="billing-postcal-code-input"
+              data-testid="billing-province-input"
             />
             <Input
-              label="Quận/Huyện"
+              label="Phường/Xã"
               name="city"
               defaultValue={billingAddress?.city || undefined}
               required
               data-testid="billing-city-input"
             />
           </div>
-          <ProvinceSelect
-            name="province"
-            defaultValue={billingAddress?.province || undefined}
-            data-testid="billing-province-input"
+          <Input
+            label="Mã bưu điện (không bắt buộc)"
+            name="postal_code"
+            defaultValue={billingAddress?.postal_code || undefined}
+            data-testid="billing-postcal-code-input"
           />
-          <NativeSelect
+          {/* VN-only store: country is fixed. */}
+          <input
+            type="hidden"
             name="country_code"
-            defaultValue={billingAddress?.country_code || undefined}
-            required
-            data-testid="billing-country-code-select"
-          >
-            <option value="">-</option>
-            {regionOptions.map((option, i) => {
-              return (
-                <option key={i} value={option?.value}>
-                  {option?.label}
-                </option>
-              )
-            })}
-          </NativeSelect>
+            defaultValue={billingAddress?.country_code || "vn"}
+          />
         </div>
       </AccountInfo>
     </form>

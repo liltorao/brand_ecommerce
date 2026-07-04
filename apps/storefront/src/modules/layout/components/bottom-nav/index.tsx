@@ -1,5 +1,6 @@
 "use client"
 
+import type { FC } from "react"
 import { usePathname, useParams } from "next/navigation"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
@@ -41,11 +42,20 @@ const UserIcon = ({ className }: IconProps) => (
   </svg>
 )
 
-const TABS = [
+type Tab = {
+  href: string
+  label: string
+  Icon: FC<IconProps>
+  match: (p: string) => boolean
+  // Marks a tab as a "fly to" landing zone for the product micro-interaction.
+  flyTarget?: "wishlist"
+}
+
+const TABS: Tab[] = [
   { href: "/", label: "Trang chủ", Icon: HomeIcon, match: (p: string) => p === "" || p === "/" },
   { href: "/store", label: "Danh mục", Icon: GridIcon, match: (p: string) => p.startsWith("/store") || p.startsWith("/categories") || p.startsWith("/collections") },
   { href: "/search", label: "Tìm kiếm", Icon: SearchIcon, match: (p: string) => p.startsWith("/search") },
-  { href: "/account/wishlist", label: "Yêu thích", Icon: HeartIcon, match: (p: string) => p.startsWith("/account/wishlist") },
+  { href: "/account/wishlist", label: "Yêu thích", Icon: HeartIcon, match: (p: string) => p.startsWith("/account/wishlist"), flyTarget: "wishlist" },
   { href: "/account", label: "Tài khoản", Icon: UserIcon, match: (p: string) => p.startsWith("/account") && !p.startsWith("/account/wishlist") },
 ]
 
@@ -74,12 +84,13 @@ const BottomNav = () => {
         aria-label="Điều hướng chính"
       >
         <ul className="flex items-stretch justify-around px-2 pt-2 pb-1.5">
-          {TABS.map(({ href, label, Icon, match }) => {
+          {TABS.map(({ href, label, Icon, match, flyTarget }) => {
             const active = match(appPath)
             return (
               <li key={label} className="flex-1">
                 <LocalizedClientLink
                   href={href}
+                  data-fly-target={flyTarget}
                   className={`flex flex-col items-center gap-[3px] text-[9.5px] transition-colors ${
                     active ? "text-ink font-semibold" : "text-faint font-medium"
                   }`}

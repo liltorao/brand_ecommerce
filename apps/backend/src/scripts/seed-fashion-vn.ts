@@ -183,7 +183,10 @@ export default async function seedFashionVn({ container }: ExecArgs) {
       { currency_code: "vnd", is_default: false },
     ];
     await updateStoresWorkflow(container).run({
-      input: { selector: { id: store.id }, update: { supported_currencies: currencies } },
+      input: {
+        selector: { id: store.id },
+        update: { name: "Puzzles", supported_currencies: currencies },
+      },
     });
     logger.info("[seed-vn] Đã thêm VND vào store.");
   }
@@ -221,41 +224,84 @@ export default async function seedFashionVn({ container }: ExecArgs) {
     }
   }
 
-  // --- VN shipping (best-effort: add a VN service zone + option) ---
+  // --- VN shipping options (self-fulfilled model) ---
+  // The merchant produces goods in-house and either self-delivers or hands the
+  // parcel to a carrier it books itself — everything runs through Medusa's
+  // `manual` fulfillment provider, with NO integrated 3rd-party shipping API.
+  // Idempotent: the VN service zone and each option are created only if missing
+  // (matched by name), so re-running the seed won't duplicate them.
   try {
     const { data: fsets } = await query.graph({
       entity: "fulfillment_set",
       fields: ["id", "service_zones.id", "service_zones.name"],
     });
     const fset = fsets[0];
-    const hasVnZone = fset?.service_zones?.some(
-      (z: { name: string }) => z.name === "Việt Nam"
-    );
-    if (fset && !hasVnZone) {
+    if (fset) {
       const fulfillment = container.resolve(Modules.FULFILLMENT);
-      const zone = await fulfillment.createServiceZones({
-        fulfillment_set_id: fset.id,
-        name: "Việt Nam",
-        geo_zones: [{ country_code: "vn", type: "country" }],
+      let vnZone = fset.service_zones?.find(
+        (z: { id: string; name: string }) => z.name === "Việt Nam"
+      );
+      if (!vnZone) {
+        const created = await fulfillment.createServiceZones({
+          fulfillment_set_id: fset.id,
+          name: "Việt Nam",
+          geo_zones: [{ country_code: "vn", type: "country" }],
+        });
+        vnZone = Array.isArray(created) ? created[0] : created;
+      }
+
+      const desiredOptions = [
+        {
+          name: "Giao qua đơn vị vận chuyển",
+          amount: 30000,
+          type: {
+            label: "Vận chuyển",
+            description: "Shop tự gửi hàng qua đơn vị vận chuyển, giao 2-4 ngày.",
+            code: "carrier-vn",
+          },
+        },
+        {
+          name: "Tự giao nội thành",
+          amount: 25000,
+          type: {
+            label: "Tự giao",
+            description: "Shop trực tiếp giao trong nội thành, nhận trong ngày.",
+            code: "self-local-vn",
+          },
+        },
+      ];
+
+      const { data: existingOpts } = await query.graph({
+        entity: "shipping_option",
+        fields: ["id", "name"],
       });
-      await createShippingOptionsWorkflow(container).run({
-        input: [
-          {
-            name: "Giao hàng tiêu chuẩn (VN)",
-            price_type: "flat",
+      const existingOptNames = new Set(
+        existingOpts.map((o: { name: string }) => o.name)
+      );
+      const optsToCreate = desiredOptions.filter(
+        (o) => !existingOptNames.has(o.name)
+      );
+
+      if (optsToCreate.length) {
+        await createShippingOptionsWorkflow(container).run({
+          input: optsToCreate.map((o) => ({
+            name: o.name,
+            price_type: "flat" as const,
             provider_id: "manual_manual",
-            service_zone_id: Array.isArray(zone) ? zone[0].id : zone.id,
+            service_zone_id: vnZone!.id,
             shipping_profile_id: shippingProfile.id,
-            type: { label: "Tiêu chuẩn", description: "Giao 2-4 ngày.", code: "standard-vn" },
-            prices: [{ region_id: vnRegion!.id, amount: 30000 }],
+            type: o.type,
+            prices: [{ region_id: vnRegion!.id, amount: o.amount }],
             rules: [
               { attribute: "enabled_in_store", value: "true", operator: "eq" },
               { attribute: "is_return", value: "false", operator: "eq" },
             ],
-          },
-        ],
-      });
-      logger.info("[seed-vn] Đã tạo shipping VN.");
+          })),
+        });
+        logger.info(
+          `[seed-vn] Đã tạo ${optsToCreate.length} shipping option VN (tự giao).`
+        );
+      }
     }
   } catch (e) {
     logger.warn(`[seed-vn] Bỏ qua shipping VN: ${(e as Error).message}`);
@@ -396,9 +442,9 @@ export default async function seedFashionVn({ container }: ExecArgs) {
   for (const p of PRODUCTS) {
     const existing = seededProducts.find((sp) => sp.handle === p.handle);
     if (!existing) continue;
-    const currentIds: string[] = (existing.categories ?? []).map(
-      (c: { id: string }) => c.id
-    );
+    const currentIds: string[] = (existing.categories ?? [])
+      .filter((c): c is NonNullable<typeof c> => Boolean(c))
+      .map((c) => c.id);
     const desired = desiredCatIds(p);
     if (desired.some((id) => !currentIds.includes(id))) {
       productsToRelink.push({

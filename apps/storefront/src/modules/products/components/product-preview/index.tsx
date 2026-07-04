@@ -111,6 +111,7 @@ export default async function ProductPreview({
         <div className="absolute right-2 top-2 z-10">
           <WishlistButton
             productId={product.id}
+            imageUrl={primaryImage}
             initiallyActive={isWishlisted}
           />
         </div>

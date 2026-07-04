@@ -64,7 +64,7 @@ export default function CheckoutLayout({
             className="font-display font-extrabold text-sm tracking-[3px] text-ink uppercase"
             data-testid="store-link"
           >
-            ROUTINE
+            PUZZLES
           </LocalizedClientLink>
           <div className="flex-1 basis-0" />
         </nav>

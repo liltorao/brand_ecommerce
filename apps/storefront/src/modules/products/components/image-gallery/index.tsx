@@ -2,7 +2,9 @@
 
 import { HttpTypes } from "@medusajs/types"
 import Image from "next/image"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
+
+import ImageLightbox from "@modules/products/components/image-lightbox"
 
 type ImageGalleryProps = {
   images: HttpTypes.StoreProductImage[]
@@ -10,12 +12,52 @@ type ImageGalleryProps = {
 }
 
 // PDP gallery (design_handoff wireframe screen 03): vertical thumbnail rail +
-// main image with hover zoom, plus a dot indicator that takes over on
-// small screens where the thumbnail rail is hidden. Fixed 3:4 aspect ratios
-// throughout to avoid layout shift while images load.
+// main image, plus a dot indicator that takes over on small screens where the
+// rail is hidden. Scrolling the wheel over the main image steps through the
+// photos; clicking opens a fullscreen viewer that can be magnified. Fixed 3:4
+// aspect ratios throughout to avoid layout shift while images load.
 const ImageGallery = ({ images, title }: ImageGalleryProps) => {
   const [activeIndex, setActiveIndex] = useState(0)
-  const [zoomOrigin, setZoomOrigin] = useState("50% 50%")
+  const [lightboxOpen, setLightboxOpen] = useState(false)
+
+  const mainRef = useRef<HTMLButtonElement>(null)
+  // Kept in a ref so the (once-attached) wheel listener always reads the latest
+  // index without needing to re-bind on every change.
+  const indexRef = useRef(0)
+  const lastWheel = useRef(0)
+  indexRef.current = Math.min(activeIndex, images.length - 1)
+
+  // Wheel over the main image = step between photos. Attached non-passively so
+  // we can preventDefault; at the first/last image we let the event through so
+  // the page can still scroll past the gallery instead of trapping the user.
+  useEffect(() => {
+    const el = mainRef.current
+    if (!el) return
+
+    const last = images.length - 1
+    if (last < 1) return
+
+    const onWheel = (e: WheelEvent) => {
+      const cur = indexRef.current
+      const down = e.deltaY > 0
+
+      if ((down && cur === last) || (!down && cur === 0)) {
+        return
+      }
+
+      e.preventDefault()
+
+      if (e.timeStamp - lastWheel.current < 120) {
+        return
+      }
+      lastWheel.current = e.timeStamp
+
+      setActiveIndex(cur + (down ? 1 : -1))
+    }
+
+    el.addEventListener("wheel", onWheel, { passive: false })
+    return () => el.removeEventListener("wheel", onWheel)
+  }, [images.length])
 
   if (!images.length) {
     return (
@@ -28,13 +70,6 @@ const ImageGallery = ({ images, title }: ImageGalleryProps) => {
   }
 
   const active = images[Math.min(activeIndex, images.length - 1)]
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    const x = ((e.clientX - rect.left) / rect.width) * 100
-    const y = ((e.clientY - rect.top) / rect.height) * 100
-    setZoomOrigin(`${x}% ${y}%`)
-  }
 
   return (
     <div className="flex items-start gap-3 small:gap-4">
@@ -70,12 +105,14 @@ const ImageGallery = ({ images, title }: ImageGalleryProps) => {
         </div>
       )}
 
-      {/* Main image — hover zoom */}
+      {/* Main image — wheel to change, click to open the zoomable viewer */}
       <div className="flex-1 min-w-0">
-        <div
+        <button
+          ref={mainRef}
+          type="button"
+          onClick={() => setLightboxOpen(true)}
           className="group relative aspect-[3/4] w-full overflow-hidden bg-surface cursor-zoom-in"
-          onMouseMove={handleMouseMove}
-          onMouseLeave={() => setZoomOrigin("50% 50%")}
+          aria-label="Phóng to ảnh sản phẩm"
         >
           <div className="absolute inset-0 img-skeleton" aria-hidden />
           {active.url && (
@@ -86,11 +123,10 @@ const ImageGallery = ({ images, title }: ImageGalleryProps) => {
               priority
               quality={85}
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-center transition-transform duration-300 ease-out small:group-hover:scale-[1.7]"
-              style={{ transformOrigin: zoomOrigin }}
+              className="object-cover object-center"
             />
           )}
-        </div>
+        </button>
 
         {/* Dots — mobile/tablet only */}
         {images.length > 1 && (
@@ -110,6 +146,15 @@ const ImageGallery = ({ images, title }: ImageGalleryProps) => {
           </div>
         )}
       </div>
+
+      <ImageLightbox
+        images={images}
+        index={activeIndex}
+        onIndexChange={setActiveIndex}
+        open={lightboxOpen}
+        onClose={() => setLightboxOpen(false)}
+        title={title}
+      />
     </div>
   )
 }

@@ -5,7 +5,7 @@ import { useEffect, useState } from "react"
 // Dark utility strip (design_handoff wireframe screen 01) with a dismiss ✕.
 // The dismissal is remembered in localStorage so it stays closed across visits.
 // Rendered as its own client island so the Nav shell stays a server component.
-const STORAGE_KEY = "routine-announcement-dismissed"
+const STORAGE_KEY = "puzzles-announcement-dismissed"
 
 const AnnouncementBar = () => {
   const [visible, setVisible] = useState(true)

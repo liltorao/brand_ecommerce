@@ -1,5 +1,5 @@
 import { HttpTypes } from "@medusajs/types"
-import React, { useMemo, useState } from "react"
+import React, { useState } from "react"
 import {
   VN_PHONE_PATTERN,
   VN_PHONE_TITLE,
@@ -34,20 +34,13 @@ const BillingAddress = ({ cart }: { cart: HttpTypes.StoreCart | null }) => {
     "billing_address.address_1": cart?.billing_address?.address_1 || "",
     "billing_address.company": cart?.billing_address?.company || "",
     "billing_address.postal_code": cart?.billing_address?.postal_code || "",
+    // 2-tier VN address: `province` = Tỉnh/Thành phố, `city` = Phường/Xã.
     "billing_address.city": cart?.billing_address?.city || "",
-    "billing_address.country_code": cart?.billing_address?.country_code || "",
+    "billing_address.country_code":
+      cart?.billing_address?.country_code || "vn",
     "billing_address.province": cart?.billing_address?.province || "",
     "billing_address.phone": cart?.billing_address?.phone || "",
   })
-
-  const countryOptions = useMemo(
-    () =>
-      cart?.region?.countries?.map((c) => ({
-        value: c.iso_2 ?? "",
-        label: c.display_name ?? c.iso_2 ?? "",
-      })) ?? [],
-    [cart?.region]
-  )
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -91,7 +84,7 @@ const BillingAddress = ({ cart }: { cart: HttpTypes.StoreCart | null }) => {
         data-testid="billing-address-input"
       />
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 gap-3">
         <label className="flex flex-col gap-1.5">
           <span className="text-[11px] font-semibold text-muted">
             Tỉnh/Thành phố<span className="text-accent"> *</span>
@@ -116,56 +109,32 @@ const BillingAddress = ({ cart }: { cart: HttpTypes.StoreCart | null }) => {
           </select>
         </label>
         <Field
-          label="Quận/Huyện"
+          label="Phường/Xã"
           name="billing_address.city"
           autoComplete="address-level2"
+          placeholder="VD: Phường Bến Nghé"
           value={formData["billing_address.city"]}
           onChange={handleChange}
-          data-testid="billing-city-input"
-        />
-        <Field
-          label="Phường/Xã"
-          name="billing_address.company"
-          value={formData["billing_address.company"]}
-          onChange={handleChange}
+          required
           data-testid="billing-ward-input"
         />
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
-        <label className="flex flex-col gap-1.5">
-          <span className="text-[11px] font-semibold text-muted">
-            Quốc gia<span className="text-accent"> *</span>
-          </span>
-          <select
-            name="billing_address.country_code"
-            autoComplete="country"
-            value={formData["billing_address.country_code"]}
-            onChange={handleChange}
-            required
-            data-testid="billing-country-select"
-            className={inputClass}
-          >
-            <option value="" disabled>
-              Chọn quốc gia
-            </option>
-            {countryOptions.map(({ value, label }) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <Field
-          label="Mã bưu điện"
-          name="billing_address.postal_code"
-          autoComplete="postal-code"
-          value={formData["billing_address.postal_code"]}
-          onChange={handleChange}
-          required
-          data-testid="billing-postal-input"
-        />
-      </div>
+      {/* VN-only: country is fixed, submitted via a hidden field. */}
+      <input
+        type="hidden"
+        name="billing_address.country_code"
+        value={formData["billing_address.country_code"] || "vn"}
+        readOnly
+      />
+      <Field
+        label="Mã bưu điện (không bắt buộc)"
+        name="billing_address.postal_code"
+        autoComplete="postal-code"
+        value={formData["billing_address.postal_code"]}
+        onChange={handleChange}
+        data-testid="billing-postal-input"
+      />
 
       <Field
         label="Số điện thoại"

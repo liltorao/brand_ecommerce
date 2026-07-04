@@ -4,35 +4,42 @@ import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Image from "next/image"
 
-// Category quick-nav (design_handoff screen 01): 6 round tiles. Each tile now
-// shows a representative product image (pulled from the category) instead of a
-// bare label — real imagery from existing catalogue data, no extra assets.
-// Seed data may ship fewer than 6 categories, so remaining slots fall back to
-// wireframe labels linking to the full catalogue.
-const FALLBACK_LABELS = ["Phụ kiện", "Bộ sưu tập", "Công sở", "Dạo phố"]
+// Category quick-nav (design_handoff screen 01): up to 6 round tiles, each
+// showing a representative product image (pulled from the category) — real
+// imagery from the catalogue, no placeholder labels. Only real top-level
+// categories are shown; the gender categories Nam/Nữ (handles men/women) are
+// excluded here because they already appear in the header nav and the
+// "Bộ sưu tập NAM/NỮ" blocks below.
+const HIDDEN_HANDLES = new Set(["men", "women"])
 
 type Tile = { key: string; label: string; href: string; image?: string }
 
 const CategoryTiles = async () => {
   const categories = await listCategories({
-    fields: "id,name,handle,products.thumbnail",
+    fields: "id,name,handle,metadata,products.thumbnail",
   })
 
   const topLevel = (categories || []).filter(
-    (c: HttpTypes.StoreProductCategory) => !c.parent_category
+    (c: HttpTypes.StoreProductCategory) =>
+      !c.parent_category && !HIDDEN_HANDLES.has(c.handle)
   )
+
+  // Prefer the admin-set cover image (metadata.thumbnail, managed from the
+  // category detail widget) and fall back to a representative product photo.
+  const coverOf = (c: HttpTypes.StoreProductCategory): string | undefined => {
+    const custom = (c.metadata as Record<string, unknown> | null)?.thumbnail
+    if (typeof custom === "string" && custom.length > 0) {
+      return custom
+    }
+    return c.products?.find((p) => p.thumbnail)?.thumbnail ?? undefined
+  }
 
   const tiles: Tile[] = topLevel.slice(0, 6).map((c) => ({
     key: c.id,
     label: c.name,
     href: ROUTES.category(c.handle),
-    image: c.products?.find((p) => p.thumbnail)?.thumbnail ?? undefined,
+    image: coverOf(c),
   }))
-
-  for (const label of FALLBACK_LABELS) {
-    if (tiles.length >= 6) break
-    tiles.push({ key: `fallback-${label}`, label, href: ROUTES.store })
-  }
 
   if (!tiles.length) {
     return null

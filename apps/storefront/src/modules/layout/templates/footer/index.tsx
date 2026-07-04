@@ -21,7 +21,7 @@ export default async function Footer() {
               href="/"
               className="font-display text-xl font-extrabold text-ink uppercase tracking-[0.15em] hover:opacity-80 transition-opacity mb-4 block"
             >
-              ROUTINE
+              PUZZLES
             </LocalizedClientLink>
             <p className="text-sm text-ink-muted mt-4 leading-relaxed">
               Thời trang nam nữ hiện đại. Chất liệu tốt, phom dáng chuẩn, trải nghiệm mua sắm mượt mà.

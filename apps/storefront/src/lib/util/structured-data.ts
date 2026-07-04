@@ -3,7 +3,7 @@ import { getBaseURL } from "./env"
 
 // JSON-LD builders (schema.org) for SEO rich results. Data comes from real
 // Medusa entities; product ratings come from the productReview module.
-const BRAND = "Routine"
+const BRAND = "Puzzles"
 
 const productUrl = (countryCode: string, handle: string) =>
   `${getBaseURL()}/${countryCode}/products/${handle}`

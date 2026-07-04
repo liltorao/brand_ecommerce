@@ -5,7 +5,6 @@ import { HttpTypes } from "@medusajs/types"
 import Item from "@modules/cart/components/item"
 
 // Freeship threshold used across the cart preview + full cart page. Kept in
-// sync with README "ngưỡng 500K" (design_handoff_routine_ecommerce/README.md).
 const FREE_SHIPPING_THRESHOLD = 500000
 
 type ItemsTemplateProps = {
@@ -58,26 +57,26 @@ const ItemsTemplate = ({ cart }: ItemsTemplateProps) => {
       <div className="flex flex-col gap-y-3">
         {items
           ? items
-              .sort((a, b) => {
-                return (a.created_at ?? "") > (b.created_at ?? "") ? -1 : 1
-              })
-              .map((item) => {
-                return (
-                  <Item
-                    key={item.id}
-                    item={item}
-                    currencyCode={cart?.currency_code as string}
-                  />
-                )
-              })
-          : repeat(3).map((i) => {
+            .sort((a, b) => {
+              return (a.created_at ?? "") > (b.created_at ?? "") ? -1 : 1
+            })
+            .map((item) => {
               return (
-                <div
-                  key={i}
-                  className="animate-pulse bg-surface h-[128px] rounded-[14px] w-full"
+                <Item
+                  key={item.id}
+                  item={item}
+                  currencyCode={cart?.currency_code as string}
                 />
               )
-            })}
+            })
+          : repeat(3).map((i) => {
+            return (
+              <div
+                key={i}
+                className="animate-pulse bg-surface h-[128px] rounded-[14px] w-full"
+              />
+            )
+          })}
       </div>
     </div>
   )

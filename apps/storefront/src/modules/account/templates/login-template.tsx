@@ -19,7 +19,7 @@ const LoginTemplate = () => {
     <div className="mx-auto grid max-w-4xl grid-cols-1 overflow-hidden rounded-[16px] border border-line bg-paper small:grid-cols-[1fr_440px]">
       <div className="relative hidden min-h-[560px] flex-col items-center justify-center gap-3 bg-gradient-to-br from-ink to-[#2a2420] p-10 text-center small:flex">
         <span className="font-display text-3xl font-extrabold uppercase tracking-[4px] text-white">
-          Routine
+          Puzzles
         </span>
         <p className="max-w-[240px] text-sm text-white/70">
           Thời trang thường nhật, chất liệu bền vững — dành cho phái mạnh và
@@ -29,7 +29,7 @@ const LoginTemplate = () => {
 
       <div className="flex flex-col gap-6 p-8 small:p-10">
         <span className="self-center font-display text-lg font-extrabold uppercase tracking-[3px] text-ink small:hidden">
-          Routine
+          Puzzles
         </span>
 
         <div className="flex border-b border-line text-sm font-bold">

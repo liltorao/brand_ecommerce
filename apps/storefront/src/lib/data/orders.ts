@@ -18,8 +18,13 @@ export const retrieveOrder = async (id: string) => {
     .fetch<HttpTypes.StoreOrderResponse>(`/store/orders/${id}`, {
       method: "GET",
       query: {
+        // fulfillment_status / payment_status are computed order fields — they
+        // are only returned when explicitly requested, so the detail page's
+        // status badge + tracker stay in sync with the account order list
+        // (which shows the same buckets). Without them the detail always
+        // fell back to "Chờ xác nhận".
         fields:
-          "*payment_collections.payments,*items,*items.metadata,*items.variant,*items.product",
+          "*payment_collections.payments,*items,*items.metadata,*items.variant,*items.product,+fulfillment_status,+payment_status,+status",
       },
       headers,
       next,

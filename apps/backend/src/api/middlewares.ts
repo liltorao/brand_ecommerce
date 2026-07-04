@@ -6,6 +6,11 @@ import {
 import { AddWishlistItemSchema } from "./store/customers/me/wishlist/validators";
 import { CreateReviewSchema } from "./store/products/[id]/reviews/validators";
 import { SetReviewStatusSchema } from "./admin/product-reviews/[id]/status/validators";
+import {
+  CreateHomeBannerSchema,
+  UpdateHomeBannerSchema,
+} from "./admin/home-banners/validators";
+import { SubscribeNewsletterSchema } from "./store/newsletter/validators";
 
 export default defineMiddlewares({
   routes: [
@@ -31,6 +36,23 @@ export default defineMiddlewares({
       matcher: "/admin/product-reviews/:id/status",
       method: "POST",
       middlewares: [validateAndTransformBody(SetReviewStatusSchema)],
+    },
+    // Home banner create/update — /admin/* is auto-protected, validate body.
+    {
+      matcher: "/admin/home-banners",
+      method: "POST",
+      middlewares: [validateAndTransformBody(CreateHomeBannerSchema)],
+    },
+    {
+      matcher: "/admin/home-banners/:id",
+      method: "POST",
+      middlewares: [validateAndTransformBody(UpdateHomeBannerSchema)],
+    },
+    // Newsletter opt-in — public route, only validate the body.
+    {
+      matcher: "/store/newsletter",
+      method: "POST",
+      middlewares: [validateAndTransformBody(SubscribeNewsletterSchema)],
     },
   ],
 });

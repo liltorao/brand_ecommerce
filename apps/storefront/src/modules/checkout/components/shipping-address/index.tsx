@@ -44,14 +44,16 @@ const ShippingAddress = ({
     "shipping_address.first_name": cart?.shipping_address?.first_name || "",
     "shipping_address.last_name": cart?.shipping_address?.last_name || "",
     "shipping_address.address_1": cart?.shipping_address?.address_1 || "",
-    // NOTE: lib/data/cart.ts#setAddresses hardcodes address_2 to "" and only
-    // forwards `company` from the form, so "Phường/Xã" is bound to the
-    // company field (not used for B2C addresses here) to keep it wired to
-    // the real request without touching that shared action.
+    // `company` is no longer surfaced (was the old ward slot); kept in state so
+    // saved-address hydration stays lossless.
     "shipping_address.company": cart?.shipping_address?.company || "",
     "shipping_address.postal_code": cart?.shipping_address?.postal_code || "",
+    // 2-tier VN address (post Resolution 202/2025): `province` = Tỉnh/Thành phố,
+    // `city` = Phường/Xã. The old Quận/Huyện tier was abolished by the merger.
     "shipping_address.city": cart?.shipping_address?.city || "",
-    "shipping_address.country_code": cart?.shipping_address?.country_code || "",
+    // VN-only store → country is fixed (hidden), never chosen by the buyer.
+    "shipping_address.country_code":
+      cart?.shipping_address?.country_code || "vn",
     "shipping_address.province": cart?.shipping_address?.province || "",
     "shipping_address.phone": cart?.shipping_address?.phone || "",
     email: cart?.email || "",
@@ -209,7 +211,7 @@ const ShippingAddress = ({
         />
       </div>
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 gap-3">
         <label className="flex flex-col gap-1.5">
           <span className="text-[11px] font-semibold text-muted">
             Tỉnh/Thành phố<span className="text-accent"> *</span>
@@ -234,19 +236,13 @@ const ShippingAddress = ({
           </select>
         </label>
         <Field
-          label="Quận/Huyện"
+          label="Phường/Xã"
           name="shipping_address.city"
           autoComplete="address-level2"
+          placeholder="VD: Phường Bến Nghé"
           value={formData["shipping_address.city"]}
           onChange={handleChange}
           required
-          data-testid="shipping-city-input"
-        />
-        <Field
-          label="Phường/Xã"
-          name="shipping_address.company"
-          value={formData["shipping_address.company"]}
-          onChange={handleChange}
           data-testid="shipping-ward-input"
         />
       </div>
@@ -255,46 +251,28 @@ const ShippingAddress = ({
         label="Địa chỉ cụ thể"
         name="shipping_address.address_1"
         autoComplete="address-line1"
+        placeholder="Số nhà, tên đường"
         value={formData["shipping_address.address_1"]}
         onChange={handleChange}
         required
         data-testid="shipping-address-input"
       />
 
-      <div className="grid grid-cols-2 gap-3">
-        <label className="flex flex-col gap-1.5">
-          <span className="text-[11px] font-semibold text-muted">
-            Quốc gia<span className="text-accent"> *</span>
-          </span>
-          <select
-            name="shipping_address.country_code"
-            autoComplete="country"
-            value={formData["shipping_address.country_code"]}
-            onChange={handleChange}
-            required
-            data-testid="shipping-country-select"
-            className={inputClass}
-          >
-            <option value="" disabled>
-              Chọn quốc gia
-            </option>
-            {countryOptions.map(({ value, label }) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <Field
-          label="Mã bưu điện"
-          name="shipping_address.postal_code"
-          autoComplete="postal-code"
-          value={formData["shipping_address.postal_code"]}
-          onChange={handleChange}
-          required
-          data-testid="shipping-postal-code-input"
-        />
-      </div>
+      {/* VN-only: country is fixed, submitted via a hidden field. */}
+      <input
+        type="hidden"
+        name="shipping_address.country_code"
+        value={formData["shipping_address.country_code"] || "vn"}
+        readOnly
+      />
+      <Field
+        label="Mã bưu điện (không bắt buộc)"
+        name="shipping_address.postal_code"
+        autoComplete="postal-code"
+        value={formData["shipping_address.postal_code"]}
+        onChange={handleChange}
+        data-testid="shipping-postal-code-input"
+      />
 
       <label className="flex items-center gap-2.5 mt-1 cursor-pointer">
         <input

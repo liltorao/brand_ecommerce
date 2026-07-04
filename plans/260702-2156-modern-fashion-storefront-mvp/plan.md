@@ -26,7 +26,7 @@ source: skill
 
 ## Overview
 
-Dự án đã có nền TMĐT chạy được: Medusa v2 backend (`apps/backend`) + Next.js 15 storefront starter (`apps/storefront`). Plan này **dựng lại storefront web theo bộ thiết kế "Routine"** (thương hiệu thời trang nam/nữ VN, tham chiếu routine.vn) — **12 màn** đã có design tokens + wireframe web + mockup mobile hi-fi.
+Dự án đã có nền TMĐT chạy được: Medusa v2 backend (`apps/backend`) + Next.js 15 storefront starter (`apps/storefront`). Plan này **dựng lại storefront web theo bộ thiết kế "Puzzles"** (thương hiệu thời trang nam/nữ VN, tham chiếu routine.vn) — **12 màn** đã có design tokens + wireframe web + mockup mobile hi-fi.
 
 **Domain sản phẩm:** quần áo — **áo phông, hoodie, áo sơ mi** (nam/nữ). Demo data hiện có (shirts/sweatshirts/t-shirt) đúng domain.
 
@@ -34,9 +34,9 @@ Dự án đã có nền TMĐT chạy được: Medusa v2 backend (`apps/backend`
 - **Layout/luồng ← wireframe web** · **màu/typography ← hi-fi**. KHÔNG style theo xám wireframe.
 - Phạm vi turn này: **bản WEB** (12 màn desktop). Mobile app để sau.
 
-Trọng tâm: **dựng lại trung thực design Routine + data thật Medusa (không hardcode) + SEO**.
+Trọng tâm: **dựng lại trung thực design Puzzles + data thật Medusa (không hardcode) + SEO**.
 
-> **Re-plan Session 3 (2026-07-03):** pivot O Lingerie → **Routine design handoff** (chính thức, có tokens + 12 màn). Ghi đè palette Phase 1 (taupe→accent `#b23a2e`, font Inter→Bricolage+Archivo). Xem `## Design System (Routine)`, `## Routine 12-screen roadmap`, `## Validation Log → Session 3`.
+> **Re-plan Session 3 (2026-07-03):** pivot O Lingerie → **Puzzles design handoff** (chính thức, có tokens + 12 màn). Ghi đè palette Phase 1 (taupe→accent `#b23a2e`, font Inter→Bricolage+Archivo). Xem `## Design System (Puzzles)`, `## Puzzles 12-screen roadmap`, `## Validation Log → Session 3`.
 
 ### Hiện trạng (baseline đã có)
 - Storefront module: `home, products, categories, collections, store, cart, checkout, account, order, layout, shipping`
@@ -67,7 +67,7 @@ Trọng tâm: **dựng lại trung thực design Routine + data thật Medusa (k
 | 5 | [Vietnam Localization & Payments](./phase-05-vietnam-localization-payments.md) | Partial (VN market live; next-intl framework + VN payment provider pending) |
 | 6 | [SEO & Performance](./phase-06-seo-performance.md) | Completed (JSON-LD + metadata + sitemap + image optimization); Lighthouse *score* run needs user CI/device |
 
-## Design System (Routine) — AUTHORITATIVE
+## Design System (Puzzles) — AUTHORITATIVE
 
 Nguồn: `design_handoff_routine_ecommerce/README.md`. Khi cần số đo chính xác → mở `Routine Mobile Hi-fi.dc.html` đọc inline style.
 
@@ -84,17 +84,17 @@ Nguồn: `design_handoff_routine_ecommerce/README.md`. Khi cần số đo chính
 | **`accent`** | **`#b23a2e`** | Tag sale, giá KM, CTA nhấn, sao, progress (tweakable) |
 | `gold` | gradient `#c9a227→#e8c65a` | Badge tier Gold |
 
-**Typography:** `Bricolage Grotesque` (display: heading, logo ROUTINE, weights 700/800, letter-spacing âm) + `Archivo` (body/UI, 400–800). Nạp qua `next/font`. Logo "ROUTINE" uppercase, letter-spacing 2–4px.
+**Typography:** `Bricolage Grotesque` (display: heading, logo PUZZLES, weights 700/800, letter-spacing âm) + `Archivo` (body/UI, 400–800). Nạp qua `next/font`. Logo "PUZZLES" uppercase, letter-spacing 2–4px.
 
 **Shape/spacing:** product card radius `10px` (tweakable), card/sheet 12–16px, input 11–13px, CTA cao 52–54px radius 12–13px, padding màn 20–22px, ảnh SP `aspect-3/4`, grid mobile 2 cột / web 3–4 cột. Card shadow `0 8px 24px -12px rgba(0,0,0,.15)`.
 
-## Routine 12-screen roadmap (build order 01→12)
+## Puzzles 12-screen roadmap (build order 01→12)
 
 Layout ← wireframe web, style ← hi-fi. Data thật Medusa qua `lib/data/*`, không hardcode.
 
 | # | Màn | Route web | Data/SDK | Trạng thái |
 |---|-----|-----------|----------|-----------|
-| 01 | Trang chủ | `/(main)/page.tsx` | collection.list, product.list | 🔄 core done (hero/feature-bar/category-grid/rails + nav/footer ROUTINE). Còn: hero carousel, 2 banner Nam/Nữ, filter tabs "hàng mới", lookbook, newsletter dark |
+| 01 | Trang chủ | `/(main)/page.tsx` | collection.list, product.list | 🔄 core done (hero/feature-bar/category-grid/rails + nav/footer PUZZLES). Còn: hero carousel, 2 banner Nam/Nữ, filter tabs "hàng mới", lookbook, newsletter dark |
 | 02 | Danh mục (PLP) | `/store`, `/categories/[...]`, `/collections/[handle]` | category.list + product.list (filter/sort) | ⬜ |
 | 03 | Chi tiết SP (PDP) | `/products/[handle]` | product.retrieve | ⬜ |
 | 04 | Giỏ hàng | `/cart` | cart line items | ⬜ |
@@ -257,28 +257,28 @@ Không có plan khác trong `plans/` (đây là plan đầu tiên). Không có c
 - [ ] Áp các thay đổi vào phase files (P1–P4). — đang làm trong session này.
 - [ ] Nếu palette đổi: rework `tailwind.config.js` tokens (brand đỏ → neutral editorial) + hero/nav/footer.
 
-### Session 3 — 2026-07-03 (Re-plan: Routine design handoff)
-**Trigger:** User cung cấp bộ thiết kế Claude Design tại `design_handoff_routine_ecommerce/` (brand **Routine**, tham chiếu routine.vn) và yêu cầu: đọc → viết lại plan/instructions → triển khai code UI web.
+### Session 3 — 2026-07-03 (Re-plan: Puzzles design handoff)
+**Trigger:** User cung cấp bộ thiết kế Claude Design tại `design_handoff_routine_ecommerce/` (brand **Puzzles**, tham chiếu routine.vn) và yêu cầu: đọc → viết lại plan/instructions → triển khai code UI web.
 
-**Ghi đè các quyết định provisional Session 2:** palette editorial taupe/kem → **Routine tokens** (accent `#b23a2e`, ink `#141414`, paper `#fff`/warm `#faf8f4`, surface `#f2efe9`); font Inter → **Bricolage Grotesque + Archivo**. O Lingerie không còn là tham chiếu — **Routine handoff là nguồn chính thức**.
+**Ghi đè các quyết định provisional Session 2:** palette editorial taupe/kem → **Puzzles tokens** (accent `#b23a2e`, ink `#141414`, paper `#fff`/warm `#faf8f4`, surface `#f2efe9`); font Inter → **Bricolage Grotesque + Archivo**. O Lingerie không còn là tham chiếu — **Puzzles handoff là nguồn chính thức**.
 
 #### Confirmed Decisions
-- **Design system:** theo `README.md` handoff (tokens ở `## Design System (Routine)`). Layout ← wireframe web, style ← hi-fi.
-- **Phạm vi:** dựng **12 màn WEB** theo `## Routine 12-screen roadmap`, thứ tự 01→12; data thật Medusa.
+- **Design system:** theo `README.md` handoff (tokens ở `## Design System (Puzzles)`). Layout ← wireframe web, style ← hi-fi.
+- **Phạm vi:** dựng **12 màn WEB** theo `## Puzzles 12-screen roadmap`, thứ tự 01→12; data thật Medusa.
 - **Backend mới cần:** custom module `productReview` (màn 11); `wishlist` đã có trong Phase 4 (màn 12); payment VN COD (manual) + Momo/ZaloPay (custom provider) cho màn 05.
 - **Giữ:** thị trường VN (VND, tiếng Việt) từ Session 1.
 
 #### Action Items
 - [x] Re-plan plan.md (design system + 12-screen roadmap + session log).
-- [x] Cập nhật instructions (CLAUDE.md + code-standards §3.8) → Routine tokens + fonts.
-- [x] Foundation: next/font Bricolage+Archivo, tailwind Routine tokens, globals; rework nav/hero/card/footer/feature-bar/category-grid sang Routine. Build/dev verified 200.
+- [x] Cập nhật instructions (CLAUDE.md + code-standards §3.8) → Puzzles tokens + fonts.
+- [x] Foundation: next/font Bricolage+Archivo, tailwind Puzzles tokens, globals; rework nav/hero/card/footer/feature-bar/category-grid sang Puzzles. Build/dev verified 200.
 - [x] Dựng **toàn bộ 12 màn web** (01→12) qua 5 subagent song song (2026-07-03). Verify: `tsc` 0 lỗi, `next build` 61/61 trang, smoke-test route 200. Shared header/footer/tokens/fonts do controller dựng.
 - [ ] **Backend follow-ups** (UI đã sẵn, chờ module): `wishlist` module (màn 12), `productReview` module (màn 11), payment VN Momo/ZaloPay custom provider (màn 05 — COD đã chạy). Địa chỉ VN cần taxonomy Tỉnh/Quận/Phường (region seed hiện là Đan Mạch).
 - [ ] Bản mobile (app RN/Expo) — chờ user chốt scope.
 
 #### Impact on Phases
-- **P1:** rework tokens+fonts sang Routine + hoàn thiện màn 01 theo wireframe web.
-- **P2–P6:** giữ khung, thực thi bám 12-screen roadmap + design tokens Routine.
+- **P1:** rework tokens+fonts sang Puzzles + hoàn thiện màn 01 theo wireframe web.
+- **P2–P6:** giữ khung, thực thi bám 12-screen roadmap + design tokens Puzzles.
 
 ### Session 4 — 2026-07-03 (Mobile web PWA pass — 12 màn)
 **Trigger:** User yêu cầu triển khai **phiên bản mobile web PWA** (không phải RN/Expo) và "update lần lượt 12 màn" theo mockup hi-fi mobile.
@@ -352,7 +352,7 @@ Không có plan khác trong `plans/` (đây là plan đầu tiên). Không có c
 
 **Đã làm:**
 - **JSON-LD** (`lib/util/structured-data.ts` + `modules/common/components/json-ld`): PDP emit Product+Offer+AggregateRating (rating lấy từ `productReview`) + BreadcrumbList; home emit Organization+WebSite (SearchAction); category/collection emit BreadcrumbList. Component escape `<` (XSS-safe). Giá Offer nguyên bản (`199000`, KHÔNG `/100`), currency VND, availability theo tồn kho.
-- **Metadata coverage:** `generateMetadata` + `canonical` cho home/store/category/collection/PDP; search `noindex, follow`; OpenGraph mọi trang listing. Sửa bug brand doubling `| Medusa Store | Medusa Store` + relative canonical ở category; đổi "Medusa Store" → **Routine** (store/collection/home).
+- **Metadata coverage:** `generateMetadata` + `canonical` cho home/store/category/collection/PDP; search `noindex, follow`; OpenGraph mọi trang listing. Sửa bug brand doubling `| Medusa Store | Medusa Store` + relative canonical ở category; đổi "Medusa Store" → **Puzzles** (store/collection/home).
 - **Sitemap/robots (App Router native):** `app/sitemap.ts` (dynamic, data thật Medusa — handle global fetch 1 lần rồi emit theo mọi country-code) + `app/robots.ts` (disallow checkout/account/cart/order, link sitemap). **Xoá `next-sitemap.js`** (dead config: `siteUrl` đọc env chưa set, `exclude` string-concat bug, không có `postbuild` wiring).
 
 **Verify (server thật :8001/:9001):** `tsc --noEmit` 0 lỗi; `next build` pass (route `/robots.txt` static + `/sitemap.xml` dynamic sinh ra). Live: sitemap 176 URL (gồm 12 SP VN), robots.txt đúng policy, canonical render trên store/PDP/search (search có `noindex`), Product JSON-LD có Offer `199000 VND` InStock + AggregateRating `4.7/3` từ review module. Prettier pass (`semi:false`).
@@ -409,3 +409,36 @@ Không có plan khác trong `plans/` (đây là plan đầu tiên). Không có c
 **Verify (server thật):** optimizer trả AVIF: **hero 674.735B PNG → 35.605B AVIF @1920w (giảm ~95%)**; ảnh SP S3 → 1.804B AVIF @640w. Browser: ảnh render bình thường (hero + card). `next build` 161 trang pass. → **LCP giảm mạnh** (đòn bẩy CWV lớn nhất). Chỉ còn *chạy Lighthouse lấy số* cần CI/thiết bị của user.
 
 **→ Toàn bộ 6 phase của plan MVP đã Completed** (trừ mục cần creds: VN payment provider Momo/ZaloPay, Việt hoá email backend — đều đã ghi rõ).
+
+### Session 11 — 2026-07-04 (Fix wishlist + shipping tự giao + admin VI)
+**Trigger:** User: "thêm tùy chọn ngôn ngữ tiếng việt cho admin; cấu trúc lại order — tôi tự sản xuất & giao cho ĐVVC, thêm tùy chọn không qua bên khác; wishlist vẫn lỗi."
+
+**Phát hiện DB:** DB đang chạy (`localhost:5433/medusa-db`, backend `:9001`) là **seed demo mặc định** (region Europe/EUR, 4 product), KHÔNG phải catalog VN — khác state các session trước (container/DB đã reset). User chọn **seed lại VN**.
+
+**Đã làm:**
+- **Fix wishlist (root cause):** bảng `wishlist_item` + `product_review` **chưa tồn tại** trên DB này → mọi call 500 (bị `.catch()` nuốt → UI "Có lỗi xảy ra"). Chạy `npx medusa db:migrate` → 2 bảng tạo. **Smoke-test API thật:** register→login→GET(200 rỗng)→POST add(200)→GET(trả product_id)→DELETE(200). Lỗi hết.
+- **Shipping tự giao (self-fulfilled):** mở rộng block shipping trong `seed-fashion-vn.ts` → tạo **2 shipping option qua `manual_manual`** (không tích hợp 3rd-party): "Giao qua đơn vị vận chuyển" (30.000₫) + "Tự giao nội thành" (25.000₫), scope service zone "Việt Nam" (country vn) + giá region VN. Idempotent theo tên option. **Verify:** store `/store/shipping-options?cart_id=` (cart VN) trả đủ 2 option.
+- **Seed lại VN:** region Việt Nam/VND + 8 SP (96 biến thể) + 24 review + 2 shipping option. DB: 2 region, 12 product, 24 review.
+- **Admin tiếng Việt:** Medusa 2.16 admin **đã bundle sẵn `vi.json` + đăng ký "Tiếng Việt"** trong `@medusajs/dashboard` language registry → có sẵn ở **Settings→Profile→Language** (không cần code). Trang admin custom duy nhất (`routes/product-reviews/page.tsx`) đã Việt hoá đầy đủ từ Session 6. `src/admin/i18n/index.ts` là stub rỗng (không cần translations vì hardcode VI theo §8).
+
+**Verify:** `npm run build` (backend + frontend/admin) **pass exit=0** sau khi fix 1 type error có sẵn (line 443 `existing.categories.map` — `Maybe<ProductCategory>` null guard, `medusa exec` bỏ qua nhưng `medusa build` strict). Không restart backend cần thiết (shipping/wishlist đọc DB runtime).
+
+**Handoff:** để dùng DB thật khác, chạy `npx medusa db:migrate` + `npx medusa exec ./src/scripts/seed-fashion-vn.ts`. Admin: user chọn "Tiếng Việt" trong Settings→Profile→Language (nếu server đang chạy build cũ, restart để chắc chắn — nhưng `vi` vốn nằm trong package dashboard).
+
+**Ngoài scope (không chọn):** bỏ Standard/Express EUR demo, option nhận-tại-chỗ (pickup), chỉnh luồng fulfilled admin — user chỉ chọn "shipping options VN tự giao".
+
+### Session 12 — 2026-07-04 (Fly-to-cart animation + /vn default + checkout VN 2-cấp)
+**Trigger:** 3 yêu cầu UI liên tiếp: (1) bỏ toast add-to-cart/wishlist → hiệu ứng sản phẩm bay vào icon; (2) URL đang là `/dk`; (3) checkout ẩn chọn quốc gia (mặc định VN) + địa chỉ theo mô hình 2 cấp hậu sáp nhập.
+
+**Đã làm:**
+- **Fly-to-target animation:** `lib/util/fly-to-target.ts` (DOM + Web Animations API, clone ảnh SP thu nhỏ + bay theo cung vào icon, pop icon đích; no-op khi reduced-motion / target ẩn). Bỏ toast `toast.success` ở `product-actions` (+ mobile-actions) và `wishlist-button`; giữ Toaster cho toast lỗi/login. Icon mang `data-fly-target="cart"|"wishlist"` (header desktop + bottom-nav mobile — cái nào visible thắng). Add controls truyền `e.currentTarget` làm source.
+- **`/dk` → `/vn`:** `middleware.ts` fallback `"dk"`→`"vn"` + sửa `.env.local` `NEXT_PUBLIC_DEFAULT_REGION=vn` (giá trị công khai, không phải secret). **Cần restart storefront** để env có hiệu lực.
+- **Checkout VN-only + địa chỉ 2 cấp (Nghị quyết 202/2025):** bỏ tier Quận/Huyện (cải cách đã xoá cấp huyện). Field mapping mới: `province`=Tỉnh/Thành (dropdown 34), `city`=Phường/Xã (text). Ẩn ô Quốc gia → hidden `country_code=vn`; `postal_code` optional. Áp cho **5 form**: checkout `shipping-address`/`billing_address` + account `add-address`/`edit-address-modal`/`profile-billing-address`. **Quyết định ward=text** (user away → chọn phương án khuyến nghị: KISS, không rủi ro dataset; cascade ~3.321 xã có thể thêm sau).
+
+**Verify:** `tsc --noEmit` 0 lỗi; `next build` pass (exit=0) cho cả 3 thay đổi. Chưa test trực quan trên browser (user tự kiểm tra) — **cần restart storefront** cho env `/vn` + middleware.
+
+**Docs:** CLAUDE.md §5 (convention fly-to-target) + §8 (địa chỉ VN 2 cấp + country ẩn + default `/vn`).
+
+**Còn treo (chờ user):** ward cascade dropdown đầy đủ (nếu muốn UX cao hơn, cần dataset ~3.321 xã verified).
+
+**Bổ sung (cùng session — VN-only cleanup):** User test báo lỗi checkout `Country with code vn is not within region Europe` + yêu cầu product currency VND. Gốc: DB còn **2 region** (Europe/EUR demo + VN/VND) → cart cũ dính Europe, `country_code=vn` hardcode mismatch; 4 sản phẩm demo English chỉ có EUR. **Script `make-store-vn-only.ts`** (idempotent): (1) xoá region Europe (soft-delete, order history còn đọc được), (2) giải phóng reservation tồn kho của order test rồi xoá 4 demo product (Medusa Sweatshirt/Shorts/Sweatpants/T-Shirt), (3) store `supported_currencies` → chỉ VND (default). **Verify API thật:** `/store/regions` chỉ trả Việt Nam/VND; product giá `229000 vnd`; 8 product đều có VND. `medusa build` pass. → Store giờ **VN-only single-region, VND**; storefront hardcode `country_code=vn` giờ luôn đúng. **Cart cũ (Europe + demo products đã xoá) hỏng** → user tạo giỏ mới trên `/vn`. Middleware regionMap cache 1h → **restart storefront** để bỏ Europe khỏi cache.

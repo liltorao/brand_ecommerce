@@ -5,8 +5,7 @@ import { Toaster } from "@medusajs/ui"
 import ServiceWorkerRegister from "@modules/common/components/service-worker-register"
 import "styles/globals.css"
 
-// Routine design system fonts (see design_handoff_routine_ecommerce/README.md):
-// Bricolage Grotesque = display (headings, ROUTINE logo); Archivo = body/UI.
+// Bricolage Grotesque = display (headings, PUZZLES logo); Archivo = body/UI.
 const archivo = Archivo({
   subsets: ["latin", "vietnamese"],
   weight: ["400", "500", "600", "700", "800"],
@@ -23,12 +22,12 @@ const bricolage = Bricolage_Grotesque({
 
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseURL()),
-  applicationName: "Routine",
+  applicationName: "Puzzles",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Routine",
+    title: "Puzzles",
   },
   icons: {
     icon: "/icons/icon-192.png",

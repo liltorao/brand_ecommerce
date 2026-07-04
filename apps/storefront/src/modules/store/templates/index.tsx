@@ -59,7 +59,7 @@ const StoreTemplate = async ({
         >
           Tất cả sản phẩm
         </h1>
-        <p className="text-xs text-muted">Khám phá toàn bộ bộ sưu tập Routine.</p>
+        <p className="text-xs text-muted">Khám phá toàn bộ bộ sưu tập Puzzles.</p>
       </div>
 
       <Suspense fallback={<SkeletonProductGrid />}>

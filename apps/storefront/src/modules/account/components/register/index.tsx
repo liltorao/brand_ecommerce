@@ -82,7 +82,7 @@ const Register = ({ setCurrentView }: Props) => {
           >
             Điều khoản sử dụng
           </LocalizedClientLink>{" "}
-          của Routine.
+          của Puzzles.
         </p>
         <AuthSubmitButton data-testid="register-button">
           Đăng ký

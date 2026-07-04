@@ -55,3 +55,7 @@ yarn-error.log*
 ehthumbs.db
 Thumbs.db
 **/.DS_Store
+# Env backups
+**/.env*.bak*
+# Backend local-file-provider uploads (runtime data, not source)
+apps/backend/static/

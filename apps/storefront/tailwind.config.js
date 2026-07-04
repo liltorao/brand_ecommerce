@@ -33,7 +33,6 @@ module.exports = {
           80: "#1F2937",
           90: "#111827",
         },
-        // Routine design system tokens (design_handoff_routine_ecommerce/README.md).
         // ink=near-black text/CTA, paper=white, accent=#b23a2e. `brand` kept as an
         // alias of accent for back-compat with earlier components. Use these
         // instead of ad-hoc slate-*/blue-* (see CLAUDE.md + docs/code-standards §3.8).
@@ -100,7 +99,6 @@ module.exports = {
         "3xl": "2rem",
       },
       fontFamily: {
-        // Routine: Archivo (body/UI) + Bricolage Grotesque (display) via next/font.
         sans: [
           "var(--font-sans)",
           "Archivo",

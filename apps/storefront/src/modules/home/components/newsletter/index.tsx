@@ -1,27 +1,41 @@
 "use client"
 
+import { sdk } from "@lib/config"
 import { FormEvent, useState } from "react"
 
 // Newsletter signup (design_handoff screen 01): dark bg-ink section, email
-// input + CTA. This storefront has no newsletter-subscription API endpoint
-// in scope, so submission validates the email client-side and shows an
-// inline confirmation instead of silently no-op'ing or faking a network call.
+// input + CTA. Persists the opt-in via the public POST /store/newsletter route
+// (idempotent — re-subscribing is still a success). Merchant sees the list in
+// admin "Đăng ký nhận tin".
 const Newsletter = () => {
   const [email, setEmail] = useState("")
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle")
+  const [status, setStatus] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle")
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
-    const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
+    const trimmed = email.trim()
+    const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)
 
     if (!isValidEmail) {
       setStatus("error")
       return
     }
 
-    setStatus("success")
-    setEmail("")
+    setStatus("loading")
+
+    try {
+      await sdk.client.fetch("/store/newsletter", {
+        method: "POST",
+        body: { email: trimmed, source: "home" },
+      })
+      setStatus("success")
+      setEmail("")
+    } catch {
+      setStatus("error")
+    }
   }
 
   return (
@@ -30,9 +44,7 @@ const Newsletter = () => {
         <h2 className="text-base font-bold uppercase tracking-[0.15em]">
           Đăng ký nhận ưu đãi
         </h2>
-        <p className="text-sm text-white/70">
-          Giảm 10% cho đơn hàng đầu tiên
-        </p>
+        <p className="text-sm text-white/70">Giảm 10% cho đơn hàng đầu tiên</p>
 
         <form
           onSubmit={handleSubmit}
@@ -55,9 +67,10 @@ const Newsletter = () => {
           />
           <button
             type="submit"
-            className="h-11 px-6 text-xs font-bold uppercase tracking-wide bg-accent text-white rounded-r-[11px] hover:bg-accent-600 transition-colors"
+            disabled={status === "loading"}
+            className="h-11 px-6 text-xs font-bold uppercase tracking-wide bg-accent text-white rounded-r-[11px] hover:bg-accent-600 transition-colors disabled:opacity-60"
           >
-            Đăng ký
+            {status === "loading" ? "Đang gửi…" : "Đăng ký"}
           </button>
         </form>
 
@@ -67,7 +80,8 @@ const Newsletter = () => {
           className="text-xs h-4 text-white/80"
         >
           {status === "success" && "Cảm ơn bạn đã đăng ký!"}
-          {status === "error" && "Vui lòng nhập email hợp lệ."}
+          {status === "error" &&
+            "Email không hợp lệ hoặc có lỗi, vui lòng thử lại."}
         </p>
       </div>
     </section>

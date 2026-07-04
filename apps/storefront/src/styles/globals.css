@@ -50,7 +50,7 @@
 }
 
 @layer base {
-  /* Routine baseline — white paper, near-black ink, Archivo body / Bricolage display. */
+  /* Puzzles baseline — white paper, near-black ink, Archivo body / Bricolage display. */
   body {
     @apply bg-paper text-ink antialiased font-sans;
   }
