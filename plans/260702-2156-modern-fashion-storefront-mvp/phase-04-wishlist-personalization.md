@@ -1,7 +1,7 @@
 ---
 phase: 4
 title: "Wishlist & Personalization"
-status: pending
+status: completed
 effort: "M"
 ---
 

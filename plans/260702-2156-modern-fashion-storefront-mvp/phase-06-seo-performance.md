@@ -1,7 +1,7 @@
 ---
 phase: 6
 title: "SEO & Performance"
-status: pending
+status: completed
 effort: "M"
 ---
 

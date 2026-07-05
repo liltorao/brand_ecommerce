@@ -1,7 +1,7 @@
 ---
 phase: 5
 title: "Vietnam Localization & Payments"
-status: pending
+status: in-progress
 effort: "L"
 ---
 

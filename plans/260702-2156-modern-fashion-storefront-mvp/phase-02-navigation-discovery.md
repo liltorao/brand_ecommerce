@@ -1,7 +1,7 @@
 ---
 phase: 2
 title: "Navigation & Discovery"
-status: pending
+status: completed
 effort: "L"
 ---
 

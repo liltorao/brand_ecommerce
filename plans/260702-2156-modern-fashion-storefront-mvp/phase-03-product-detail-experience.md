@@ -1,7 +1,7 @@
 ---
 phase: 3
 title: "Product Detail Experience"
-status: pending
+status: completed
 effort: "M"
 ---
 

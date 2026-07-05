@@ -5,7 +5,7 @@ description: >-
   mi) cao cấp, tham chiếu UI/UX o-lingerie.com: mega-menu theo loại sản phẩm,
   faceted filter, PDP giàu (size guide, chất liệu, Complete the Look), wishlist +
   share, newsletter, concierge, i18n tiếng Việt, SEO structured data.
-status: pending
+status: in-progress
 priority: P2
 branch: main
 tags:
@@ -94,16 +94,16 @@ Layout ← wireframe web, style ← hi-fi. Data thật Medusa qua `lib/data/*`, 
 
 | # | Màn | Route web | Data/SDK | Trạng thái |
 |---|-----|-----------|----------|-----------|
-| 01 | Trang chủ | `/(main)/page.tsx` | collection.list, product.list | 🔄 core done (hero/feature-bar/category-grid/rails + nav/footer PUZZLES). Còn: hero carousel, 2 banner Nam/Nữ, filter tabs "hàng mới", lookbook, newsletter dark |
-| 02 | Danh mục (PLP) | `/store`, `/categories/[...]`, `/collections/[handle]` | category.list + product.list (filter/sort) | ⬜ |
-| 03 | Chi tiết SP (PDP) | `/products/[handle]` | product.retrieve | ⬜ |
-| 04 | Giỏ hàng | `/cart` | cart line items | ⬜ |
-| 05 | Thanh toán | `/(checkout)/checkout` | addresses, shippingOptions, paymentProviders | ⬜ (COD/Momo/ZaloPay) |
-| 06 | Tài khoản | `/account` | customer, order.list | ⬜ |
-| 07 | Tìm kiếm | `/search` | product.list `q=` | ⬜ |
-| 08 | Đăng nhập/Đăng ký | `/account` (login) | auth.login/register | ⬜ |
-| 09 | Giỏ trống | empty state `/cart` | — | ⬜ |
-| 10 | Chi tiết đơn | `/account/orders/details/[id]` | order.retrieve (fulfillments→tracker) | ⬜ |
+| 01 | Trang chủ | `/(main)/page.tsx` | collection.list, product.list | ✅ hero carousel (admin banners) + feature-bar + category tiles + gender banners + collections showcase + rails + newsletter dark |
+| 02 | Danh mục (PLP) | `/store`, `/categories/[...]`, `/collections/[handle]` | category.list + product.list (filter/sort) | ✅ faceted filter + sort + mobile filter sheet |
+| 03 | Chi tiết SP (PDP) | `/products/[handle]` | product.retrieve | ✅ gallery/swatch/size guide/related/reviews + JSON-LD |
+| 04 | Giỏ hàng | `/cart` | cart line items | ✅ + mobile checkout bar |
+| 05 | Thanh toán | `/(checkout)/checkout` | addresses, shippingOptions, paymentProviders | ✅ COD E2E verified (Momo/ZaloPay chờ creds) |
+| 06 | Tài khoản | `/account` | customer, order.list | ✅ |
+| 07 | Tìm kiếm | `/search` | product.list `q=` | ✅ |
+| 08 | Đăng nhập/Đăng ký | `/account` (login) | auth.login/register | ✅ |
+| 09 | Giỏ trống | empty state `/cart` | — | ✅ |
+| 10 | Chi tiết đơn | `/account/orders/details/[id]` | order.retrieve (fulfillments→tracker) | ✅ |
 | 11 | Đánh giá | PDP + `/account` | **custom module `productReview`** | ✅ backend + UI wired (create→pending→admin approve→PDP) |
 | 12 | Yêu thích | `/account/wishlist` | **custom module `wishlist`** (Phase 4) | ✅ backend + UI wired (toggle ♡ + list/remove) |
 
@@ -172,13 +172,13 @@ Phase 6 (SEO) nên làm sau khi các trang P2/P3 ổn định
 
 ## Acceptance criteria (toàn plan)
 
-- [ ] Trang chủ + listing + PDP theo design system thời trang mới, responsive mobile-first, không CLS rõ rệt
-- [ ] Mega-menu + faceted filter (size/màu/giá/danh mục) + search hoạt động
-- [ ] PDP có size guide, color swatch, chọn size với trạng thái tồn kho, related, recently viewed
-- [ ] Wishlist thêm/xoá + trang yêu thích (khách đăng nhập)
-- [ ] Giao diện tiếng Việt + VND + ít nhất 1 phương thức thanh toán nội địa (VietQR/SePay hoặc COD)
-- [ ] JSON-LD Product/Breadcrumb hợp lệ (Rich Results Test), sitemap + canonical + hreflang; Lighthouse SEO ≥ 95, Performance ≥ 85 (mobile)
-- [ ] `npm run build` (backend + storefront) pass, không lỗi type
+- [x] Trang chủ + listing + PDP theo design system thời trang mới, responsive mobile-first, không CLS rõ rệt
+- [x] Mega-menu + faceted filter (size/màu/giá/danh mục) + search hoạt động
+- [x] PDP có size guide, color swatch, chọn size với trạng thái tồn kho, related, recently viewed
+- [x] Wishlist thêm/xoá + trang yêu thích (khách đăng nhập)
+- [x] Giao diện tiếng Việt + VND + ít nhất 1 phương thức thanh toán nội địa (COD verified E2E)
+- [~] JSON-LD Product/Breadcrumb + sitemap + canonical **done**; hreflang hoãn (single-language `vi`); Lighthouse *score run* chờ CI/thiết bị user (image optimization đã bật)
+- [x] `npm run build` (backend + storefront) pass, không lỗi type
 
 ## Rủi ro chung
 
@@ -442,3 +442,29 @@ Không có plan khác trong `plans/` (đây là plan đầu tiên). Không có c
 **Còn treo (chờ user):** ward cascade dropdown đầy đủ (nếu muốn UX cao hơn, cần dataset ~3.321 xã verified).
 
 **Bổ sung (cùng session — VN-only cleanup):** User test báo lỗi checkout `Country with code vn is not within region Europe` + yêu cầu product currency VND. Gốc: DB còn **2 region** (Europe/EUR demo + VN/VND) → cart cũ dính Europe, `country_code=vn` hardcode mismatch; 4 sản phẩm demo English chỉ có EUR. **Script `make-store-vn-only.ts`** (idempotent): (1) xoá region Europe (soft-delete, order history còn đọc được), (2) giải phóng reservation tồn kho của order test rồi xoá 4 demo product (Medusa Sweatshirt/Shorts/Sweatpants/T-Shirt), (3) store `supported_currencies` → chỉ VND (default). **Verify API thật:** `/store/regions` chỉ trả Việt Nam/VND; product giá `229000 vnd`; 8 product đều có VND. `medusa build` pass. → Store giờ **VN-only single-region, VND**; storefront hardcode `country_code=vn` giờ luôn đúng. **Cart cũ (Europe + demo products đã xoá) hỏng** → user tạo giỏ mới trên `/vn`. Middleware regionMap cache 1h → **restart storefront** để bỏ Europe khỏi cache.
+
+### Session 13 — 2026-07-04→05 (Rebrand Puzzles + admin media manager + banner/newsletter/collection/category covers + S3/R2 storage)
+
+**Trigger:** loạt yêu cầu UI/admin sau MVP core: chốt tên thương hiệu **Puzzles**, cho operator tự quản ảnh cover các surface storefront (hero banner, danh mục, bộ sưu tập), thu newsletter, và chuẩn bị lưu trữ ảnh cho production. **Không nằm trong 6 phase gốc** — ghi lại đây để plan khớp code thực tế. Phần lớn nằm trong **commit `d8a8f97` (2026-07-05)**; slice S3/R2 storage **chưa commit** (working tree).
+
+**Đã làm (committed `d8a8f97`):**
+- **Rebrand Puzzles:** brand storefront đổi "Routine"→**Puzzles** (logo, JSON-LD, metadata). Design-handoff folder + token name `routine` giữ nguyên (không rename).
+- **Module `homeBanner`** (folder `home-banner`): admin CRUD `/admin/home-banners`; public `/store/home-banners` trả banner **live** (is_active + trong khoảng starts_at/ends_at), sort theo rank. Home hero là server component đọc `listHomeBanners` (revalidate 60) → fallback slides khi rỗng. `link_url` free-form (sale = link tới collection admin tạo).
+- **Module `newsletterSubscriber`** (folder `newsletter`): public `POST /store/newsletter` (idempotent, email unique+lowercase); admin `GET /admin/newsletter-subscribers` + trang "Đăng ký nhận tin" + CSV export. Home form dark section wired.
+- **Collection covers:** Medusa collection không có field ảnh → cover ở `metadata.thumbnail` (`/hero/*.jpg`). Storefront đọc ở home showcase + `/collections` index + detail (revalidate 60). Set qua collection-thumbnail widget **hoặc** media-manager tab. Seed `seed-collections-vn.ts` (4 collection).
+- **Category covers + drag reorder:** category cover cũng ở `metadata.thumbnail`. `category-thumbnail` widget (upload cover + sửa name). CategoryTiles (home) ưu tiên thumbnail, loại gender men/women. Gender-banners dùng men/women category thumbnail.
+- **Media manager** (`/app/media-manager`, label "Tuỳ chỉnh ảnh"): 1 trang tabbed gom mọi cover-image surface — **Banner** / **Danh mục** (clone Categories: nested tree, **drag-drop reorder qua @dnd-kit** ghi `rank`, full CRUD + product assignment + upload ảnh ở create/edit) / **Bộ sưu tập** (image-only). Chỉ `page.tsx` đăng ký route; `*-panel.tsx` là component import (tránh trùng route native).
+- **File-URL port fix:** local file provider default `:9000` nhưng server `:9001` → URL upload hỏng. Fix 2 lớp: `medusa-config.ts` set `backend_url`; `normalizeUploadUrl` (`src/admin/lib/upload.ts`) rewrite localhost→admin origin.
+
+**Đã làm (working tree — CHƯA commit):**
+- **File storage env-gated S3/R2:** `medusa-config.ts` chọn provider theo env — `S3_BUCKET` set → `file-s3` (AWS/**Cloudflare R2**/DO/MinIO; `S3_FORCE_PATH_STYLE=true` cho R2/MinIO), else → `file-local` (dev). Chuyển đổi **config-only** (vì `normalizeUploadUrl` giữ URL S3 tuyệt đối). `.env.template` document đủ key. Storefront `next.config` cho phép host S3 + env R2. → **giải quyết blocker "upload ảnh review cần media storage"** từ Session 5–6 (hạ tầng đã có; chưa wire vào review UI).
+
+**Verify:** `npm run build` (backend + admin + storefront) pass (theo commit + session trước). Chưa smoke-test media-manager end-to-end trên browser trong log này.
+
+**Migration handoff:** sau khi pull, chạy `npx medusa db:migrate` để tạo bảng `home_banner` + `newsletter_subscriber`. Seed collection: `npx medusa exec ./src/scripts/seed-collections-vn.ts`.
+
+**Còn treo:**
+- Slice S3/R2 storage + panel tweaks + CLAUDE.md **chưa commit** (git working tree: 7 file modified + `src/admin/lib/upload.ts` untracked).
+- **Deploy/hosting** chờ user kiểm tra GitHub Student pack (hạn ~2026-07-06) trước khi chốt free-tier target (Postgres + R2 + Node runtime cho image optimizer).
+- Wire upload ảnh review vào PDP review UI (hạ tầng storage giờ đã sẵn).
+- Bỏ trang native "Categories" khi user xác nhận (hiện giữ song song để test).
