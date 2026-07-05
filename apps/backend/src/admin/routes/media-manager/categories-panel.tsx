@@ -41,6 +41,7 @@ import {
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState, type CSSProperties } from "react";
 import { sdk } from "../../lib/sdk";
+import { normalizeUploadUrl } from "../../lib/upload";
 
 type ProductRef = { id: string; title: string; thumbnail: string | null };
 
@@ -473,11 +474,7 @@ const CategoriesPanel = () => {
       if (!raw) {
         throw new Error("Upload không trả về URL");
       }
-      const parsed = new URL(raw, window.location.origin);
-      setForm((f) => ({
-        ...f,
-        image_url: `${window.location.origin}${parsed.pathname}${parsed.search}`,
-      }));
+      setForm((f) => ({ ...f, image_url: normalizeUploadUrl(raw) }));
       toast.success("Đã tải ảnh lên");
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Tải ảnh thất bại");

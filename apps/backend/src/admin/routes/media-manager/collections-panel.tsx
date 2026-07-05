@@ -13,6 +13,7 @@ import {
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { sdk } from "../../lib/sdk";
+import { normalizeUploadUrl } from "../../lib/upload";
 
 // Medusa collections have no native image field — the storefront cover lives in
 // `metadata.thumbnail` (same convention as categories). This panel lists every
@@ -81,8 +82,7 @@ const CollectionsPanel = () => {
       if (!raw) {
         throw new Error("Upload không trả về URL");
       }
-      const parsed = new URL(raw, window.location.origin);
-      setImageUrl(`${window.location.origin}${parsed.pathname}${parsed.search}`);
+      setImageUrl(normalizeUploadUrl(raw));
       toast.success("Đã tải ảnh lên");
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Tải ảnh thất bại");

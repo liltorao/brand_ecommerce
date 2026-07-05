@@ -5,6 +5,7 @@ import { Photo } from "@medusajs/icons";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { sdk } from "../lib/sdk";
+import { normalizeUploadUrl } from "../lib/upload";
 
 // Category detail widget: Medusa product categories have no native image field,
 // so the storefront cover lives in `metadata.thumbnail` (same convention as
@@ -46,10 +47,7 @@ const CategoryThumbnailWidget = ({
       if (!raw) {
         throw new Error("Upload không trả về URL");
       }
-      // Normalise to the admin (= backend) origin so the URL is always
-      // reachable regardless of the file provider's configured backend_url.
-      const parsed = new URL(raw, window.location.origin);
-      setThumbnail(`${window.location.origin}${parsed.pathname}${parsed.search}`);
+      setThumbnail(normalizeUploadUrl(raw));
       toast.success("Đã tải ảnh lên");
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Tải ảnh thất bại");
