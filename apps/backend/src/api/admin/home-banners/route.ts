@@ -2,6 +2,7 @@ import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http";
 import { HOME_BANNER_MODULE } from "../../../modules/home-banner";
 import { createHomeBannerWorkflow } from "../../../workflows/create-home-banner";
 import { CreateHomeBannerSchema } from "./validators";
+import { revalidateStorefront } from "../../../lib/revalidate-storefront";
 
 // GET /admin/home-banners — full list (all statuses), ordered for the admin
 // table. Auto-protected (all /admin/* require an authenticated admin user).
@@ -24,6 +25,8 @@ export async function POST(
   const { result } = await createHomeBannerWorkflow(req.scope).run({
     input: req.validatedBody,
   });
+
+  await revalidateStorefront(["home-banners"], req.scope.resolve("logger"));
 
   return res.status(201).json({ banner: result.banner });
 }

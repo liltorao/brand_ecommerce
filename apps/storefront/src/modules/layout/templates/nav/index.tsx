@@ -1,6 +1,7 @@
 import { Suspense } from "react"
 
 import { retrieveCustomer } from "@lib/data/customer"
+import { getStorefrontContent } from "@lib/data/store-content"
 import { ROUTES } from "@lib/routes"
 import { Heart, ShoppingBag, User } from "@medusajs/icons"
 import AnnouncementBar from "@modules/layout/components/announcement-bar"
@@ -24,6 +25,7 @@ import NavSearch from "@modules/layout/components/nav-search"
 // The mega-menu panel is positioned against <header>, so the <nav> and the
 // wrappers around <NavLinks/> must stay non-positioned.
 export default async function Nav() {
+  const { announcement_messages } = await getStorefrontContent()
   const customer = await retrieveCustomer().catch(() => null)
 
   const menu: NavLink[] = [
@@ -40,7 +42,7 @@ export default async function Nav() {
   return (
     <div className="sticky top-0 inset-x-0 z-50">
       {/* Utility strip (dismissible) */}
-      <AnnouncementBar />
+      <AnnouncementBar messages={announcement_messages} />
 
       <header className="relative h-16 border-b border-line bg-paper">
         <nav className="content-container grid h-full w-full grid-cols-[1fr_auto_1fr] items-center gap-6 text-ink">

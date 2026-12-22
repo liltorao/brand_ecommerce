@@ -2,7 +2,7 @@
 
 import { sdk } from "@lib/config"
 import { HttpTypes } from "@medusajs/types"
-import { getCacheOptions } from "./cookies"
+import { getCatalogCacheOptions } from "./cookies"
 
 // Collection cover images live in `metadata.thumbnail` (set from admin "Tuỳ chỉnh
 // ảnh" → tab Bộ sưu tập). We use a short time-based `revalidate` (not indefinite
@@ -11,7 +11,7 @@ import { getCacheOptions } from "./cookies"
 // `fields` is narrowed, otherwise the cover would be dropped from the response.
 export const retrieveCollection = async (id: string) => {
   const next = {
-    ...(await getCacheOptions("collections")),
+    ...(await getCatalogCacheOptions("collections")),
     revalidate: 60,
   }
 
@@ -29,7 +29,7 @@ export const listCollections = async (
   queryParams: Record<string, string> = {}
 ): Promise<{ collections: HttpTypes.StoreCollection[]; count: number }> => {
   const next = {
-    ...(await getCacheOptions("collections")),
+    ...(await getCatalogCacheOptions("collections")),
     revalidate: 60,
   }
 
@@ -55,7 +55,7 @@ export const getCollectionByHandle = async (
   handle: string
 ): Promise<HttpTypes.StoreCollection | null> => {
   const next = {
-    ...(await getCacheOptions("collections")),
+    ...(await getCatalogCacheOptions("collections")),
     revalidate: 60,
   }
 

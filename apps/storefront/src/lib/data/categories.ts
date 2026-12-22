@@ -1,10 +1,10 @@
 import { sdk } from "@lib/config"
 import { HttpTypes } from "@medusajs/types"
-import { getCacheOptions } from "./cookies"
+import { getCatalogCacheOptions } from "./cookies"
 
 export const listCategories = async (query?: Record<string, unknown>) => {
   const next = {
-    ...(await getCacheOptions("categories")),
+    ...(await getCatalogCacheOptions("categories")),
     // Short revalidation (not indefinite force-cache): category covers, names
     // and the product photos they embed follow admin edits within ~1 min.
     revalidate: 60,
@@ -32,7 +32,7 @@ export const getCategoryByHandle = async (categoryHandle: string[]) => {
   const handle = `${categoryHandle.join("/")}`
 
   const next = {
-    ...(await getCacheOptions("categories")),
+    ...(await getCatalogCacheOptions("categories")),
     // Short revalidation (not indefinite force-cache): category covers, names
     // and the product photos they embed follow admin edits within ~1 min.
     revalidate: 60,

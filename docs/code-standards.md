@@ -259,9 +259,17 @@ export const listWishlist = async () =>
 
 | Data | Policy | Why |
 |------|--------|-----|
-| Catalog an operator edits (products, categories, collections, banners) | `next: { revalidate: 60, tags }` | Edits reach the storefront within ~1 min. Indefinite `cache: "force-cache"` hid admin changes until a rebuild — do not reintroduce it. |
+| Catalog and content an operator edits (products, categories, collections, banners, reviews, store content) | `next: await getCatalogCacheOptions("<tag>")` (`lib/data/cookies.ts`) | Adds a storefront-wide tag the backend refreshes the moment an admin saves, plus `revalidate: 60` as the safety net. Indefinite `cache: "force-cache"` hid admin changes until a rebuild — do not reintroduce it. |
 | Per-customer data (cart, customer, orders, wishlist) | tagged + `revalidateTag` after the mutation | Must never be shared between shoppers or go stale after an action. |
 | Stock / price at the moment of purchase | read fresh in the cart/checkout step | A cached "in stock" that fails at checkout costs the sale. |
+
+**Admin → storefront sync.** An admin save reaches shoppers immediately, not after the minute:
+
+- Storefront: `POST /api/revalidate` (`app/api/revalidate/route.ts`) takes `{ tags }`, checks the `x-revalidate-secret` header against `REVALIDATE_SECRET`, and revalidates only the tags listed in `lib/util/shared-cache-tags.ts`.
+- Backend: `src/lib/revalidate-storefront.ts` makes that call (never throws; logs a warning). `src/subscribers/storefront-revalidate.ts` fires it on core `product`, `product-variant`, `product-category` and `product-collection` events, so native admin pages are covered; custom admin routes (banners, review status, store content) call it after their workflow succeeds.
+- Env: `REVALIDATE_SECRET` (same value in both apps) and backend `STOREFRONT_URL`. Without the secret nothing breaks — edits just take up to a minute.
+- **A new operator-edited read needs all three:** a tag in `shared-cache-tags.ts` *and* in the backend's `StorefrontCacheTag`, `getCatalogCacheOptions` on the read, and a `revalidateStorefront([...])` call where it is written.
+- Not covered (still up to a minute): stock levels and price-list changes, which emit no product event.
 
 Fetch independent data in parallel (`Promise.all`), not in a waterfall of `await`s.
 

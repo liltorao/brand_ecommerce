@@ -35,5 +35,6 @@ module.exports = defineConfig({
     { resolve: "./src/modules/product-review" },
     { resolve: "./src/modules/home-banner" },
     { resolve: "./src/modules/newsletter" },
+    { resolve: "./src/modules/store-content" },
   ]
 })

@@ -2,7 +2,11 @@
 
 import { sdk } from "@lib/config"
 import { revalidateTag } from "next/cache"
-import { getAuthHeaders, getCacheOptions } from "./cookies"
+import {
+  getAuthHeaders,
+  getCacheOptions,
+  getCatalogCacheOptions,
+} from "./cookies"
 
 // Client for the `productReview` store module (backend: src/modules/product-review).
 // GET is public (approved reviews only); POST requires an authenticated customer.
@@ -34,12 +38,10 @@ const EMPTY: ProductReviewsResult = {
 export const listProductReviews = async (
   productId: string
 ): Promise<ProductReviewsResult> => {
-  // Reviews change when an admin moderates them, which the storefront cannot
-  // observe, so the list expires on a short TTL (and on the tag after a
-  // shopper submits one) instead of being cached indefinitely.
+  // Refreshed when an admin moderates a review (shared tag) or a shopper
+  // submits one (visitor tag), with a one-minute lifetime as the fallback.
   const next = {
-    ...(await getCacheOptions(`reviews-${productId}`)),
-    revalidate: 60,
+    ...(await getCatalogCacheOptions(`reviews-${productId}`, "reviews")),
   }
 
   return sdk.client
