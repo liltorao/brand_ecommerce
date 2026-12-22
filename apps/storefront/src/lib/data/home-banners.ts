@@ -11,6 +11,7 @@ export type HomeBanner = {
   subtitle: string | null
   cta_label: string | null
   image_url: string
+  video_url: string | null
   link_url: string
   rank: number
 }

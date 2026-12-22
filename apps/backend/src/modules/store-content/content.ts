@@ -26,6 +26,8 @@ export type StorefrontContent = {
     cta_label: string;
     link_url: string;
     image_url: string;
+    // Optional muted loop played over the photo; empty means photo only.
+    video_url?: string;
   };
   // /offers page: hero copy and the benefit cards.
   offers: {
@@ -79,6 +81,7 @@ export const DEFAULT_STOREFRONT_CONTENT: StorefrontContent = {
     cta_label: "Khám phá câu chuyện",
     link_url: "/about",
     image_url: "/hero/story.jpg",
+    video_url: "/video/story-studio.mp4",
   },
   offers: {
     hero_title: "Ưu đãi & Quyền lợi",

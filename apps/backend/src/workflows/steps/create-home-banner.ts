@@ -7,6 +7,7 @@ export type CreateHomeBannerInput = {
   subtitle?: string | null;
   cta_label?: string | null;
   image_url: string;
+  video_url?: string | null;
   link_url: string;
   rank?: number;
   is_active?: boolean;
@@ -25,6 +26,7 @@ export const createHomeBannerStep = createStep(
       subtitle: input.subtitle ?? null,
       cta_label: input.cta_label ?? null,
       image_url: input.image_url,
+      video_url: input.video_url ?? null,
       link_url: input.link_url,
       rank: input.rank ?? 0,
       is_active: input.is_active ?? true,

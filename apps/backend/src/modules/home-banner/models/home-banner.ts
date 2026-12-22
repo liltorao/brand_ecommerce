@@ -12,6 +12,8 @@ const HomeBanner = model.define("home_banner", {
   subtitle: model.text().nullable(),
   cta_label: model.text().nullable(),
   image_url: model.text(),
+  // Optional muted loop played over the image on the storefront hero.
+  video_url: model.text().nullable(),
   link_url: model.text(),
   rank: model.number().default(0),
   is_active: model.boolean().default(true),

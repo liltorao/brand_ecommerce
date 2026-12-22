@@ -8,6 +8,7 @@ import {
   createInventoryLevelsWorkflow,
   createProductCategoriesWorkflow,
   createProductsWorkflow,
+  updateCollectionsWorkflow,
 } from "@medusajs/medusa/core-flows";
 import { productPhotos } from "./shared/vn-product-photos";
 
@@ -22,6 +23,7 @@ import { productPhotos } from "./shared/vn-product-photos";
 //
 // Idempotent: categories, collections and products that already exist (by
 // name / handle) are left untouched, including anything an operator changed.
+// The one backfill: a sample collection with no `hero_video` key gets its clip.
 // Run: npx medusa exec ./src/scripts/seed-seasonal-collections-vn.ts
 
 const SIZES = ["S", "M", "L", "XL"];
@@ -45,6 +47,7 @@ type SeasonalCollection = {
     description: string;
     eyebrow: string;
     hero_image: string;
+    hero_video?: string;
     intro: string;
     story_title: string;
     story_body: string;
@@ -66,6 +69,7 @@ const COLLECTIONS: SeasonalCollection[] = [
       description: "Len ấm, dạ dày và những gam đỏ – xanh cho mùa Giáng sinh.",
       eyebrow: "Mùa lễ hội 2026",
       hero_image: "/hero/campaign-noel-2026.jpg",
+      hero_video: "/video/campaign-noel-2026.mp4",
       intro:
         "Những món đồ ấm áp để mặc trong đêm Noel và để tặng người thân: áo len, cardigan và áo khoác dạ trong bảng màu của mùa lễ.",
       story_title: "Ấm từ chất liệu, vui từ màu sắc",
@@ -249,11 +253,31 @@ export default async function seedSeasonalCollectionsVn({
   // --- Collections ---
   const { data: existingCollections } = await query.graph({
     entity: "product_collection",
-    fields: ["id", "handle"],
+    fields: ["id", "handle", "metadata"],
   });
   const collectionByHandle = new Map<string, string>(
     existingCollections.map((c) => [c.handle, c.id])
   );
+
+  // A sample collection seeded before its video existed gets the video added.
+  // Only when the key was never set: a video an operator chose or cleared in
+  // admin is left alone.
+  for (const c of COLLECTIONS) {
+    const existing = existingCollections.find((e) => e.handle === c.handle);
+    const metadata = (existing?.metadata ?? {}) as Record<string, unknown>;
+    if (!existing || !c.metadata.hero_video || "hero_video" in metadata) {
+      continue;
+    }
+    await updateCollectionsWorkflow(container).run({
+      input: {
+        selector: { id: existing.id },
+        update: {
+          metadata: { ...metadata, hero_video: c.metadata.hero_video },
+        },
+      },
+    });
+    log(`Đã thêm video cho bộ sưu tập: ${c.title}`);
+  }
   const collectionsToCreate = COLLECTIONS.filter(
     (c) => !collectionByHandle.has(c.handle)
   );

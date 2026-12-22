@@ -12,10 +12,16 @@ class StoreContentModuleService extends MedusaService({
   StoreContent,
 }) {
   // The saved storefront copy, with defaults filling any block not saved yet.
+  // The story block is merged field by field so a field added after the
+  // document was saved (such as its video) still gets its default.
   async retrieveStorefrontContent(): Promise<StorefrontContent> {
     const [row] = await this.listStoreContents({ key: STOREFRONT_CONTENT_KEY });
     const saved = (row?.value ?? {}) as Partial<StorefrontContent>;
-    return { ...DEFAULT_STOREFRONT_CONTENT, ...saved };
+    return {
+      ...DEFAULT_STOREFRONT_CONTENT,
+      ...saved,
+      story: { ...DEFAULT_STOREFRONT_CONTENT.story, ...(saved.story ?? {}) },
+    };
   }
 }
 

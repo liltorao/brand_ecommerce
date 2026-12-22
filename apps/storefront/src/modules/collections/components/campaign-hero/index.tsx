@@ -2,9 +2,9 @@ import {
   type CollectionCampaign,
   formatSeason,
 } from "@lib/util/collection-campaign"
+import BackgroundVideo from "@modules/common/components/background-video"
 import Image from "next/image"
 
-import CampaignVideo from "./campaign-video"
 
 // Full-bleed opening of a campaign-style collection page: wide photo (with an
 // optional muted video loop over it), a label, the collection title, the lead
@@ -32,9 +32,7 @@ const CampaignHero = ({
         sizes="100vw"
         className="object-cover object-center"
       />
-      {campaign.heroVideo && (
-        <CampaignVideo src={campaign.heroVideo} poster={campaign.heroImage} />
-      )}
+      {campaign.heroVideo && <BackgroundVideo src={campaign.heroVideo} />}
       <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/35 to-ink/10" />
 
       <div className="content-container relative w-full pb-10 small:pb-16">

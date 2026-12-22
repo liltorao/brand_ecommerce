@@ -1,5 +1,6 @@
 import { listCollections } from "@lib/data/collections"
 import { formatSeason, readCampaign } from "@lib/util/collection-campaign"
+import BackgroundVideo from "@modules/common/components/background-video"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Image from "next/image"
 
@@ -65,6 +66,7 @@ const SeasonalSpotlight = async () => {
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
               )}
+              {campaign.heroVideo && <BackgroundVideo src={campaign.heroVideo} />}
               <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/25 to-transparent" />
               <div className="relative max-w-md">
                 {(campaign.eyebrow || season) && (

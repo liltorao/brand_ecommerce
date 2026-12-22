@@ -22,6 +22,7 @@ story-noel-2026.jpg         https://images.unsplash.com/photo-1609213703949-d825
 campaign-nam-moi-2027.jpg   https://images.unsplash.com/photo-1710514163124-954347eb9ee5   collection "Năm Mới 2027" page hero + home "Theo mùa"
 cover-nam-moi-2027.jpg      https://images.unsplash.com/photo-1670167872975-ae800bb00407   collection "Năm Mới 2027" cover
 story-nam-moi-2027.jpg      https://images.unsplash.com/photo-1670168305925-70b9d0c0f8a3   collection "Năm Mới 2027" story block
+slide-film.jpg              first frame of ../video/hero-editorial.mp4 (Mixkit, see ../video/CREDITS.txt)   home hero slide 1 (photo under the video)
 
 These are placeholder brand visuals. Replace with your own licensed campaign
 photography when available. Give a replacement a NEW filename and update the

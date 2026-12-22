@@ -9,6 +9,7 @@ export type UpdateHomeBannerInput = {
   subtitle?: string | null;
   cta_label?: string | null;
   image_url?: string;
+  video_url?: string | null;
   link_url?: string;
   rank?: number;
   is_active?: boolean;
@@ -47,6 +48,7 @@ export const updateHomeBannerStep = createStep(
       subtitle: previous.subtitle,
       cta_label: previous.cta_label,
       image_url: previous.image_url,
+      video_url: previous.video_url,
       link_url: previous.link_url,
       rank: previous.rank,
       is_active: previous.is_active,

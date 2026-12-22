@@ -1,10 +1,11 @@
 import { getStorefrontContent } from "@lib/data/store-content"
+import BackgroundVideo from "@modules/common/components/background-video"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Image from "next/image"
 
 // Brand-story block: a full-bleed 50/50 split — copy on a deeper bone panel,
 // photograph on the other half (stacked on mobile, image first). Copy, link
-// and photo are edited in admin → "Nội dung cửa hàng"; the bundled default
+// photo and the optional video over it are edited in admin → "Nội dung cửa hàng"; the bundled default
 // photo is a royalty-free shot (public/hero/, see CREDITS.txt).
 const Lookbook = async () => {
   const { story } = await getStorefrontContent()
@@ -20,6 +21,7 @@ const Lookbook = async () => {
           quality={70}
           className="object-cover object-center"
         />
+        {story.video_url && <BackgroundVideo src={story.video_url} />}
       </div>
       <div className="order-2 flex flex-col items-center justify-center bg-paper-deep px-8 py-16 text-center small:order-1 small:px-16">
         <p className="text-[12px] uppercase tracking-[0.3em] text-muted">

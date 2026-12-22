@@ -2,11 +2,15 @@ import { listHomeBanners } from "@lib/data/home-banners"
 import HeroCarousel, { HeroSlide } from "./hero-carousel"
 
 // Built-in fallback slides shown when no banners are configured in admin, so
-// the home hero never renders empty. Photography is royalty-free Unsplash
+// the home hero never renders empty. They make no price or discount claim:
+// a sale belongs in an admin banner linked to a real price list. Photography is royalty-free Unsplash
 // (self-hosted under public/hero/ — see CREDITS.txt).
 const FALLBACK_SLIDES: HeroSlide[] = [
   {
-    image: "/hero/slide-editorial.jpg",
+    // The photo is the first frame of the clip, so the video starts where
+    // the still leaves off.
+    image: "/hero/slide-film.jpg",
+    video: "/video/hero-editorial.mp4",
     eyebrow: "Bộ sưu tập Thu Đông 2026",
     title: "Chuẩn phom. Chất riêng.",
     description:
@@ -16,10 +20,10 @@ const FALLBACK_SLIDES: HeroSlide[] = [
   },
   {
     image: "/hero/slide-sale.jpg",
-    eyebrow: "Ưu đãi tuần này",
-    title: "Giảm đến 30%",
-    description: "Săn ngay các thiết kế bán chạy trước khi hết size yêu thích.",
-    cta: "Mua ngay",
+    eyebrow: "Hàng mới về",
+    title: "Thiết kế mới mỗi mùa",
+    description: "Những thiết kế vừa lên kệ, phối được ngay với tủ đồ sẵn có.",
+    cta: "Xem hàng mới",
     href: "/store",
   },
   {
@@ -42,6 +46,7 @@ const Hero = async () => {
   const slides: HeroSlide[] = banners.length
     ? banners.map((b) => ({
         image: b.image_url,
+        video: b.video_url || undefined,
         eyebrow: b.eyebrow ?? "",
         title: b.title,
         description: b.subtitle ?? "",

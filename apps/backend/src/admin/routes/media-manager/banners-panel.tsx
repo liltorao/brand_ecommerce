@@ -17,7 +17,7 @@ import {
 } from "@medusajs/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
-import { uploadAdminImage } from "../../lib/media";
+import { uploadAdminFile, uploadAdminImage } from "../../lib/media";
 import { sdk } from "../../lib/sdk";
 
 type HomeBanner = {
@@ -27,6 +27,7 @@ type HomeBanner = {
   subtitle: string | null;
   cta_label: string | null;
   image_url: string;
+  video_url: string | null;
   link_url: string;
   rank: number;
   is_active: boolean;
@@ -43,6 +44,7 @@ type BannerForm = {
   subtitle: string;
   cta_label: string;
   image_url: string;
+  video_url: string;
   link_url: string;
   rank: number;
   is_active: boolean;
@@ -56,6 +58,7 @@ const EMPTY_FORM: BannerForm = {
   subtitle: "",
   cta_label: "",
   image_url: "",
+  video_url: "",
   link_url: "",
   rank: 0,
   is_active: true,
@@ -78,6 +81,7 @@ const BannersPanel = () => {
   const [uploading, setUploading] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const videoRef = useRef<HTMLInputElement>(null);
 
   const { data, isLoading } = useQuery<BannersResponse>({
     queryKey: ["admin-home-banners"],
@@ -95,6 +99,7 @@ const BannersPanel = () => {
         subtitle: payload.subtitle || null,
         cta_label: payload.cta_label || null,
         image_url: payload.image_url,
+        video_url: payload.video_url.trim() || null,
         link_url: payload.link_url,
         rank: Number(payload.rank) || 0,
         is_active: payload.is_active,
@@ -140,6 +145,7 @@ const BannersPanel = () => {
       subtitle: banner.subtitle ?? "",
       cta_label: banner.cta_label ?? "",
       image_url: banner.image_url,
+      video_url: banner.video_url ?? "",
       link_url: banner.link_url,
       rank: banner.rank,
       is_active: banner.is_active,
@@ -147,6 +153,19 @@ const BannersPanel = () => {
       ends_at: toLocalInput(banner.ends_at),
     });
     setOpen(true);
+  };
+
+  const handleVideoUpload = async (file: File) => {
+    setUploading(true);
+    try {
+      const url = await uploadAdminFile(file);
+      setForm((f) => ({ ...f, video_url: url }));
+      toast.success("Đã tải video lên");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Tải video thất bại");
+    } finally {
+      setUploading(false);
+    }
   };
 
   const handleUpload = async (file: File) => {
@@ -305,6 +324,51 @@ const BannersPanel = () => {
                   {uploading ? "Đang tải…" : "Tải ảnh lên"}
                 </Button>
               </div>
+
+              <Field label="Video nền (không bắt buộc)">
+                <Input
+                  value={form.video_url}
+                  onChange={(e) => setForm({ ...form, video_url: e.target.value })}
+                  placeholder="/video/hero-editorial.mp4 hoặc đường dẫn .mp4"
+                />
+                <Text size="small" className="text-ui-fg-subtle">
+                  Video chạy im lặng, lặp lại phía trên ảnh banner; ảnh vẫn là
+                  thứ khách thấy trước. Nên dùng .mp4 ngắn (khoảng 10 giây,
+                  dưới 3 MB).
+                </Text>
+                <input
+                  ref={videoRef}
+                  type="file"
+                  accept="video/mp4"
+                  className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) {
+                      void handleVideoUpload(file);
+                    }
+                    e.target.value = "";
+                  }}
+                />
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="secondary"
+                    size="small"
+                    disabled={uploading}
+                    onClick={() => videoRef.current?.click()}
+                  >
+                    Tải video lên
+                  </Button>
+                  {form.video_url && (
+                    <Button
+                      variant="transparent"
+                      size="small"
+                      onClick={() => setForm({ ...form, video_url: "" })}
+                    >
+                      Bỏ video
+                    </Button>
+                  )}
+                </div>
+              </Field>
 
               <Field label="Tên chương trình / Tiêu đề *">
                 <Input

@@ -1,5 +1,6 @@
 "use client"
 
+import BackgroundVideo from "@modules/common/components/background-video"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Image from "next/image"
 import {
@@ -14,6 +15,8 @@ import {
 
 export type HeroSlide = {
   image: string
+  // Optional muted loop played over the image while the slide is current.
+  video?: string
   eyebrow: string
   title: string
   description: string
@@ -22,6 +25,8 @@ export type HeroSlide = {
 }
 
 const AUTOPLAY_MS = 7000
+// A slide with video stays long enough for its loop to play through once.
+const VIDEO_SLIDE_MS = 11000
 // Pointer travel (px) beyond which a press is treated as a drag, not a click —
 // used both to suppress the CTA navigation and to decide direction on release.
 const DRAG_THRESHOLD = 8
@@ -69,16 +74,25 @@ const HeroCarousel = ({ slides }: { slides: HeroSlide[] }) => {
 
   // Auto-advance — paused while hovered (desktop) or during an active drag, and
   // disabled entirely when the user prefers reduced motion.
+  const currentHasVideo = Boolean(rendered[pos]?.video)
   useEffect(() => {
     if (!many || reduceMotion) return
-    const id = window.setInterval(() => {
-      if (!pausedRef.current && !draggingRef.current) {
-        setWithTransition(true)
-        setPos((p) => p + 1)
+    let id = 0
+    const advance = () => {
+      // Held back while hovered or dragged; try again shortly.
+      if (pausedRef.current || draggingRef.current) {
+        id = window.setTimeout(advance, 1000)
+        return
       }
-    }, AUTOPLAY_MS)
-    return () => window.clearInterval(id)
-  }, [many, reduceMotion])
+      setWithTransition(true)
+      setPos((p) => p + 1)
+    }
+    id = window.setTimeout(
+      advance,
+      currentHasVideo ? VIDEO_SLIDE_MS : AUTOPLAY_MS
+    )
+    return () => window.clearTimeout(id)
+  }, [many, reduceMotion, pos, currentHasVideo])
 
   // Seamless loop: after landing on a clone, jump (without transition) to its
   // real twin so the next move continues in the same direction.
@@ -181,6 +195,9 @@ const HeroCarousel = ({ slides }: { slides: HeroSlide[] }) => {
                 sizes="100vw"
                 className="object-cover object-[center_25%]"
               />
+              {/* Mounted for the current slide only: the edge clones would
+                  otherwise download and play the same clip again. */}
+              {slide.video && i === pos && <BackgroundVideo src={slide.video} />}
               {/* Scrim for legibility (strongest at the bottom, where the
                   centred copy sits). */}
               <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/25 to-ink/10" />
