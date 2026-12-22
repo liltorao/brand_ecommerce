@@ -114,7 +114,7 @@ export default async function PaginatedProducts({
         />
       </div>
 
-      {/* Mobile filter/sort bar + active chips (hi-fi screen 02). */}
+      {/* Mobile filter/sort bar + active chips. */}
       <MobileFilterBar
         count={count}
         sortBy={sortBy || "created_at"}

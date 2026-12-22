@@ -7,7 +7,7 @@ import SearchInput from "../components/search-input"
 import SearchResults from "../components/search-results"
 import SearchSuggestions from "../components/search-suggestions"
 
-// Search page (wireframe screen 07): expanded search field at top, then
+// Search page: expanded search field at top, then
 // either the empty-state suggestions panel (no `q` yet) or the results
 // header + sort + grid (once a query is submitted). Both branches are
 // server-rendered from the `q` URL param — no client-side product fetching.

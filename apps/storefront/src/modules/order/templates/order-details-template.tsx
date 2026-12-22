@@ -13,7 +13,7 @@ type OrderDetailsTemplateProps = {
   order: HttpTypes.StoreOrder
 }
 
-// Screen 10 "Chi tiết đơn hàng" — breadcrumb, order header + status badge,
+// "Chi tiết đơn hàng" — breadcrumb, order header + status badge,
 // 4-step tracker, 2-column body (products / address + payment summary +
 // actions).
 const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({

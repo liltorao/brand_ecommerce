@@ -3,7 +3,7 @@
 import { useParams, useRouter } from "next/navigation"
 import { useState } from "react"
 
-// Expanded search field (wireframe screen 07 header). Controlled input that
+// Expanded search field. Controlled input that
 // navigates to `/search?q=...` on submit — results/suggestions are rendered
 // server-side by SearchTemplate based on the `q` URL param (SSR-friendly,
 // shareable, no client-side product fetching needed).

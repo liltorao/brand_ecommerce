@@ -4,7 +4,7 @@ import { getRegion } from "@lib/data/regions"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import ProductPreview from "@modules/products/components/product-preview"
 
-// Empty-state panel (wireframe screen 07 "gợi ý tức thời"): popular search
+// Empty-state panel: popular search
 // chips sourced from real top-level categories, and a few suggested products
 // (latest arrivals). Rendered whenever the search page has no `q` yet.
 export default async function SearchSuggestions({

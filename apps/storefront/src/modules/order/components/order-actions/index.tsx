@@ -7,7 +7,7 @@ type OrderActionsProps = {
   order: HttpTypes.StoreOrder
 }
 
-// Screen 10 footer actions: "Liên hệ hỗ trợ" (outline) + "Mua lại".
+// Footer actions: "Liên hệ hỗ trợ" (outline) + "Mua lại".
 const OrderActions = ({ order }: OrderActionsProps) => {
   return (
     <div className="flex gap-2.5">

@@ -1,7 +1,7 @@
 import { HttpTypes } from "@medusajs/types"
 
 // Maps Medusa's fulfillment/order status onto the 4 buckets shown in the
-// Puzzles wireframe (06 Tài khoản / 10 Chi tiết đơn hàng): Chờ xác nhận,
+// account and order-detail pages: Chờ xác nhận,
 // Đang giao, Đã giao, Đã hủy. Kept as a single source of truth so the account
 // order list, order card, and order detail tracker never drift apart.
 export type OrderStatusBucket = "pending" | "shipping" | "delivered" | "canceled"
@@ -65,7 +65,7 @@ export type OrderTrackerStep = {
 
 const TRACKER_LABELS = ["Đã đặt", "Xác nhận", "Đang giao", "Đã giao"]
 
-// Returns the 4 tracker steps from screen 10 with their completion state,
+// Returns the 4 tracker steps with their completion state,
 // derived from fulfillment_status. Canceled orders still render the tracker
 // (only "Đã đặt" is done) — the canceled badge next to it communicates that
 // the order stopped progressing.

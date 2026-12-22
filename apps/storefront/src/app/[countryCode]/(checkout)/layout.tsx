@@ -2,7 +2,7 @@ import { ROUTES } from "@lib/routes"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import ChevronDown from "@modules/common/icons/chevron-down"
 
-// Page-level 3-step progress (design_handoff screen 05 "Thanh toán"): Giỏ
+// Page-level 3-step progress: Giỏ
 // hàng (done) → Thanh toán (current, accent) → Hoàn tất (reached only after
 // placeOrder redirects to /order/[id]/confirmed, outside checkout scope).
 const STEPS = [

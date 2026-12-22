@@ -6,7 +6,7 @@ export type BreadcrumbItem = {
 }
 
 // Shared breadcrumb strip for PLP-style pages (store / category / collection):
-// "Trang chủ / Nam / Áo thun" per wireframe screen 02.
+// "Trang chủ / Nam / Áo thun".
 export default function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
   return (
     <nav aria-label="Breadcrumb" className="text-xs text-muted">

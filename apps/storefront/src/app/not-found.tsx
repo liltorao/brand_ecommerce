@@ -1,26 +1,22 @@
-import { ArrowUpRightMini } from "@medusajs/icons"
-import { Text } from "@modules/common/components/ui"
 import { Metadata } from "next"
 import Link from "next/link"
 
 export const metadata: Metadata = {
   title: "404",
-  description: "Something went wrong",
+  description: "Không tìm thấy trang",
 }
 
+// Rendered for URLs outside the country segment, so it links to "/" and lets
+// the middleware add the region prefix.
 export default function NotFound() {
   return (
-    <div className="flex flex-col gap-4 items-center justify-center min-h-[calc(100vh-64px)]">
-      <h1 className="text-2xl-semi text-ui-fg-base">Page not found</h1>
-      <p className="text-small-regular text-ui-fg-base">
-        The page you tried to access does not exist.
+    <div className="flex flex-col gap-4 items-center justify-center min-h-[calc(100vh-64px)] text-center px-6">
+      <h1 className="text-2xl font-bold text-ink">Không tìm thấy trang</h1>
+      <p className="text-sm text-muted max-w-sm">
+        Trang bạn đang tìm không tồn tại.
       </p>
-      <Link className="flex gap-x-1 items-center group" href="/">
-        <Text className="text-ui-fg-interactive">Go to frontpage</Text>
-        <ArrowUpRightMini
-          className="group-hover:rotate-45 ease-in-out duration-150"
-          color="var(--fg-interactive)"
-        />
+      <Link href="/" className="btn-outline mt-2">
+        Về trang chủ
       </Link>
     </div>
   )

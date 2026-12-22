@@ -1,5 +1,5 @@
 import { HttpTypes } from "@medusajs/types"
-import { mapKeys } from "lodash"
+import mapKeys from "lodash/mapKeys"
 import React, { useEffect, useMemo, useState } from "react"
 import {
   VN_PHONE_PATTERN,

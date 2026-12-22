@@ -9,8 +9,8 @@ type ReviewTemplateProps = {
   item: HttpTypes.StoreOrderLineItem
 }
 
-// Screen 11 "Đánh giá" — mini product card + review form, centered card
-// layout matching the wireframe.
+// "Đánh giá" — mini product card + review form, centered card
+// layout.
 const ReviewTemplate = ({ order, item }: ReviewTemplateProps) => {
   return (
     <div className="mx-auto flex max-w-[420px] flex-col gap-6">

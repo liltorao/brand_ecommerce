@@ -4,7 +4,7 @@ import { convertToLocale } from "@lib/util/money"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { HttpTypes } from "@medusajs/types"
 
-// Sticky mobile checkout bar for the cart (design_handoff hi-fi screen 04):
+// Sticky mobile checkout bar for the cart:
 // running total + primary "THANH TOÁN" CTA pinned above the home indicator.
 // Mobile-only; desktop keeps the sticky summary panel.
 function getCheckoutStep(cart: HttpTypes.StoreCart) {

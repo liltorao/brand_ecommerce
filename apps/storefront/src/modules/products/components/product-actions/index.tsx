@@ -10,7 +10,7 @@ import { HttpTypes } from "@medusajs/types"
 import { clx } from "@modules/common/components/ui"
 import SizeGuide from "@modules/products/components/size-guide"
 import { VariantPrice } from "types/global"
-import { isEqual } from "lodash"
+import isEqual from "lodash/isEqual"
 import {
   useParams,
   usePathname,

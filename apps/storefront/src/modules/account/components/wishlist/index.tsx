@@ -9,7 +9,7 @@ type WishlistProps = {
   region: HttpTypes.StoreRegion
 }
 
-// Screen 12 "Yêu thích" — title + count, 4-col product grid reusing the
+// "Yêu thích" — title + count, 4-col product grid reusing the
 // shared product-preview card with a heart/add-to-cart overlay, or the empty
 // state while the wishlist backend module doesn't exist yet.
 const Wishlist = ({ products, region }: WishlistProps) => {

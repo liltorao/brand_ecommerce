@@ -176,7 +176,7 @@ const HeroCarousel = ({ slides }: { slides: HeroSlide[] }) => {
                 src={slide.image}
                 alt={slide.title}
                 fill
-                priority={i <= 1}
+                priority={i === 0}
                 draggable={false}
                 sizes="100vw"
                 className="object-cover object-[center_25%]"

@@ -4,7 +4,7 @@ import type { FC } from "react"
 import { usePathname, useParams } from "next/navigation"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
-// Mobile bottom tab bar (design_handoff hi-fi screens 01/02/06/07/12).
+// Mobile bottom tab bar.
 // Mobile-only (hidden ≥ small/1024px). Five primary destinations; the active
 // tab is ink (#111111), the rest are faint (#a8a29a). Hidden on focused flows
 // that carry their own sticky bottom bar (PDP, cart, checkout, order, review).

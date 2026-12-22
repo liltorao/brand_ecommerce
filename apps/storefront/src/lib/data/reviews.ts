@@ -34,15 +34,18 @@ const EMPTY: ProductReviewsResult = {
 export const listProductReviews = async (
   productId: string
 ): Promise<ProductReviewsResult> => {
+  // Reviews change when an admin moderates them, which the storefront cannot
+  // observe, so the list expires on a short TTL (and on the tag after a
+  // shopper submits one) instead of being cached indefinitely.
   const next = {
     ...(await getCacheOptions(`reviews-${productId}`)),
+    revalidate: 60,
   }
 
   return sdk.client
     .fetch<ProductReviewsResult>(`/store/products/${productId}/reviews`, {
       method: "GET",
       next,
-      cache: "force-cache",
     })
     .then((res) => res ?? EMPTY)
     .catch(() => EMPTY)

@@ -3,7 +3,7 @@ import { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "404",
-  description: "Đã có lỗi xảy ra",
+  description: "Không tìm thấy trang",
 }
 
 export default async function NotFound() {

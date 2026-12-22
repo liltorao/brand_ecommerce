@@ -15,7 +15,7 @@ type ReviewFormProps = {
   itemId: string
 }
 
-// Screen 11 "Đánh giá" form — persists to the productReview backend module.
+// "Đánh giá" form — persists to the productReview backend module.
 // New reviews start in "pending" moderation status (admin approves before
 // they appear on the PDP). Image upload UI is present but not sent: there's no
 // media-upload pipeline yet, so local object URLs would not persist.
@@ -172,7 +172,7 @@ const ReviewForm = ({ productId, orderId: _orderId, itemId: _itemId }: ReviewFor
 
       {error && <p className="text-xs text-accent">{error}</p>}
 
-      {/* Desktop: inline submit. Mobile: sticky bottom bar (hi-fi screen 11). */}
+      {/* Desktop: inline submit. Mobile: sticky bottom bar. */}
       <button
         type="submit"
         disabled={submitting}

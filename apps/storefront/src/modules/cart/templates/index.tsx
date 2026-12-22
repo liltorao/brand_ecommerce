@@ -34,7 +34,7 @@ const CartTemplate = ({
           <EmptyCartMessage region={region} />
         )}
       </div>
-      {/* Sticky mobile checkout CTA (hi-fi screen 04). */}
+      {/* Sticky mobile checkout CTA. */}
       {cart?.items?.length ? <CartMobileCheckoutBar cart={cart} /> : null}
     </div>
   )

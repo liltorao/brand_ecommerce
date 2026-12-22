@@ -4,7 +4,7 @@ import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import ProductPreview from "@modules/products/components/product-preview"
 
-// Empty cart state (design_handoff screen 09 "Giỏ hàng trống"): centered icon
+// Empty cart state: centered icon
 // + copy + CTA, plus a "Có thể bạn thích" grid of real recommended products
 // so the empty state still drives discovery instead of a dead end.
 const EmptyCartMessage = async ({

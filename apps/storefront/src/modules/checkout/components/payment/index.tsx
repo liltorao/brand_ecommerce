@@ -10,8 +10,8 @@ import { HttpTypes } from "@medusajs/types"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useCallback, useEffect, useState } from "react"
 
-// Payment methods that are shown for parity with the design (screen 05:
-// COD / Thẻ ATM-Visa / Ví Momo-ZaloPay) but have no configured Medusa
+// Payment methods that are shown as upcoming options
+// (Thẻ ATM-Visa / Ví Momo-ZaloPay) but have no configured Medusa
 // provider in this backend yet — rendered disabled with a "sắp ra mắt" tag
 // instead of pretending they work. See report for the backend dependency.
 const UNAVAILABLE_METHODS = [

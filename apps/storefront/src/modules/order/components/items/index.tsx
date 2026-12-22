@@ -7,7 +7,7 @@ type ItemsProps = {
   canReview?: boolean
 }
 
-// `canReview` (screen 11 entry point) shows a "Viết đánh giá" link per row —
+// `canReview` shows a "Viết đánh giá" link per row —
 // only once the order has actually been delivered.
 const Items = ({ order, canReview }: ItemsProps) => {
   const items = order.items ?? []

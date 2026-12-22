@@ -1,8 +1,8 @@
 import { ROUTES } from "@lib/routes"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
-// Confirmation-page support links (order-completed-template). Screen 10's
-// "Hỗ trợ"/"Mua lại" action row lives in order-actions instead.
+// Confirmation-page support links (order-completed-template). The order
+// detail "Hỗ trợ"/"Mua lại" action row lives in order-actions instead.
 const Help = () => {
   return (
     <div className="mt-4">
