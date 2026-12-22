@@ -16,6 +16,13 @@ export type StorefrontContent = {
     image_url: string
     video_url?: string
   }
+  social: {
+    eyebrow: string
+    title: string
+    body: string
+    hashtag?: string
+    profile_url?: string
+  }
   offers: {
     hero_title: string
     hero_body: string
@@ -65,6 +72,13 @@ export const STOREFRONT_CONTENT_FALLBACK: StorefrontContent = {
     link_url: "/about",
     image_url: "/hero/story.jpg",
     video_url: "/video/story-studio.mp4",
+  },
+  social: {
+    eyebrow: "Mặc cùng Puzzles",
+    title: "Phong cách của bạn",
+    body: "Những outfit mọi người phối với đồ Puzzles và chia sẻ trên mạng xã hội.",
+    hashtag: "",
+    profile_url: "",
   },
   offers: {
     hero_title: "Ưu đãi & Quyền lợi",

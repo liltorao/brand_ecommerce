@@ -36,5 +36,6 @@ module.exports = defineConfig({
     { resolve: "./src/modules/home-banner" },
     { resolve: "./src/modules/newsletter" },
     { resolve: "./src/modules/store-content" },
+    { resolve: "./src/modules/social-post" },
   ]
 })

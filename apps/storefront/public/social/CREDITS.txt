@@ -1,0 +1,19 @@
+Sample photos for the customer outfit strip on the home page. They are
+royalty-free Unsplash photos (Unsplash License) used ONLY so the strip can be
+reviewed before real customer posts exist. They are NOT customers of the
+store and do NOT show the store's products. Remove them before launch:
+
+  npx medusa exec ./src/scripts/seed-social-posts-demo.ts   (with SOCIAL_DEMO=remove)
+
+File                 Source
+demo-outfit-1.jpg    https://images.unsplash.com/photo-1529399447871-731cff7f696b
+demo-outfit-2.jpg    https://images.unsplash.com/photo-1578102718171-ec1f91680562
+demo-outfit-3.jpg    https://images.unsplash.com/photo-1684283377169-e3dcfec7790c
+demo-outfit-4.jpg    https://images.unsplash.com/photo-1652473291442-7a2e034a00d1
+demo-outfit-5.jpg    https://images.unsplash.com/photo-1651743679361-201259835e44
+demo-outfit-6.jpg    https://images.unsplash.com/photo-1547069553-12f23c839aaa
+demo-outfit-7.jpg    https://images.unsplash.com/photo-1651743679725-cca1153de028
+demo-outfit-8.jpg    https://images.unsplash.com/photo-1651744258699-d322dff9632c
+
+Real posts are added in admin → "Tuỳ chỉnh ảnh" → Mạng xã hội; their photos
+are uploaded there and do not live in this folder.

@@ -29,6 +29,17 @@ export type StorefrontContent = {
     // Optional muted loop played over the photo; empty means photo only.
     video_url?: string;
   };
+  // Heading of the customer outfit strip under the brand story on the home
+  // page (the photos themselves are managed in "Tuỳ chỉnh ảnh" → Mạng xã hội).
+  // The hashtag and profile link are optional: left empty, the invitation to
+  // tag the brand is not shown.
+  social: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    hashtag?: string;
+    profile_url?: string;
+  };
   // /offers page: hero copy and the benefit cards.
   offers: {
     hero_title: string;
@@ -82,6 +93,13 @@ export const DEFAULT_STOREFRONT_CONTENT: StorefrontContent = {
     link_url: "/about",
     image_url: "/hero/story.jpg",
     video_url: "/video/story-studio.mp4",
+  },
+  social: {
+    eyebrow: "Mặc cùng Puzzles",
+    title: "Phong cách của bạn",
+    body: "Những outfit mọi người phối với đồ Puzzles và chia sẻ trên mạng xã hội.",
+    hashtag: "",
+    profile_url: "",
   },
   offers: {
     hero_title: "Ưu đãi & Quyền lợi",

@@ -5,6 +5,7 @@ import { useState } from "react";
 import BannersPanel from "./banners-panel";
 import CategoriesPanel from "./categories-panel";
 import CollectionsPanel from "./collections-panel";
+import SocialPanel from "./social-panel";
 
 // Central image-customization hub: gathers every storefront cover-image surface
 // (home banners, category covers, collection covers) into one tabbed page so an
@@ -19,13 +20,15 @@ const MediaManagerPage = () => {
         <div className="px-6 py-4">
           <Heading level="h2">Tuỳ chỉnh ảnh</Heading>
           <Text size="small" className="text-ui-fg-subtle">
-            Quản lý ảnh Banner trang chủ, Danh mục và Bộ sưu tập tại một nơi.
+            Quản lý ảnh Banner trang chủ, Danh mục, Bộ sưu tập và ảnh outfit
+            từ mạng xã hội tại một nơi.
           </Text>
           <div className="mt-4">
             <Tabs.List>
               <Tabs.Trigger value="banners">Banner</Tabs.Trigger>
               <Tabs.Trigger value="categories">Danh mục</Tabs.Trigger>
               <Tabs.Trigger value="collections">Bộ sưu tập</Tabs.Trigger>
+              <Tabs.Trigger value="social">Mạng xã hội</Tabs.Trigger>
             </Tabs.List>
           </div>
         </div>
@@ -39,6 +42,9 @@ const MediaManagerPage = () => {
       </Tabs.Content>
       <Tabs.Content value="collections">
         <CollectionsPanel />
+      </Tabs.Content>
+      <Tabs.Content value="social">
+        <SocialPanel />
       </Tabs.Content>
     </Tabs>
   );

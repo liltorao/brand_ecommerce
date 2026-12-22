@@ -10,6 +10,10 @@ import {
   CreateHomeBannerSchema,
   UpdateHomeBannerSchema,
 } from "./admin/home-banners/validators";
+import {
+  CreateSocialPostSchema,
+  UpdateSocialPostSchema,
+} from "./admin/social-posts/validators";
 import { SubscribeNewsletterSchema } from "./store/newsletter/validators";
 import { SaveStorefrontContentSchema } from "./admin/store-content/validators";
 
@@ -48,6 +52,17 @@ export default defineMiddlewares({
       matcher: "/admin/home-banners/:id",
       method: "POST",
       middlewares: [validateAndTransformBody(UpdateHomeBannerSchema)],
+    },
+    // Customer outfit posts create/update — /admin/* is auto-protected.
+    {
+      matcher: "/admin/social-posts",
+      method: "POST",
+      middlewares: [validateAndTransformBody(CreateSocialPostSchema)],
+    },
+    {
+      matcher: "/admin/social-posts/:id",
+      method: "POST",
+      middlewares: [validateAndTransformBody(UpdateSocialPostSchema)],
     },
     // Storefront copy — /admin/* is auto-protected, validate body.
     {

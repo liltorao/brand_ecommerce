@@ -24,6 +24,13 @@ type StorefrontContent = {
     image_url: string;
     video_url?: string;
   };
+  social: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    hashtag?: string;
+    profile_url?: string;
+  };
   offers: {
     hero_title: string;
     hero_body: string;
@@ -48,7 +55,7 @@ type ContentResponse = { content: StorefrontContent };
 const QUERY_KEY = ["admin-store-content"];
 
 // Fields that may be left empty.
-const OPTIONAL_KEYS = new Set(["video_url"]);
+const OPTIONAL_KEYS = new Set(["video_url", "hashtag", "profile_url"]);
 
 // True when any required text anywhere in the document is blank (numbers and
 // nulls are validated separately).
@@ -121,6 +128,8 @@ const StoreContentPage = () => {
     setForm({ ...form, ...patch });
   const setStory = (patch: Partial<StorefrontContent["story"]>) =>
     set({ story: { ...form.story, ...patch } });
+  const setSocial = (patch: Partial<StorefrontContent["social"]>) =>
+    set({ social: { ...form.social, ...patch } });
   const setOffers = (patch: Partial<StorefrontContent["offers"]>) =>
     set({ offers: { ...form.offers, ...patch } });
   const setAbout = (patch: Partial<StorefrontContent["about"]>) =>
@@ -356,6 +365,51 @@ const StoreContentPage = () => {
           Video chạy im lặng, lặp lại phía trên ảnh khi khối này nằm trong màn
           hình. Để trống nếu chỉ muốn dùng ảnh. Có thể tải video lên ở "Tuỳ
           chỉnh ảnh" → Banner rồi dán đường dẫn vào đây.
+        </Text>
+      </Section>
+
+      <Section
+        title="Outfit từ mạng xã hội"
+        hint='Tiêu đề của dải ảnh khách mặc đồ thương hiệu, ngay dưới khối câu chuyện ở trang chủ. Ảnh được quản lý ở "Tuỳ chỉnh ảnh" → Mạng xã hội; chưa có ảnh nào thì cả mục không hiển thị.'
+      >
+        <div className="grid grid-cols-2 gap-4">
+          <TextField
+            label="Nhãn nhỏ"
+            value={form.social.eyebrow}
+            maxLength={40}
+            onChange={(eyebrow) => setSocial({ eyebrow })}
+          />
+          <TextField
+            label="Tiêu đề"
+            value={form.social.title}
+            maxLength={80}
+            onChange={(title) => setSocial({ title })}
+          />
+        </div>
+        <TextField
+          label="Đoạn mô tả"
+          value={form.social.body}
+          maxLength={200}
+          onChange={(body) => setSocial({ body })}
+        />
+        <div className="grid grid-cols-2 gap-4">
+          <TextField
+            label="Hashtag của thương hiệu (không bắt buộc)"
+            value={form.social.hashtag ?? ""}
+            maxLength={40}
+            onChange={(hashtag) => setSocial({ hashtag })}
+          />
+          <TextField
+            label="Link trang mạng xã hội (không bắt buộc)"
+            value={form.social.profile_url ?? ""}
+            maxLength={300}
+            onChange={(profile_url) => setSocial({ profile_url })}
+          />
+        </div>
+        <Text size="small" className="text-ui-fg-subtle">
+          Có hashtag thì trang chủ mời khách gắn thẻ để được xuất hiện; có link
+          thì thêm nút dẫn tới trang của thương hiệu. Để trống cả hai nếu chưa
+          có.
         </Text>
       </Section>
 
