@@ -2,16 +2,14 @@ import {
   createWorkflow,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk";
-import { removeWishlistItemStep } from "./steps/remove-wishlist-item";
-
-type Input = {
-  customer_id: string;
-  product_id: string;
-};
+import {
+  removeWishlistItemStep,
+  type RemoveWishlistItemInput,
+} from "./steps/remove-wishlist-item";
 
 export const removeWishlistItemWorkflow = createWorkflow(
   "remove-wishlist-item",
-  function (input: Input) {
+  function (input: RemoveWishlistItemInput) {
     const result = removeWishlistItemStep(input);
     return new WorkflowResponse(result);
   }

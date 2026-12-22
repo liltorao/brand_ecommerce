@@ -12,6 +12,7 @@ import {
 } from "@medusajs/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
+import { thumbOf, uploadAdminImage } from "../../lib/media";
 import { sdk } from "../../lib/sdk";
 
 // Medusa collections have no native image field — the storefront cover lives in
@@ -27,9 +28,6 @@ type Collection = {
 };
 
 type CollectionsResponse = { collections: Collection[]; count: number };
-
-const thumbOf = (metadata: Record<string, unknown> | null): string =>
-  metadata && typeof metadata.thumbnail === "string" ? metadata.thumbnail : "";
 
 const CollectionsPanel = () => {
   const queryClient = useQueryClient();
@@ -76,13 +74,7 @@ const CollectionsPanel = () => {
   const handleUpload = async (file: File) => {
     setUploading(true);
     try {
-      const res = await sdk.admin.upload.create({ files: [file] });
-      const raw = res.files?.[0]?.url;
-      if (!raw) {
-        throw new Error("Upload không trả về URL");
-      }
-      const parsed = new URL(raw, window.location.origin);
-      setImageUrl(`${window.location.origin}${parsed.pathname}${parsed.search}`);
+      setImageUrl(await uploadAdminImage(file));
       toast.success("Đã tải ảnh lên");
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Tải ảnh thất bại");

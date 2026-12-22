@@ -17,6 +17,7 @@ import {
 } from "@medusajs/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
+import { uploadAdminImage } from "../../lib/media";
 import { sdk } from "../../lib/sdk";
 
 type HomeBanner = {
@@ -151,17 +152,7 @@ const BannersPanel = () => {
   const handleUpload = async (file: File) => {
     setUploading(true);
     try {
-      const res = await sdk.admin.upload.create({ files: [file] });
-      const raw = res.files?.[0]?.url;
-      if (!raw) {
-        throw new Error("Upload không trả về URL");
-      }
-      // The local file provider may return a URL on the wrong origin/port (its
-      // default backend_url is :9000 while the server runs on :9001). The admin
-      // is served from the backend origin, so normalise the file URL to that
-      // origin — keeps preview + stored URL reachable in every environment.
-      const parsed = new URL(raw, window.location.origin);
-      const url = `${window.location.origin}${parsed.pathname}${parsed.search}`;
+      const url = await uploadAdminImage(file);
       setForm((f) => ({ ...f, image_url: url }));
       toast.success("Đã tải ảnh lên");
     } catch (e) {

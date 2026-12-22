@@ -40,6 +40,7 @@ import {
 } from "@medusajs/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState, type CSSProperties } from "react";
+import { thumbOf, uploadAdminImage } from "../../lib/media";
 import { sdk } from "../../lib/sdk";
 
 type ProductRef = { id: string; title: string; thumbnail: string | null };
@@ -81,9 +82,6 @@ const EMPTY_FORM: CategoryForm = {
 };
 
 const NO_PARENT = "__none";
-
-const thumbOf = (metadata: Record<string, unknown> | null): string =>
-  metadata && typeof metadata.thumbnail === "string" ? metadata.thumbnail : "";
 
 // Order categories into a parent→child tree, each row tagged with its depth so
 // the flat table can indent it (mirrors the native nested category list).
@@ -468,16 +466,8 @@ const CategoriesPanel = () => {
   const handleUpload = async (file: File) => {
     setUploading(true);
     try {
-      const res = await sdk.admin.upload.create({ files: [file] });
-      const raw = res.files?.[0]?.url;
-      if (!raw) {
-        throw new Error("Upload không trả về URL");
-      }
-      const parsed = new URL(raw, window.location.origin);
-      setForm((f) => ({
-        ...f,
-        image_url: `${window.location.origin}${parsed.pathname}${parsed.search}`,
-      }));
+      const url = await uploadAdminImage(file);
+      setForm((f) => ({ ...f, image_url: url }));
       toast.success("Đã tải ảnh lên");
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Tải ảnh thất bại");

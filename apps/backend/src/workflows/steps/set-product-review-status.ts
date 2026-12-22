@@ -1,16 +1,16 @@
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk";
 import { PRODUCT_REVIEW_MODULE } from "../../modules/product-review";
 
-type ReviewStatus = "pending" | "approved" | "rejected";
+export type ReviewStatus = "pending" | "approved" | "rejected";
 
-type Input = {
+export type SetProductReviewStatusInput = {
   id: string;
   status: ReviewStatus;
 };
 
 export const setProductReviewStatusStep = createStep(
   "set-product-review-status",
-  async ({ id, status }: Input, { container }) => {
+  async ({ id, status }: SetProductReviewStatusInput, { container }) => {
     const service = container.resolve(PRODUCT_REVIEW_MODULE);
 
     // Capture previous status so the mutation can be rolled back.
