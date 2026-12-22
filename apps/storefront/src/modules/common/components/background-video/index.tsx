@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react"
 //  - nothing is requested until the page is interactive;
 //  - never shown with "reduce motion" or data saving turned on;
 //  - downloads and plays only while on screen (and while `active`), pauses
-//    when scrolled away or when the tab is hidden;
+//    when scrolled away;
 //  - fades in once frames are actually playing, so a slow connection just
 //    keeps showing the photo.
 // The parent must be positioned; the video fills it.

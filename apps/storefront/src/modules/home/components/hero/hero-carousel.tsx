@@ -195,9 +195,17 @@ const HeroCarousel = ({ slides }: { slides: HeroSlide[] }) => {
                 sizes="100vw"
                 className="object-cover object-[center_25%]"
               />
-              {/* Mounted for the current slide only: the edge clones would
-                  otherwise download and play the same clip again. */}
-              {slide.video && i === pos && <BackgroundVideo src={slide.video} />}
+              {/* Mounted for the current real slide only: an edge clone would
+                  play the same clip again, then restart it on the snap back.
+                  Framed like the photo so nothing shifts as it fades in. */}
+              {slide.video &&
+                i === pos &&
+                (!many || (i >= 1 && i <= slides.length)) && (
+                  <BackgroundVideo
+                    src={slide.video}
+                    className="object-[center_25%]"
+                  />
+                )}
               {/* Scrim for legibility (strongest at the bottom, where the
                   centred copy sits). */}
               <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/25 to-ink/10" />

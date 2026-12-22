@@ -6,7 +6,7 @@ under the Unsplash License (https://unsplash.com/license): free to use for
 commercial and non-commercial purposes, no permission or attribution required.
 Sources are kept here for provenance.
 
-slide-editorial.jpg  https://images.unsplash.com/photo-1774727485514-b831e755ccd3   home hero slide 1
+slide-editorial.jpg  https://images.unsplash.com/photo-1774727485514-b831e755ccd3   former home hero slide 1 (no longer referenced)
 slide-sale.jpg       https://images.unsplash.com/photo-1781696855350-b8c1eadb7bec   home hero slide 2
 slide-basics.jpg     https://images.unsplash.com/photo-1590131222139-91ba5992e4ed   home hero slide 3
 story.jpg            https://images.unsplash.com/photo-1779398646547-8fe51e5b5c23   home story block
