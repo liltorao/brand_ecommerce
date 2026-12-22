@@ -167,6 +167,23 @@ Confirm with the user before treating provisional decisions as final.
 
 ---
 
+## 9. Performance & conversion (short contract)
+
+Full rules, numbers and checklists: [`docs/code-standards.md` §8](docs/code-standards.md#8-seo--performance), [§11](docs/code-standards.md#11-conversion--merchandising), [§12 pre-launch](docs/code-standards.md#12-pre-launch-checklist).
+
+- **Phone first.** Design, test and judge speed at 390px; nothing important depends on hover.
+- **Images:** one `priority` image per viewport (the LCP element), real `sizes`, fixed aspect boxes, new filename when a photo is replaced.
+- **JS:** Server Component by default; `"use client"` on the smallest leaf; `import x from "lodash/x"`; third-party scripts only via `next/script`.
+- **Caching:** every `lib/data` read states its policy — operator-edited catalog data `revalidate: 60`, per-customer data tagged and revalidated after mutations. No indefinite `force-cache` on catalog data.
+- **Measure on a production build** (`next build && next start`), never on the dev server. Targets: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1.
+- **Gate:** `npx tsc --noEmit -p .` in `apps/storefront` before calling work done — `next lint` is broken and the build ignores type errors (fix tracked in §12).
+- **No promise without a mechanism.** Free shipping, discounts, loyalty, return windows appear in the UI only when the backend applies them or the policy is confirmed. Several current claims are unbacked — see §12 before adding more.
+- **No fake urgency or invented social proof**; badges, sale prices and stock messages come from real data.
+- **Checkout:** guest checkout stays, COD is the default, total cost is visible before checkout and never grows at the last step.
+- **No analytics exists yet.** When added: GA4 ecommerce event names, `currency: "VND"`, one helper in `lib/`.
+
+---
+
 ## Maintaining this file
 
 This file improves over time. Add an entry when you:
