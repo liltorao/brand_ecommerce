@@ -34,3 +34,30 @@ so-mi-lua-nu-3.jpg                https://images.unsplash.com/photo-171827886745
 so-mi-oxford-dai-tay-nam-1.jpg    https://images.unsplash.com/photo-1612541122840-bf7071c968a2
 so-mi-oxford-dai-tay-nam-2.jpg    https://images.unsplash.com/photo-1633364821264-d03d6f3f4aec
 so-mi-oxford-dai-tay-nam-3.jpg    https://images.unsplash.com/photo-1627686011747-74adda3d2343
+
+Seasonal sample products (collections "Noel 2026" and "Năm Mới 2027"):
+
+ao-len-do-co-tron-1.jpg            https://images.unsplash.com/photo-1662273397746-86fc7e6cfc0f
+ao-len-do-co-tron-2.jpg            https://images.unsplash.com/photo-1662273196116-94930aec8364
+ao-len-do-co-tron-3.jpg            https://images.unsplash.com/photo-1608976989382-d913f97920c8
+ao-len-co-lo-xanh-reu-1.jpg        https://images.unsplash.com/photo-1781002219061-8a30e1cd422f
+ao-len-co-lo-xanh-reu-2.jpg        https://images.unsplash.com/photo-1781002222541-2c73d9ce6a3f
+ao-len-co-lo-xanh-reu-3.jpg        https://images.unsplash.com/photo-1781002219184-2af3be699499
+ao-khoac-da-dang-dai-nam-1.jpg     https://images.unsplash.com/photo-1728158116576-5919efd78b52
+ao-khoac-da-dang-dai-nam-2.jpg     https://images.unsplash.com/photo-1617135609779-4981a2cc1ed3
+ao-khoac-da-dang-dai-nam-3.jpg     https://images.unsplash.com/photo-1733572763533-dda2c17d8df7
+cardigan-len-kem-nu-1.jpg          https://images.unsplash.com/photo-1629821714384-e474d42099ff
+cardigan-len-kem-nu-2.jpg          https://images.unsplash.com/photo-1675470387999-5b97eebbbef4
+cardigan-len-kem-nu-3.jpg          https://images.unsplash.com/photo-1636704593233-0b40bfa91010
+ao-dai-cach-tan-do-1.jpg           https://images.unsplash.com/photo-1670167873068-7cf4004c1e7f
+ao-dai-cach-tan-do-2.jpg           https://images.unsplash.com/photo-1670167873087-a19fb0dee3a0
+ao-dai-cach-tan-do-3.jpg           https://images.unsplash.com/photo-1670167872868-445c60d2a15b
+so-mi-linen-trang-nam-1.jpg        https://images.unsplash.com/photo-1627686011747-74adda3d2343
+so-mi-linen-trang-nam-2.jpg        https://images.unsplash.com/photo-1630952323180-98ad9a192e46
+so-mi-linen-trang-nam-3.jpg        https://images.unsplash.com/photo-1529284607059-de6f2f0e661f
+blazer-oversize-be-nu-1.jpg        https://images.unsplash.com/photo-1747817330505-20c1ac06b5b3
+blazer-oversize-be-nu-2.jpg        https://images.unsplash.com/photo-1747817230322-c7015f0b0232
+blazer-oversize-be-nu-3.jpg        https://images.unsplash.com/photo-1747817330504-58697901fb74
+ao-ni-do-do-nam-1.jpg              https://images.unsplash.com/photo-1767164057352-3e1544c239cc
+ao-ni-do-do-nam-2.jpg              https://images.unsplash.com/photo-1770366927102-3124c00f34c8
+ao-ni-do-do-nam-3.jpg              https://images.unsplash.com/photo-1618326420103-07e1c815b126

@@ -16,6 +16,12 @@ cover-thu-dong.jpg   https://images.unsplash.com/photo-1763766274631-2bb0489d23c
 cover-basics.jpg     https://images.unsplash.com/photo-1675714176794-d36f20984c31   collection "Everyday Basics"
 cover-street.jpg     https://images.unsplash.com/photo-1723195689074-724c57b01de5   collection "Đường Phố"
 cover-office.jpg     https://images.unsplash.com/photo-1760551938446-88e8d5667085   collection "Công Sở"
+campaign-noel-2026.jpg      https://images.unsplash.com/photo-1513980297158-ac7902b06406   collection "Noel 2026" page hero + home "Theo mùa"
+cover-noel-2026.jpg         https://images.unsplash.com/photo-1770460995003-e24edf3652d5   collection "Noel 2026" cover
+story-noel-2026.jpg         https://images.unsplash.com/photo-1609213703949-d82592cd944a   collection "Noel 2026" story block
+campaign-nam-moi-2027.jpg   https://images.unsplash.com/photo-1710514163124-954347eb9ee5   collection "Năm Mới 2027" page hero + home "Theo mùa"
+cover-nam-moi-2027.jpg      https://images.unsplash.com/photo-1670167872975-ae800bb00407   collection "Năm Mới 2027" cover
+story-nam-moi-2027.jpg      https://images.unsplash.com/photo-1670168305925-70b9d0c0f8a3   collection "Năm Mới 2027" story block
 
 These are placeholder brand visuals. Replace with your own licensed campaign
 photography when available. Give a replacement a NEW filename and update the
