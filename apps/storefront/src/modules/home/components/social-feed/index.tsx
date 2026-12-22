@@ -19,9 +19,6 @@ const PLATFORM_LABEL: Record<SocialPlatform, string> = {
   facebook: "Facebook",
 }
 
-// Fewer photos than this cannot fill a wide screen twice over, so the row
-// stays still (and is centred) instead of looping.
-const MIN_POSTS_TO_LOOP = 5
 // Product links listed under one photo.
 const MAX_PRODUCTS_SHOWN = 2
 
@@ -62,10 +59,7 @@ const SocialFeed = async ({ countryCode }: { countryCode: string }) => {
       </div>
 
       <div className="mt-8 small:mt-10">
-        <AutoScrollRow
-          loop={posts.length >= MIN_POSTS_TO_LOOP}
-          label="Outfit từ mạng xã hội"
-        >
+        <AutoScrollRow label="Outfit từ mạng xã hội">
           {posts.map((post) => {
             const platform = PLATFORM_LABEL[post.platform] ?? "Mạng xã hội"
             const credit = post.author_handle

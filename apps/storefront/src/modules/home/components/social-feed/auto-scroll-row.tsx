@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, type ReactNode } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 
 // Pixels per second — slow enough to read an account name as it passes.
 const SPEED = 32
@@ -9,32 +9,55 @@ const TOUCH_RESUME_MS = 2500
 
 // A horizontal row that drifts on its own and can still be scrolled by hand.
 // It is an ordinary scroll container (swipe, trackpad and keyboard all work);
-// the drift only nudges `scrollLeft`. With `loop`, the items are rendered a
-// second time so the row can wrap around without a visible jump.
+// the drift only nudges `scrollLeft`.
+//
+// The row loops only when one set of items is at least as wide as the row
+// itself (measured, and re-measured on resize): the items are then rendered a
+// second time so the row can wrap around without a visible jump. A narrower
+// set would show the same photo twice at once, so it stays still and centred.
+//
 // The drift stops while the pointer is over the row, while something inside
 // has focus, during and just after a touch, while the row is off screen, and
-// entirely for visitors who asked for reduced motion (the copy is then hidden
-// and the row is a plain swipe list).
+// entirely for visitors who asked for reduced motion (no copy, plain swipe
+// list).
 const AutoScrollRow = ({
   children,
-  loop,
   label,
 }: {
   // The <li> items.
   children: ReactNode
-  loop: boolean
   label: string
 }) => {
   const scrollerRef = useRef<HTMLDivElement>(null)
   const firstRef = useRef<HTMLUListElement>(null)
+  const [looping, setLooping] = useState(false)
 
+  // Decide whether there is enough content to loop.
   useEffect(() => {
     const scroller = scrollerRef.current
     const first = firstRef.current
-    if (!loop || !scroller || !first) {
+    if (!scroller || !first) {
       return
     }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const measure = () =>
+      setLooping(!motion.matches && first.offsetWidth >= scroller.clientWidth)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(scroller)
+    observer.observe(first)
+    motion.addEventListener("change", measure)
+    return () => {
+      observer.disconnect()
+      motion.removeEventListener("change", measure)
+    }
+  }, [])
+
+  // Drift while looping.
+  useEffect(() => {
+    const scroller = scrollerRef.current
+    const first = firstRef.current
+    if (!looping || !scroller || !first) {
       return
     }
 
@@ -110,23 +133,28 @@ const AutoScrollRow = ({
       scroller.removeEventListener("touchstart", onTouchStart)
       scroller.removeEventListener("touchend", onTouchEnd)
       scroller.removeEventListener("touchcancel", onTouchEnd)
+      // Back to the start, so a row that stops looping is not left mid-way.
+      scroller.scrollLeft = 0
     }
-  }, [loop])
+  }, [looping])
 
-  const rowClass = "flex shrink-0 gap-1 pr-1 small:gap-2 small:pr-2"
+  // Without a copy the last item needs no trailing gap.
+  const rowClass = `flex shrink-0 gap-1 small:gap-2 ${
+    looping ? "pr-1 small:pr-2" : ""
+  }`
 
   return (
     <div
       ref={scrollerRef}
       className="no-scrollbar overflow-x-auto overscroll-x-contain"
     >
-      <div className={`flex w-max ${loop ? "" : "mx-auto"}`}>
+      <div className={`flex w-max ${looping ? "" : "mx-auto"}`}>
         <ul ref={firstRef} aria-label={label} className={rowClass}>
           {children}
         </ul>
-        {loop && (
+        {looping && (
           // Second copy for the wrap-around: not announced, not focusable.
-          <ul aria-hidden="true" inert className={`${rowClass} motion-reduce:hidden`}>
+          <ul aria-hidden="true" inert className={rowClass}>
             {children}
           </ul>
         )}
