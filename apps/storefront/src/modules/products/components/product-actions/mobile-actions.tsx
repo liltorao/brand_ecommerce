@@ -83,7 +83,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                 type="button"
                 onClick={open}
                 data-testid="mobile-actions-button"
-                className="flex flex-col items-start justify-center h-[52px] px-4 rounded-[12px] border border-line-strong text-left shrink-0 max-w-[38%]"
+                className="flex flex-col items-start justify-center h-[52px] px-4 rounded-none border border-line-strong text-left shrink-0 max-w-[38%]"
               >
                 <span className="text-[10px] text-muted uppercase tracking-wide">
                   Phân loại
@@ -98,7 +98,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
               type="button"
               onClick={(e) => handleAddToCart(e.currentTarget)}
               disabled={!inStock || !variant}
-              className="flex-1 h-[52px] rounded-[12px] bg-ink text-white text-xs font-semibold uppercase tracking-wide flex items-center justify-center gap-2 disabled:opacity-40 disabled:pointer-events-none"
+              className="flex-1 h-[52px] rounded-none bg-ink text-white text-xs font-semibold uppercase tracking-wide flex items-center justify-center gap-2 disabled:opacity-40 disabled:pointer-events-none"
               data-testid="mobile-cart-button"
             >
               {isAdding
@@ -148,7 +148,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                 leaveTo="opacity-0 translate-y-4"
               >
                 <Dialog.Panel
-                  className="w-full transform overflow-hidden text-left flex flex-col gap-y-3 bg-paper rounded-t-[16px]"
+                  className="w-full transform overflow-hidden text-left flex flex-col gap-y-3 bg-paper rounded-none"
                   data-testid="mobile-actions-modal"
                 >
                   <div className="w-full flex justify-between items-center px-6 pt-5">

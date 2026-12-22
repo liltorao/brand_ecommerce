@@ -50,7 +50,9 @@
 }
 
 @layer base {
-  /* Puzzles baseline — white paper, near-black ink, Archivo body / Bricolage display. */
+  /* Puzzles baseline — bone paper, near-black ink, Inter body / Playfair
+     Display headings. Headings are light and set in a high-contrast serif;
+     weight comes from size and spacing, never from bold. */
   body {
     @apply bg-paper text-ink antialiased font-sans;
   }
@@ -58,7 +60,7 @@
   h2,
   h3,
   h4 {
-    @apply font-display font-bold tracking-tight text-ink;
+    @apply font-display font-normal tracking-normal text-ink;
   }
 
   /* Keyboard focus ring — visible only for keyboard/AT users (:focus-visible),
@@ -75,7 +77,7 @@
   [tabindex]:focus-visible {
     outline: 2px solid transparent; /* Windows high-contrast fallback */
     outline-offset: 2px;
-    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #b23a2e;
+    box-shadow: 0 0 0 2px #f5f5f3, 0 0 0 4px #9c1c2b;
   }
 }
 
@@ -85,16 +87,25 @@
   }
 
   .contrast-btn {
-    @apply px-4 py-2 border border-black rounded-full hover:bg-black hover:text-white transition-colors duration-200 ease-in;
+    @apply px-4 py-2 border border-ink hover:bg-ink hover:text-white transition-colors duration-200 ease-in;
   }
 
   /* Reusable fashion UI primitives — keep button/badge styling centralized
      (DRY) so cards, hero, and PDP share one look. */
   .btn-primary {
-    @apply inline-flex items-center justify-center px-8 h-[52px] rounded-[12px] bg-ink text-white text-sm font-semibold tracking-wide hover:bg-ink/90 active:scale-[0.98] transition-all duration-200;
+    @apply inline-flex items-center justify-center px-10 h-[52px] bg-ink text-white text-[13px] font-medium uppercase tracking-[0.12em] hover:bg-ink/85 transition-colors duration-200;
   }
   .btn-outline {
-    @apply inline-flex items-center justify-center px-8 h-[52px] rounded-[12px] border border-ink text-ink text-sm font-semibold tracking-wide hover:bg-ink hover:text-white active:scale-[0.98] transition-all duration-200;
+    @apply inline-flex items-center justify-center px-10 h-[52px] border border-ink text-ink text-[13px] font-medium uppercase tracking-[0.12em] hover:bg-ink hover:text-white transition-colors duration-200;
+  }
+  /* Text link CTA: uppercase, tracked, permanently underlined. Used on image
+     banners and editorial blocks where a boxed button would be too heavy. */
+  .btn-underline {
+    @apply inline-block text-[13px] font-medium uppercase tracking-[0.12em] underline underline-offset-4 decoration-1 hover:opacity-70 transition-opacity duration-200;
+  }
+  /* Section label: uppercase, widely tracked sans, centred above a block. */
+  .section-label {
+    @apply font-sans text-[15px] small:text-lg font-normal uppercase tracking-[0.3em] text-ink text-center;
   }
 
   /* Animated underline for header nav links — grows from the left on hover. */
@@ -112,10 +123,10 @@
     transform: scaleX(1);
   }
   .badge-new {
-    @apply inline-block px-2 py-0.5 bg-ink text-white text-[10px] font-semibold uppercase tracking-wider;
+    @apply inline-block px-2 py-1 bg-ink text-white text-[10px] leading-none font-medium uppercase tracking-[0.08em];
   }
   .badge-sale {
-    @apply inline-block px-2 py-0.5 bg-accent text-white text-[10px] font-semibold uppercase tracking-wider;
+    @apply inline-block px-2 py-1 bg-accent text-white text-[10px] leading-none font-medium uppercase tracking-[0.08em];
   }
 
   .text-xsmall-regular {
@@ -195,7 +206,7 @@
      Sits under the (opaque, object-cover) <Image>, so it's fully covered
      once the image paints — no client JS needed. */
   .img-skeleton {
-    background-color: var(--surface, #f2efe9);
+    background-color: #e3e3df;
     background-image: linear-gradient(
       100deg,
       transparent 20%,

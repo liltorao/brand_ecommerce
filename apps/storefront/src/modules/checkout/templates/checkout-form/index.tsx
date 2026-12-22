@@ -25,7 +25,7 @@ export default async function CheckoutForm({
   }
 
   return (
-    <div className="w-full bg-paper rounded-[16px] border border-line divide-y divide-line">
+    <div className="w-full bg-paper rounded-none border border-line divide-y divide-line">
       <Addresses cart={cart} customer={customer} />
       <Shipping cart={cart} availableShippingMethods={shippingMethods} />
       <Payment cart={cart} availablePaymentMethods={paymentMethods} />

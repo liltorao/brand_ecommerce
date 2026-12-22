@@ -84,15 +84,15 @@ const CartDropdown = ({
       <Popover className="relative h-full">
         <PopoverButton className="h-full focus:outline-none">
           <LocalizedClientLink
-            className="relative flex items-center text-ink hover:text-accent transition-colors"
+            className="relative flex items-center text-ink transition-opacity hover:opacity-60"
             href={ROUTES.cart}
             data-testid="nav-cart-link"
             data-fly-target="cart"
             aria-label={`Giỏ hàng (${totalItems})`}
           >
-            <ShoppingBag className="h-[22px] w-[22px]" />
+            <ShoppingBag className="h-5 w-5" />
             {totalItems > 0 && (
-              <span className="absolute -right-2 -top-2 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold leading-none text-white">
+              <span className="absolute -right-2 -top-2 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-ink px-1 text-[10px] font-medium leading-none text-white">
                 {totalItems}
               </span>
             )}

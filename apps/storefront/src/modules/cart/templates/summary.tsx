@@ -47,7 +47,7 @@ const Summary = ({ cart }: SummaryProps) => {
   const total = cart.total ?? 0
 
   return (
-    <div className="flex flex-col gap-y-4 bg-surface rounded-[14px] p-5">
+    <div className="flex flex-col gap-y-4 bg-surface rounded-none p-5">
       <span className="text-sm font-bold text-ink tracking-wide">
         TÓM TẮT ĐƠN HÀNG
       </span>

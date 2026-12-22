@@ -12,7 +12,7 @@ export default function OfflinePage() {
       <div className="flex h-24 w-24 items-center justify-center rounded-full bg-surface text-4xl">
         ⚡
       </div>
-      <h1 className="font-display text-2xl font-extrabold text-ink">
+      <h1 className="font-display text-2xl font-normal text-ink">
         Bạn đang ngoại tuyến
       </h1>
       <p className="max-w-xs text-sm text-muted">

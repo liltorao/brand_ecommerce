@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next"
 
 // PWA manifest for the Puzzles mobile web app. Served at /manifest.webmanifest.
-// Monochrome brand: near-black ink chrome (#141414) on warm paper background.
+// Monochrome brand: near-black ink chrome (#111111) on bone paper background.
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Puzzles — Thời trang",
@@ -13,8 +13,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#faf8f4",
-    theme_color: "#141414",
+    background_color: "#ebebe8",
+    theme_color: "#111111",
     categories: ["shopping", "lifestyle"],
     icons: [
       {

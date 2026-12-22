@@ -22,7 +22,7 @@ const SortProducts = ({
   setQueryParams,
 }: SortProductsProps) => {
   return (
-    <label className="relative flex h-[34px] items-center gap-1.5 rounded-[10px] border border-line-strong bg-paper px-3 text-xs text-ink transition-colors focus-within:border-ink hover:border-ink">
+    <label className="relative flex h-[34px] items-center gap-1.5 rounded-none border border-line-strong bg-paper px-3 text-xs text-ink transition-colors focus-within:border-ink hover:border-ink">
       <span className="text-muted">Sắp xếp:</span>
       <select
         value={sortBy}

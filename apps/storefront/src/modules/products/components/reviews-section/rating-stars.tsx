@@ -28,7 +28,7 @@ const RatingStars = ({ rating, size = 14, className }: RatingStarsProps) => {
           >
             <defs>
               <linearGradient id={`star-fill-${i}-${size}`}>
-                <stop offset={`${fill * 100}%`} stopColor="#b23a2e" />
+                <stop offset={`${fill * 100}%`} stopColor="#9c1c2b" />
                 <stop offset={`${fill * 100}%`} stopColor="#e0dacd" />
               </linearGradient>
             </defs>

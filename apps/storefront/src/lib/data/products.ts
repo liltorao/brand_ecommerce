@@ -54,8 +54,11 @@ export const listProducts = async ({
     ...(await getAuthHeaders()),
   }
 
+  // Short time-based revalidation (not indefinite force-cache), so edits made
+  // in the admin — photos, prices, stock — reach the storefront within ~1 min.
   const next = {
     ...(await getCacheOptions("products")),
+    revalidate: 60,
   }
 
   return sdk.client
@@ -73,7 +76,6 @@ export const listProducts = async ({
         },
         headers,
         next,
-        cache: "force-cache",
       }
     )
     .then(({ products, count }) => {
@@ -124,7 +126,7 @@ export const searchProductsSuggestions = async ({
   }
 
   const headers = { ...(await getAuthHeaders()) }
-  const next = { ...(await getCacheOptions("products")) }
+  const next = { ...(await getCacheOptions("products")), revalidate: 60 }
 
   const { products } = await sdk.client.fetch<{
     products: HttpTypes.StoreProduct[]
@@ -140,7 +142,6 @@ export const searchProductsSuggestions = async ({
     },
     headers,
     next,
-    cache: "force-cache",
   })
 
   return products.map((product) => {

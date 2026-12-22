@@ -36,7 +36,7 @@ export function Pagination({
     <button
       key={p}
       className={clx(
-        "flex h-[34px] w-[34px] items-center justify-center rounded-[10px] text-xs font-semibold text-ink hover:border-ink border border-transparent transition-colors",
+        "flex h-[34px] w-[34px] items-center justify-center rounded-none text-xs font-semibold text-ink hover:border-ink border border-transparent transition-colors",
         {
           "bg-ink text-white hover:border-transparent": isCurrent,
         }
@@ -117,7 +117,7 @@ export function Pagination({
           aria-label="Trang trước"
           disabled={page <= 1}
           onClick={() => handlePageChange(page - 1)}
-          className="flex h-[34px] w-[34px] items-center justify-center rounded-[10px] border border-line-strong text-xs text-ink disabled:text-faint disabled:cursor-not-allowed hover:border-ink transition-colors"
+          className="flex h-[34px] w-[34px] items-center justify-center rounded-none border border-line-strong text-xs text-ink disabled:text-faint disabled:cursor-not-allowed hover:border-ink transition-colors"
         >
           ‹
         </button>
@@ -127,7 +127,7 @@ export function Pagination({
           aria-label="Trang sau"
           disabled={page >= totalPages}
           onClick={() => handlePageChange(page + 1)}
-          className="flex h-[34px] w-[34px] items-center justify-center rounded-[10px] border border-line-strong text-xs text-ink disabled:text-faint disabled:cursor-not-allowed hover:border-ink transition-colors"
+          className="flex h-[34px] w-[34px] items-center justify-center rounded-none border border-line-strong text-xs text-ink disabled:text-faint disabled:cursor-not-allowed hover:border-ink transition-colors"
         >
           ›
         </button>

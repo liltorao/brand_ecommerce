@@ -19,10 +19,10 @@ const OrderOverview = ({ orders }: { orders: HttpTypes.StoreOrder[] }) => {
 
   return (
     <div
-      className="flex w-full flex-col items-center gap-4 rounded-[12px] border border-dashed border-line-strong py-14 text-center"
+      className="flex w-full flex-col items-center gap-4 rounded-none border border-dashed border-line-strong py-14 text-center"
       data-testid="no-orders-container"
     >
-      <h2 className="font-display text-lg font-bold text-ink">
+      <h2 className="font-display text-lg font-normal text-ink">
         Chưa có đơn hàng nào
       </h2>
       <p className="text-sm text-muted">

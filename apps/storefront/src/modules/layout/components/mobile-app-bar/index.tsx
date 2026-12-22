@@ -41,7 +41,7 @@ const MobileAppBar = ({ title, href, right, onBack, sticky = true }: MobileAppBa
       >
         <BackIcon />
       </button>
-      <h1 className="font-display text-base font-bold uppercase tracking-[0.03em] text-ink">
+      <h1 className="font-display text-base font-normal uppercase tracking-[0.03em] text-ink">
         {title}
       </h1>
       <div className="flex h-9 min-w-9 items-center justify-end text-ink">

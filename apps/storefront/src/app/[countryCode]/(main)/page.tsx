@@ -9,7 +9,7 @@ import GenderBanners from "@modules/home/components/gender-banners"
 import Hero from "@modules/home/components/hero"
 import Lookbook from "@modules/home/components/lookbook"
 import NewArrivals from "@modules/home/components/new-arrivals"
-import Newsletter from "@modules/home/components/newsletter"
+import PriceLinks from "@modules/home/components/price-links"
 import UspStrip from "@modules/home/components/usp-strip"
 
 export async function generateMetadata(props: {
@@ -46,13 +46,13 @@ export default async function Home(props: {
       <JsonLd data={organizationJsonLd()} />
       <JsonLd data={websiteJsonLd(countryCode)} />
       <Hero />
+      <PriceLinks />
       <CategoryTiles />
       <GenderBanners />
-      <CollectionsShowcase />
       <NewArrivals region={region} />
+      <CollectionsShowcase />
       <Lookbook />
       <UspStrip />
-      <Newsletter />
     </>
   )
 }

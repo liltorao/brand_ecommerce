@@ -1,21 +1,20 @@
 import { getBaseURL } from "@lib/util/env"
 import { Metadata, Viewport } from "next"
-import { Archivo, Bricolage_Grotesque } from "next/font/google"
+import { Inter, Playfair_Display } from "next/font/google"
 import { Toaster } from "@medusajs/ui"
 import ServiceWorkerRegister from "@modules/common/components/service-worker-register"
 import "styles/globals.css"
 
-// Bricolage Grotesque = display (headings, PUZZLES logo); Archivo = body/UI.
-const archivo = Archivo({
+// Playfair Display = display serif (headings, PUZZLES logo); Inter = body/UI.
+// Both ship a Vietnamese subset, which the diacritics in headings rely on.
+const inter = Inter({
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sans",
   display: "swap",
 })
 
-const bricolage = Bricolage_Grotesque({
+const playfair = Playfair_Display({
   subsets: ["latin", "vietnamese"],
-  weight: ["700", "800"],
   variable: "--font-display",
   display: "swap",
 })
@@ -42,7 +41,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
-  themeColor: "#141414",
+  themeColor: "#111111",
 }
 
 export default function RootLayout(props: { children: React.ReactNode }) {
@@ -50,7 +49,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
     <html
       lang="vi"
       data-mode="light"
-      className={`${archivo.variable} ${bricolage.variable}`}
+      className={`${inter.variable} ${playfair.variable}`}
     >
       <body>
         <main className="relative">{props.children}</main>

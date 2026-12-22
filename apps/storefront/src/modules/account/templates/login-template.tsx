@@ -16,9 +16,9 @@ const LoginTemplate = () => {
   const [currentView, setCurrentView] = useState<LOGIN_VIEW>(LOGIN_VIEW.SIGN_IN)
 
   return (
-    <div className="mx-auto grid max-w-4xl grid-cols-1 overflow-hidden rounded-[16px] border border-line bg-paper small:grid-cols-[1fr_440px]">
+    <div className="mx-auto grid max-w-4xl grid-cols-1 overflow-hidden rounded-none border border-line bg-paper small:grid-cols-[1fr_440px]">
       <div className="relative hidden min-h-[560px] flex-col items-center justify-center gap-3 bg-gradient-to-br from-ink to-[#2a2420] p-10 text-center small:flex">
-        <span className="font-display text-3xl font-extrabold uppercase tracking-[4px] text-white">
+        <span className="font-display text-3xl font-normal uppercase tracking-[4px] text-white">
           Puzzles
         </span>
         <p className="max-w-[240px] text-sm text-white/70">
@@ -28,7 +28,7 @@ const LoginTemplate = () => {
       </div>
 
       <div className="flex flex-col gap-6 p-8 small:p-10">
-        <span className="self-center font-display text-lg font-extrabold uppercase tracking-[3px] text-ink small:hidden">
+        <span className="self-center font-display text-lg font-normal uppercase tracking-[3px] text-ink small:hidden">
           Puzzles
         </span>
 

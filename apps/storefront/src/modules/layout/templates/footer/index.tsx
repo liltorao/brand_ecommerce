@@ -1,109 +1,96 @@
-import { listCategories } from "@lib/data/categories";
-import { listCollections } from "@lib/data/collections";
+import { listCategories } from "@lib/data/categories"
+import { listCollections } from "@lib/data/collections"
 import { ROUTES } from "@lib/routes"
-import { Text, clx } from "@modules/common/components/ui";
 
-import LocalizedClientLink from "@modules/common/components/localized-client-link";
-import MedusaCTA from "@modules/layout/components/medusa-cta";
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import Newsletter from "@modules/layout/components/newsletter"
+
+// Site footer: a black band with three link columns on the left, the
+// newsletter signup on the right, then the brand line + wordmark and a
+// copyright row. Link columns only point at pages that exist in the app, and
+// categories without products are left out.
+const GENDER_HANDLES = new Set(["men", "women"])
+
+const columnTitle = "mb-5 text-[13px] font-medium uppercase tracking-[0.14em] text-white"
+const columnLink =
+  "text-[13px] uppercase tracking-[0.1em] text-white/70 transition-colors hover:text-white"
 
 export default async function Footer() {
-  const { collections } = await listCollections({
-    fields: "*products",
-  });
-  const productCategories = await listCategories();
+  const [{ collections }, productCategories] = await Promise.all([
+    listCollections({ limit: "6" }),
+    listCategories({ fields: "id,name,handle,parent_category.id,products.id" }),
+  ])
+
+  const typeCategories = (productCategories || [])
+    .filter(
+      (c) =>
+        !c.parent_category &&
+        !GENDER_HANDLES.has(c.handle) &&
+        (c.products?.length ?? 0) > 0
+    )
+    .slice(0, 6)
+
+  const shopLinks = [
+    { label: "Tất cả sản phẩm", href: ROUTES.store },
+    { label: "Nam", href: ROUTES.menCategory },
+    { label: "Nữ", href: ROUTES.womenCategory },
+    { label: "Ưu đãi", href: ROUTES.offers },
+    { label: "Về Puzzles", href: ROUTES.about },
+  ]
+
+  const accountLinks = [
+    { label: "Tài khoản", href: ROUTES.account },
+    { label: "Đơn hàng của tôi", href: ROUTES.accountOrders },
+    { label: "Yêu thích", href: ROUTES.wishlist },
+    { label: "Giỏ hàng", href: ROUTES.cart },
+  ]
 
   return (
-    <footer className="border-t border-ink-line bg-ink-surface w-full mt-24">
-      <div className="content-container flex flex-col w-full">
-        <div className="flex flex-col gap-y-10 xsmall:flex-row items-start justify-between py-20">
-          <div className="max-w-[250px]">
-            <LocalizedClientLink
-              href="/"
-              className="font-display text-xl font-extrabold text-ink uppercase tracking-[0.15em] hover:opacity-80 transition-opacity mb-4 block"
-            >
-              PUZZLES
-            </LocalizedClientLink>
-            <p className="text-sm text-ink-muted mt-4 leading-relaxed">
-              Thời trang nam nữ hiện đại. Chất liệu tốt, phom dáng chuẩn, trải nghiệm mua sắm mượt mà.
-            </p>
-          </div>
-          <div className="text-sm gap-10 md:gap-x-20 grid grid-cols-2 sm:grid-cols-3">
-            {productCategories && productCategories?.length > 0 && (
-              <div className="flex flex-col gap-y-4">
-                <span className="font-bold text-ink tracking-wide uppercase text-xs">
-                  Danh Mục
-                </span>
-                <ul
-                  className="flex flex-col gap-y-3"
-                  data-testid="footer-categories"
-                >
-                  {productCategories?.slice(0, 6).map((c) => {
-                    if (c.parent_category) {
-                      return;
-                    }
+    <footer className="mt-16 w-full bg-ink text-white small:mt-24">
+      <div className="content-container">
+        <div className="flex flex-col gap-14 py-16 small:flex-row small:justify-between small:py-20">
+          <div className="grid grid-cols-2 gap-x-10 gap-y-12 xsmall:grid-cols-4 small:gap-x-16">
+            <div>
+              <p className={columnTitle}>Mua sắm</p>
+              <ul className="flex flex-col gap-3">
+                {shopLinks.map((l) => (
+                  <li key={l.href}>
+                    <LocalizedClientLink href={l.href} className={columnLink}>
+                      {l.label}
+                    </LocalizedClientLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-                    const children =
-                      c.category_children?.map((child) => ({
-                        name: child.name,
-                        handle: child.handle,
-                        id: child.id,
-                      })) || null;
-
-                    return (
-                      <li
-                        className="flex flex-col gap-2 text-ink-muted"
-                        key={c.id}
+            {typeCategories.length > 0 && (
+              <div>
+                <p className={columnTitle}>Danh mục</p>
+                <ul className="flex flex-col gap-3" data-testid="footer-categories">
+                  {typeCategories.map((c) => (
+                    <li key={c.id}>
+                      <LocalizedClientLink
+                        href={ROUTES.category(c.handle)}
+                        className={columnLink}
+                        data-testid="category-link"
                       >
-                        <LocalizedClientLink
-                          className={clx(
-                            "hover:text-brand transition-colors",
-                            children && "font-semibold text-ink"
-                          )}
-                          href={ROUTES.category(c.handle)}
-                          data-testid="category-link"
-                        >
-                          {c.name}
-                        </LocalizedClientLink>
-                        {children && (
-                          <ul className="flex flex-col ml-3 gap-y-2 mt-1">
-                            {children &&
-                              children.map((child) => (
-                                <li key={child.id}>
-                                  <LocalizedClientLink
-                                    className="hover:text-brand transition-colors"
-                                    href={ROUTES.category(child.handle)}
-                                    data-testid="category-link"
-                                  >
-                                    {child.name}
-                                  </LocalizedClientLink>
-                                </li>
-                              ))}
-                          </ul>
-                        )}
-                      </li>
-                    );
-                  })}
+                        {c.name}
+                      </LocalizedClientLink>
+                    </li>
+                  ))}
                 </ul>
               </div>
             )}
+
             {collections && collections.length > 0 && (
-              <div className="flex flex-col gap-y-4">
-                <span className="font-bold text-ink tracking-wide uppercase text-xs">
-                  Bộ Sưu Tập
-                </span>
-                <ul
-                  className={clx(
-                    "flex flex-col gap-y-3 text-ink-muted",
-                    {
-                      "grid grid-cols-2 gap-x-4": (collections?.length || 0) > 3,
-                    }
-                  )}
-                >
-                  {collections?.slice(0, 6).map((c) => (
+              <div>
+                <p className={columnTitle}>Bộ sưu tập</p>
+                <ul className="flex flex-col gap-3">
+                  {collections.map((c) => (
                     <li key={c.id}>
                       <LocalizedClientLink
-                        className="hover:text-brand transition-colors"
                         href={ROUTES.collection(c.handle)}
+                        className={columnLink}
                       >
                         {c.title}
                       </LocalizedClientLink>
@@ -112,50 +99,43 @@ export default async function Footer() {
                 </ul>
               </div>
             )}
-            <div className="flex flex-col gap-y-4">
-              <span className="font-bold text-ink tracking-wide uppercase text-xs">Liên Kết</span>
-              <ul className="flex flex-col gap-y-3 text-ink-muted">
-                <li>
-                  <a
-                    href="https://github.com/medusajs"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-brand transition-colors"
-                  >
-                    GitHub
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://docs.medusajs.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-brand transition-colors"
-                  >
-                    Tài Liệu Hướng Dẫn
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/medusajs/dtc-starter"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-brand transition-colors"
-                  >
-                    Mã Nguồn
-                  </a>
-                </li>
+
+            <div>
+              <p className={columnTitle}>Tài khoản</p>
+              <ul className="flex flex-col gap-3">
+                {accountLinks.map((l) => (
+                  <li key={l.href}>
+                    <LocalizedClientLink href={l.href} className={columnLink}>
+                      {l.label}
+                    </LocalizedClientLink>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
+
+          <Newsletter />
         </div>
-        <div className="flex flex-col small:flex-row w-full mb-10 pt-8 border-t border-ink-line justify-between items-center text-ink-muted gap-y-4">
-          <Text className="text-xs">
-            © {new Date().getFullYear()} Medusa Store. All rights reserved.
-          </Text>
-          <MedusaCTA />
+
+        <div className="flex flex-col gap-8 pb-12 small:flex-row small:items-end small:justify-between">
+          <p className="max-w-md text-[13px] uppercase leading-relaxed tracking-[0.06em] text-white/80">
+            Thời trang nam nữ tối giản. Chất liệu tốt, phom dáng chuẩn, giao
+            hàng toàn quốc.
+          </p>
+          <LocalizedClientLink
+            href={ROUTES.home}
+            className="font-display text-3xl uppercase leading-none tracking-[0.32em] text-white transition-opacity hover:opacity-70"
+          >
+            Puzzles
+          </LocalizedClientLink>
+        </div>
+
+        {/* Extra bottom padding on mobile keeps the copyright clear of the
+            fixed bottom tab bar. */}
+        <div className="border-t border-white/15 py-6 pb-24 text-[11px] uppercase tracking-[0.1em] text-white/60 small:pb-6">
+          © {new Date().getFullYear()} Puzzles. Đã đăng ký bản quyền.
         </div>
       </div>
     </footer>
-  );
+  )
 }

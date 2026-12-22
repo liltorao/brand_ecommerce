@@ -3,7 +3,8 @@ import { Suspense } from "react"
 import ImageGallery from "@modules/products/components/image-gallery"
 import ProductActions from "@modules/products/components/product-actions"
 import ProductOnboardingCta from "@modules/products/components/product-onboarding-cta"
-import ProductTabs from "@modules/products/components/product-tabs"
+import ProductDetails from "@modules/products/components/product-details"
+import ReviewsSection from "@modules/products/components/reviews-section"
 import RelatedProducts from "@modules/products/components/related-products"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import ProductInfo from "@modules/products/templates/product-info"
@@ -25,9 +26,9 @@ type ProductTemplateProps = {
   images: HttpTypes.StoreProductImage[]
 }
 
-// PDP layout (design_handoff wireframe screen 03): breadcrumb → thumbnail
-// rail + main image | sticky info panel (name/rating/price/swatch/size/CTA)
-// → tab strip (Mô tả/Chất liệu/Đánh giá) → related products.
+// PDP layout: breadcrumb → wide photo grid (scrolls with the page) | narrow
+// pinned buy panel (name, rating, price, options, CTA, detail panels) →
+// reviews → related products.
 const ProductTemplate = async ({
   product,
   region,
@@ -74,12 +75,12 @@ const ProductTemplate = async ({
       <ProductOnboardingCta />
 
       <div
-        className="content-container py-6 small:py-10"
+        className="content-container pt-5 pb-6 small:pb-10"
         data-testid="product-container"
       >
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs text-muted mb-6"
+          className="flex items-center gap-2 text-[11px] uppercase tracking-[0.1em] text-muted mb-5 whitespace-nowrap overflow-hidden"
         >
           <LocalizedClientLink
             href="/"
@@ -99,15 +100,15 @@ const ProductTemplate = async ({
             </>
           )}
           <span>/</span>
-          <span className="text-ink font-medium truncate">{product.title}</span>
+          <span className="text-ink truncate">{product.title}</span>
         </nav>
 
-        {/* Gallery column capped so a 3:4 image + the buy panel fit above the
-            fold without scrolling; both columns centered for balance. */}
-        <div className="grid gap-8 small:grid-cols-[minmax(0,545px)_400px] small:items-start small:justify-center small:gap-12">
+        {/* The gallery takes the wide column and scrolls; the buy panel is
+            pinned beside it until the photos run out. */}
+        <div className="grid gap-8 small:grid-cols-[minmax(0,1fr)_minmax(340px,31%)] small:items-start small:gap-x-10 large:gap-x-16">
           <ImageGallery images={images} title={product.title} />
 
-          <div className="flex flex-col gap-y-6 small:sticky small:top-24">
+          <div className="flex flex-col gap-y-6 small:sticky small:top-28">
             <ProductInfo
               product={product}
               averageRating={reviewData.average_rating}
@@ -124,12 +125,23 @@ const ProductTemplate = async ({
             >
               <ProductActionsWrapper id={product.id} region={region} />
             </Suspense>
+            <ProductDetails product={product} />
           </div>
         </div>
 
-        <div className="mt-14 small:mt-20">
-          <ProductTabs product={product} reviewData={reviewData} />
-        </div>
+        <section
+          id="reviews"
+          aria-labelledby="reviews-heading"
+          className="mt-16 small:mt-24 border-t border-line pt-10 scroll-mt-28"
+        >
+          <h2
+            id="reviews-heading"
+            className="font-display text-2xl small:text-[32px] font-normal uppercase text-ink mb-6"
+          >
+            Đánh giá
+          </h2>
+          <ReviewsSection reviewData={reviewData} />
+        </section>
       </div>
 
       <div

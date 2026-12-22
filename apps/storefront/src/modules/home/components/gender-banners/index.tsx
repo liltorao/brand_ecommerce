@@ -4,27 +4,27 @@ import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Image from "next/image"
 
-// Split feature banners (design_handoff screen 01): "Bộ sưu tập NAM" / "NỮ".
+// Full-bleed split banner: Nam on one half, Nữ on the other, no gutter.
 // The cover image prefers the admin-uploaded category cover (Nam=men /
-// Nữ=women → metadata.thumbnail, set from the "Danh mục + Ảnh" admin page),
+// Nữ=women → metadata.thumbnail, set from the admin "Tuỳ chỉnh ảnh" page),
 // falling back to the bundled royalty-free Unsplash photo (public/hero/ — see
 // CREDITS.txt). An ink scrim keeps the display type legible over the image.
 const PANELS = [
   {
     key: "nam",
-    label: "Bộ sưu tập NAM",
-    description: "Áo, quần, phụ kiện dành cho phái mạnh.",
+    label: "Nam",
+    description: "Áo, quần, phụ kiện dành cho phái mạnh",
     href: ROUTES.menCategory,
     handle: "men",
-    fallback: "/hero/men-2.jpg",
+    fallback: "/hero/gender-men.jpg",
   },
   {
     key: "nu",
-    label: "Bộ sưu tập NỮ",
-    description: "Thiết kế tối giản, tôn dáng cho phái đẹp.",
+    label: "Nữ",
+    description: "Thiết kế tối giản, tôn dáng cho phái đẹp",
     href: ROUTES.womenCategory,
     handle: "women",
-    fallback: "/hero/women-3.jpg",
+    fallback: "/hero/gender-women.jpg",
   },
 ]
 
@@ -48,34 +48,33 @@ const GenderBanners = async () => {
   }))
 
   return (
-    <section className="content-container pb-8 small:pb-12">
-      <div className="grid grid-cols-1 gap-4 small:grid-cols-2">
-        {panels.map((panel) => (
-          <LocalizedClientLink
-            key={panel.key}
-            href={panel.href}
-            className="group relative flex h-64 small:h-96 flex-col justify-end overflow-hidden rounded-[12px] p-6 small:p-8"
-          >
-            <Image
-              src={panel.image}
-              alt={panel.label}
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-[center_25%] transition-transform duration-500 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/25 to-transparent" />
-            <div className="relative">
-              <h3 className="font-display text-2xl small:text-3xl font-extrabold tracking-tight text-white">
-                {panel.label}
-              </h3>
-              <p className="mt-2 text-sm text-white/80">{panel.description}</p>
-              <span className="mt-4 inline-flex w-fit items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-all group-hover:gap-3">
-                Mua ngay →
-              </span>
-            </div>
-          </LocalizedClientLink>
-        ))}
-      </div>
+    <section className="grid grid-cols-1 gap-1 small:grid-cols-2 small:gap-2">
+      {panels.map((panel) => (
+        <LocalizedClientLink
+          key={panel.key}
+          href={panel.href}
+          className="group relative flex aspect-[4/5] flex-col items-center justify-end overflow-hidden bg-ink px-6 pb-10 text-center small:aspect-[4/5] small:max-h-[820px] small:w-full small:pb-14"
+        >
+          <Image
+            src={panel.image}
+            alt=""
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover object-[center_25%] transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/15 to-transparent" />
+          <div className="relative">
+            <p className="text-[12px] uppercase tracking-[0.3em] text-white/85">
+              Bộ sưu tập
+            </p>
+            <h2 className="mt-2 font-display text-5xl uppercase leading-none text-white small:text-7xl">
+              {panel.label}
+            </h2>
+            <p className="mt-3 text-sm text-white/80">{panel.description}</p>
+            <span className="btn-underline mt-5 text-white">Mua ngay</span>
+          </div>
+        </LocalizedClientLink>
+      ))}
     </section>
   )
 }

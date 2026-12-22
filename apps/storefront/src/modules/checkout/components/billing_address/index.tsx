@@ -7,7 +7,7 @@ import {
 } from "@lib/util/vn-provinces"
 
 const inputClass =
-  "h-[42px] w-full rounded-[11px] border border-line-strong bg-paper-warm px-3.5 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-ink transition-colors"
+  "h-[42px] w-full rounded-none border border-line-strong bg-paper-warm px-3.5 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-ink transition-colors"
 
 const Field = ({
   label,

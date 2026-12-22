@@ -2,7 +2,7 @@
 
 import { HttpTypes } from "@medusajs/types"
 import Image from "next/image"
-import { useEffect, useRef, useState } from "react"
+import { useRef, useState } from "react"
 
 import ImageLightbox from "@modules/products/components/image-lightbox"
 
@@ -11,135 +11,145 @@ type ImageGalleryProps = {
   title: string
 }
 
-// PDP gallery (design_handoff wireframe screen 03): vertical thumbnail rail +
-// main image, plus a dot indicator that takes over on small screens where the
-// rail is hidden. Scrolling the wheel over the main image steps through the
-// photos; clicking opens a fullscreen viewer that can be magnified. Fixed 3:4
-// aspect ratios throughout to avoid layout shift while images load.
+// Lays the photos out in the editorial rhythm "two side by side, then one
+// full width", repeating. A photo that would be left alone in a pair row is
+// promoted to full width, so the grid never ends with an empty cell.
+const buildRows = (count: number): { index: number; wide: boolean }[] => {
+  const tiles: { index: number; wide: boolean }[] = []
+  let i = 0
+  let pairNext = true
+
+  while (i < count) {
+    if (pairNext && count - i >= 2) {
+      tiles.push({ index: i, wide: false }, { index: i + 1, wide: false })
+      i += 2
+    } else {
+      tiles.push({ index: i, wide: true })
+      i += 1
+    }
+    pairNext = !pairNext
+  }
+
+  return tiles
+}
+
+// PDP gallery. Desktop: every photo is visible at once in a two-column grid
+// that scrolls with the page while the buy panel stays pinned. Mobile: a
+// swipeable full-width strip with a position indicator. Clicking any photo
+// opens the zoomable fullscreen viewer. Fixed 2:3 boxes avoid layout shift.
 const ImageGallery = ({ images, title }: ImageGalleryProps) => {
   const [activeIndex, setActiveIndex] = useState(0)
   const [lightboxOpen, setLightboxOpen] = useState(false)
-
-  const mainRef = useRef<HTMLButtonElement>(null)
-  // Kept in a ref so the (once-attached) wheel listener always reads the latest
-  // index without needing to re-bind on every change.
-  const indexRef = useRef(0)
-  const lastWheel = useRef(0)
-  indexRef.current = Math.min(activeIndex, images.length - 1)
-
-  // Wheel over the main image = step between photos. Attached non-passively so
-  // we can preventDefault; at the first/last image we let the event through so
-  // the page can still scroll past the gallery instead of trapping the user.
-  useEffect(() => {
-    const el = mainRef.current
-    if (!el) return
-
-    const last = images.length - 1
-    if (last < 1) return
-
-    const onWheel = (e: WheelEvent) => {
-      const cur = indexRef.current
-      const down = e.deltaY > 0
-
-      if ((down && cur === last) || (!down && cur === 0)) {
-        return
-      }
-
-      e.preventDefault()
-
-      if (e.timeStamp - lastWheel.current < 120) {
-        return
-      }
-      lastWheel.current = e.timeStamp
-
-      setActiveIndex(cur + (down ? 1 : -1))
-    }
-
-    el.addEventListener("wheel", onWheel, { passive: false })
-    return () => el.removeEventListener("wheel", onWheel)
-  }, [images.length])
+  const stripRef = useRef<HTMLDivElement>(null)
 
   if (!images.length) {
     return (
-      <div className="flex items-start gap-3 small:gap-4">
-        <div className="flex-1 aspect-[3/4] w-full bg-surface flex items-center justify-center text-sm text-muted">
-          Không có ảnh
-        </div>
+      <div className="aspect-[2/3] w-full bg-surface flex items-center justify-center text-sm text-muted small:max-w-[50%]">
+        Không có ảnh
       </div>
     )
   }
 
-  const active = images[Math.min(activeIndex, images.length - 1)]
+  const openAt = (index: number) => {
+    setActiveIndex(index)
+    setLightboxOpen(true)
+  }
+
+  // The lightbox can change the active photo; keep the mobile strip in step.
+  const syncStrip = (index: number) => {
+    setActiveIndex(index)
+    const strip = stripRef.current
+    if (strip) {
+      strip.scrollTo({ left: index * strip.clientWidth })
+    }
+  }
+
+  const onStripScroll = () => {
+    const strip = stripRef.current
+    if (!strip || !strip.clientWidth) return
+    const index = Math.round(strip.scrollLeft / strip.clientWidth)
+    if (index !== activeIndex) setActiveIndex(index)
+  }
 
   return (
-    <div className="flex items-start gap-3 small:gap-4">
-      {/* Vertical thumbnail rail — desktop only */}
-      {images.length > 1 && (
-        <div className="hidden small:flex flex-col gap-3 w-20 shrink-0">
+    <div>
+      {/* Desktop grid */}
+      <div className="hidden small:grid grid-cols-2 gap-3">
+        {buildRows(images.length).map(({ index, wide }) => {
+          const image = images[index]
+          return (
+            <button
+              key={image.id}
+              type="button"
+              onClick={() => openAt(index)}
+              className={`relative aspect-[2/3] w-full overflow-hidden bg-surface cursor-zoom-in ${
+                wide ? "col-span-2" : ""
+              }`}
+              aria-label={`Phóng to ảnh ${index + 1}`}
+            >
+              <div className="absolute inset-0 img-skeleton" aria-hidden />
+              {image.url && (
+                <Image
+                  src={image.url}
+                  alt={`${title} — ảnh ${index + 1}`}
+                  fill
+                  priority={index < 2}
+                  quality={85}
+                  sizes={
+                    wide
+                      ? "(max-width: 1440px) 62vw, 900px"
+                      : "(max-width: 1440px) 31vw, 450px"
+                  }
+                  className="object-cover object-center"
+                />
+              )}
+            </button>
+          )
+        })}
+      </div>
+
+      {/* Mobile swipe strip — bleeds to the screen edges */}
+      <div className="small:hidden -mx-6">
+        <div
+          ref={stripRef}
+          onScroll={onStripScroll}
+          className="flex snap-x snap-mandatory overflow-x-auto no-scrollbar"
+        >
           {images.map((image, index) => (
             <button
               key={image.id}
               type="button"
-              onClick={() => setActiveIndex(index)}
-              className={`relative aspect-[3/4] w-full overflow-hidden bg-surface border transition-colors ${
-                index === activeIndex
-                  ? "border-ink"
-                  : "border-transparent hover:border-line-strong"
-              }`}
-              aria-label={`Ảnh ${index + 1}`}
-              aria-current={index === activeIndex}
+              onClick={() => openAt(index)}
+              className="relative aspect-[2/3] w-full shrink-0 snap-center overflow-hidden bg-surface"
+              aria-label={`Phóng to ảnh ${index + 1}`}
             >
+              <div className="absolute inset-0 img-skeleton" aria-hidden />
               {image.url && (
                 <Image
                   src={image.url}
-                  alt=""
-                  aria-hidden
+                  alt={`${title} — ảnh ${index + 1}`}
                   fill
-                  quality={60}
-                  sizes="80px"
+                  priority={index === 0}
+                  quality={85}
+                  sizes="100vw"
                   className="object-cover object-center"
                 />
               )}
             </button>
           ))}
         </div>
-      )}
 
-      {/* Main image — wheel to change, click to open the zoomable viewer */}
-      <div className="flex-1 min-w-0">
-        <button
-          ref={mainRef}
-          type="button"
-          onClick={() => setLightboxOpen(true)}
-          className="group relative aspect-[3/4] w-full overflow-hidden bg-surface cursor-zoom-in"
-          aria-label="Phóng to ảnh sản phẩm"
-        >
-          <div className="absolute inset-0 img-skeleton" aria-hidden />
-          {active.url && (
-            <Image
-              src={active.url}
-              alt={`${title} — ảnh ${activeIndex + 1}`}
-              fill
-              priority
-              quality={85}
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-center"
-            />
-          )}
-        </button>
-
-        {/* Dots — mobile/tablet only */}
         {images.length > 1 && (
-          <div className="flex small:hidden items-center justify-center gap-2 mt-4">
+          <div className="flex items-center justify-center gap-1.5 mt-4">
             {images.map((image, index) => (
               <button
                 key={image.id}
                 type="button"
-                onClick={() => setActiveIndex(index)}
+                onClick={() => syncStrip(index)}
                 aria-label={`Ảnh ${index + 1}`}
                 aria-current={index === activeIndex}
-                className={`h-1.5 rounded-full transition-all ${
-                  index === activeIndex ? "w-5 bg-ink" : "w-1.5 bg-line-strong"
+                className={`h-px transition-all ${
+                  index === activeIndex ? "w-8 bg-ink" : "w-4 bg-line-strong"
                 }`}
               />
             ))}
@@ -149,8 +159,8 @@ const ImageGallery = ({ images, title }: ImageGalleryProps) => {
 
       <ImageLightbox
         images={images}
-        index={activeIndex}
-        onIndexChange={setActiveIndex}
+        index={Math.min(activeIndex, images.length - 1)}
+        onIndexChange={syncStrip}
         open={lightboxOpen}
         onClose={() => setLightboxOpen(false)}
         title={title}

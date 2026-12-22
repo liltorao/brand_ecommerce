@@ -19,7 +19,7 @@ const OrderSummary = ({ order }: OrderSummaryProps) => {
   const discountTotal = (order.discount_total ?? 0) + (order.gift_card_total ?? 0)
 
   return (
-    <div className="flex flex-col gap-2.5 rounded-[12px] bg-surface p-4">
+    <div className="flex flex-col gap-2.5 rounded-none bg-surface p-4">
       <span className="text-xs font-bold uppercase tracking-wide text-ink">
         Thanh toán
       </span>

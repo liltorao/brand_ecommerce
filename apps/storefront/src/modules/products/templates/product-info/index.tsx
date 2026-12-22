@@ -7,8 +7,8 @@ type ProductInfoProps = {
   reviewCount?: number
 }
 
-// PDP header block (design_handoff wireframe screen 03): eyebrow
-// (category) → product name → rating row. Price/swatch/size/CTA live in
+// PDP header block: eyebrow (category) → product name → rating row (links
+// to the reviews section). Price/swatch/size/CTA live in
 // ProductActions (needs live pricing + client state); this block is pure
 // server-rendered content for SEO/CLS.
 const ProductInfo = ({
@@ -24,26 +24,29 @@ const ProductInfo = ({
   return (
     <div id="product-info" className="flex flex-col gap-y-3">
       {eyebrow && (
-        <span className="text-xs font-bold uppercase tracking-[0.15em] text-muted">
+        <span className="text-[11px] uppercase tracking-[0.2em] text-muted">
           {eyebrow}
         </span>
       )}
 
       <h1
-        className="font-display text-2xl small:text-3xl font-extrabold tracking-tight text-ink"
+        className="font-display text-[22px] small:text-2xl font-normal uppercase leading-snug tracking-[0.02em] text-ink"
         data-testid="product-title"
       >
         {product.title}
       </h1>
 
-      <div className="flex items-center gap-2 text-xs text-muted">
-        <RatingStars rating={averageRating} size={14} />
+      <a
+        href="#reviews"
+        className="flex items-center gap-2 text-xs text-muted hover:text-ink transition-colors w-fit"
+      >
+        <RatingStars rating={averageRating} size={13} />
         <span data-testid="product-rating">
           {reviewCount > 0
             ? `${averageRating.toFixed(1)} · ${reviewCount} đánh giá`
             : "Chưa có đánh giá"}
         </span>
-      </div>
+      </a>
     </div>
   )
 }

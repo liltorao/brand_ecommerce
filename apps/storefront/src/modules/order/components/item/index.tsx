@@ -17,7 +17,7 @@ type ItemProps = {
 const Item = ({ item, currencyCode, orderId, canReview }: ItemProps) => {
   return (
     <div
-      className="flex items-center gap-3.5 rounded-[12px] border border-line p-3.5"
+      className="flex items-center gap-3.5 rounded-none border border-line p-3.5"
       data-testid="product-row"
     >
       <div className="w-[56px] shrink-0">

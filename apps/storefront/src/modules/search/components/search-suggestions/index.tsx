@@ -35,7 +35,7 @@ export default async function SearchSuggestions({
   })
 
   return (
-    <div className="flex flex-col gap-8 rounded-[12px] bg-surface p-6">
+    <div className="flex flex-col gap-8 rounded-none bg-surface p-6">
       {popularSearches.length > 0 && (
         <div className="flex flex-col gap-3">
           <span className="text-[11px] font-bold tracking-wide text-muted">
@@ -46,7 +46,7 @@ export default async function SearchSuggestions({
               <LocalizedClientLink
                 key={c.id}
                 href={`/search?q=${encodeURIComponent(c.name)}`}
-                className="rounded-full border border-line-strong bg-paper px-4 py-2 text-xs text-ink hover:border-ink transition-colors"
+                className="rounded-none border border-line-strong bg-paper px-4 py-2 text-xs text-ink hover:border-ink transition-colors"
               >
                 {c.name}
               </LocalizedClientLink>

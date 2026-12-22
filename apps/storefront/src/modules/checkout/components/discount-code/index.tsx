@@ -66,13 +66,13 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
           placeholder="Mã giảm giá"
           autoComplete="off"
           data-testid="discount-input"
-          className="flex-1 h-[38px] px-3 text-xs bg-paper border border-dashed border-line-strong rounded-[10px] text-ink placeholder:text-muted focus:outline-none focus:border-ink"
+          className="flex-1 h-[38px] px-3 text-xs bg-paper border border-dashed border-line-strong rounded-none text-ink placeholder:text-muted focus:outline-none focus:border-ink"
         />
         <button
           type="submit"
           disabled={isApplying}
           data-testid="discount-apply-button"
-          className="h-[38px] px-4 rounded-[10px] bg-ink text-white text-xs font-semibold shrink-0 disabled:opacity-60 transition-opacity"
+          className="h-[38px] px-4 rounded-none bg-ink text-white text-xs font-semibold shrink-0 disabled:opacity-60 transition-opacity"
         >
           Áp dụng
         </button>
@@ -85,7 +85,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
           {promotions.map((promotion) => (
             <div
               key={promotion.id}
-              className="flex items-center justify-between gap-2 bg-surface rounded-[10px] px-3 py-2"
+              className="flex items-center justify-between gap-2 bg-surface rounded-none px-3 py-2"
               data-testid="discount-row"
             >
               <span className="text-xs font-semibold text-ink truncate">

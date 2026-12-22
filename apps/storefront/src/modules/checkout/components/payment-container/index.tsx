@@ -32,7 +32,7 @@ const PaymentContainer: React.FC<PaymentContainerProps> = ({
       value={paymentProviderId}
       disabled={disabled}
       className={
-        "flex flex-col gap-2 h-[52px] px-3.5 rounded-[12px] border cursor-pointer transition-colors justify-center " +
+        "flex flex-col gap-2 h-[52px] px-3.5 rounded-none border cursor-pointer transition-colors justify-center " +
         (checked ? "border-ink" : "border-line-strong") +
         (disabled ? " opacity-40 cursor-not-allowed" : "")
       }
@@ -88,14 +88,14 @@ export const StripeCardContainer = ({
       style: {
         base: {
           fontFamily: "var(--font-sans), Archivo, sans-serif",
-          color: "#141414",
+          color: "#111111",
           "::placeholder": {
             color: "#9a948a",
           },
         },
       },
       classes: {
-        base: "pt-3 pb-1 block w-full h-11 px-4 mt-2 bg-paper-warm border border-line-strong rounded-[11px] appearance-none focus:outline-none",
+        base: "pt-3 pb-1 block w-full h-11 px-4 mt-2 bg-paper-warm border border-line-strong rounded-none appearance-none focus:outline-none",
       },
     }
   }, [])

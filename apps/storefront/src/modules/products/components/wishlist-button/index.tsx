@@ -6,7 +6,8 @@ import { toast } from "@medusajs/ui"
 import { useParams, useRouter } from "next/navigation"
 import { useRef, useState, useTransition } from "react"
 
-// Heart toggle (design_handoff hi-fi: ♡ pill on product cards / PDP). Optimistic
+// Heart toggle: a bare outline heart on product cards, a bordered square on
+// the PDP (size="lg"). Optimistic
 // local state; persists via the wishlist store module. On a successful *add* the
 // product image flies into the wishlist icon (no toast); guests are sent to
 // login instead. Rendered OUTSIDE the card's <a> so it never nests a button in a
@@ -68,7 +69,10 @@ const WishlistButton = ({
     })
   }
 
-  const dimension = size === "lg" ? "h-[38px] w-[38px]" : "h-[30px] w-[30px]"
+  const dimension =
+    size === "lg"
+      ? "h-[52px] w-[52px] border border-ink bg-paper"
+      : "h-9 w-9"
 
   return (
     <button
@@ -78,14 +82,14 @@ const WishlistButton = ({
       disabled={isPending}
       aria-pressed={active}
       aria-label={active ? "Bỏ khỏi yêu thích" : "Thêm vào yêu thích"}
-      className={`flex ${dimension} items-center justify-center rounded-full bg-paper/90 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.25)] backdrop-blur transition-transform active:scale-90 ${className}`}
+      className={`flex ${dimension} items-center justify-center transition-transform active:scale-90 ${className}`}
     >
       <svg
         viewBox="0 0 24 24"
-        className={size === "lg" ? "h-[18px] w-[18px]" : "h-[15px] w-[15px]"}
-        fill={active ? "#b23a2e" : "none"}
-        stroke={active ? "#b23a2e" : "#141414"}
-        strokeWidth="1.7"
+        className={size === "lg" ? "h-5 w-5" : "h-[18px] w-[18px]"}
+        fill={active ? "#9c1c2b" : "none"}
+        stroke={active ? "#9c1c2b" : "#111111"}
+        strokeWidth="1.3"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden

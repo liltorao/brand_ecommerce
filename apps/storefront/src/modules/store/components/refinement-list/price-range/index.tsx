@@ -112,7 +112,7 @@ export default function PriceRange({
           width: 16px;
           height: 16px;
           border-radius: 9999px;
-          background: #141414;
+          background: #111111;
           cursor: pointer;
           margin-top: 0;
         }
@@ -122,7 +122,7 @@ export default function PriceRange({
           height: 16px;
           border: none;
           border-radius: 9999px;
-          background: #141414;
+          background: #111111;
           cursor: pointer;
         }
         input[type="range"].range-thumb::-webkit-slider-runnable-track {

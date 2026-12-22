@@ -47,7 +47,7 @@ export default function AboutPage() {
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
             Về chúng tôi
           </span>
-          <h1 className="font-display text-3xl font-extrabold uppercase tracking-tight text-ink small:text-5xl">
+          <h1 className="font-display text-3xl font-normal uppercase tracking-tight text-ink small:text-5xl">
             Puzzles
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted small:text-base">
@@ -62,7 +62,7 @@ export default function AboutPage() {
       {/* Story */}
       <section className="content-container grid gap-10 py-14 small:grid-cols-2 small:py-20">
         <div className="flex flex-col gap-4">
-          <h2 className="font-display text-2xl font-bold text-ink">
+          <h2 className="font-display text-2xl font-normal text-ink">
             Câu chuyện của chúng tôi
           </h2>
           <p className="text-sm leading-relaxed text-muted">
@@ -90,9 +90,9 @@ export default function AboutPage() {
           ].map((s) => (
             <div
               key={s.v}
-              className="flex flex-col items-center gap-1 rounded-[12px] bg-surface px-3 py-6 text-center"
+              className="flex flex-col items-center gap-1 rounded-none bg-surface px-3 py-6 text-center"
             >
-              <span className="font-display text-xl font-bold text-ink small:text-2xl">
+              <span className="font-display text-xl font-normal text-ink small:text-2xl">
                 {s.k}
               </span>
               <span className="text-[11px] leading-tight text-muted">
@@ -106,13 +106,13 @@ export default function AboutPage() {
       {/* Pillars */}
       <section className="border-t border-line bg-paper">
         <div className="content-container py-14 small:py-20">
-          <h2 className="mb-8 text-center font-display text-2xl font-bold text-ink">
+          <h2 className="mb-8 text-center font-display text-2xl font-normal text-ink">
             Giá trị cốt lõi
           </h2>
           <div className="grid gap-6 small:grid-cols-2 large:grid-cols-4">
             {PILLARS.map((p, i) => (
               <div key={p.title} className="flex flex-col gap-3">
-                <span className="font-display text-3xl font-bold text-accent">
+                <span className="font-display text-3xl font-normal text-accent">
                   0{i + 1}
                 </span>
                 <h3 className="text-sm font-bold text-ink">{p.title}</h3>
@@ -126,7 +126,7 @@ export default function AboutPage() {
       {/* CTA */}
       <section className="bg-ink">
         <div className="content-container flex flex-col items-center gap-5 py-14 text-center small:py-20">
-          <h2 className="font-display text-2xl font-bold text-white small:text-3xl">
+          <h2 className="font-display text-2xl font-normal text-white small:text-3xl">
             Ghép nên phong cách của bạn
           </h2>
           <p className="max-w-md text-sm text-white/70">
@@ -135,7 +135,7 @@ export default function AboutPage() {
           </p>
           <LocalizedClientLink
             href={ROUTES.store}
-            className="mt-1 inline-flex h-[46px] items-center rounded-[12px] bg-white px-8 text-xs font-semibold uppercase tracking-wide text-ink transition-opacity hover:opacity-90"
+            className="mt-1 inline-flex h-[46px] items-center rounded-none bg-white px-8 text-xs font-semibold uppercase tracking-wide text-ink transition-opacity hover:opacity-90"
           >
             Khám phá sản phẩm
           </LocalizedClientLink>

@@ -189,7 +189,7 @@ const Payment = ({
               ).map((method) => (
                 <div
                   key={method.id}
-                  className="flex items-center justify-between h-[52px] px-3.5 rounded-[12px] border border-line-strong opacity-40 cursor-not-allowed"
+                  className="flex items-center justify-between h-[52px] px-3.5 rounded-none border border-line-strong opacity-40 cursor-not-allowed"
                   title="Cần cấu hình payment provider trên backend"
                 >
                   <div className="flex items-center gap-2.5">

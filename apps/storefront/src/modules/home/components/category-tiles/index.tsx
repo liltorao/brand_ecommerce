@@ -4,15 +4,24 @@ import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Image from "next/image"
 
-// Category quick-nav (design_handoff screen 01): up to 6 round tiles, each
-// showing a representative product image (pulled from the category) — real
-// imagery from the catalogue, no placeholder labels. Only real top-level
-// categories are shown; the gender categories Nam/Nữ (handles men/women) are
-// excluded here because they already appear in the header nav and the
-// "Bộ sưu tập NAM/NỮ" blocks below.
+// "Mua theo danh mục": an edge-to-edge grid of square image tiles (2 columns
+// on mobile, 3–4 on desktop) with the category name set in the display serif
+// over the photo. Only real top-level categories that have a picture are
+// shown — a category with neither a cover nor a product has nothing to sell.
+// The gender categories Nam/Nữ (handles men/women) are excluded here because
+// they already appear in the header nav and the Nam/Nữ banners below.
 const HIDDEN_HANDLES = new Set(["men", "women"])
+const MAX_TILES = 8
 
-type Tile = { key: string; label: string; href: string; image?: string }
+type Tile = { key: string; label: string; href: string; image: string }
+
+// Desktop column count chosen so the last row is full whenever possible.
+const DESKTOP_COLS: Record<number, string> = {
+  1: "small:grid-cols-1",
+  2: "small:grid-cols-2",
+  3: "small:grid-cols-3",
+  4: "small:grid-cols-4",
+}
 
 const CategoryTiles = async () => {
   const categories = await listCategories({
@@ -34,66 +43,50 @@ const CategoryTiles = async () => {
     return c.products?.find((p) => p.thumbnail)?.thumbnail ?? undefined
   }
 
-  const tiles: Tile[] = topLevel.slice(0, 6).map((c) => ({
-    key: c.id,
-    label: c.name,
-    href: ROUTES.category(c.handle),
-    image: coverOf(c),
-  }))
+  const tiles: Tile[] = topLevel
+    .map((c) => ({
+      key: c.id,
+      label: c.name,
+      href: ROUTES.category(c.handle),
+      image: coverOf(c),
+    }))
+    .filter((t): t is Tile => !!t.image)
+    .slice(0, MAX_TILES)
+
+  const cols =
+    DESKTOP_COLS[tiles.length] ??
+    (tiles.length % 3 === 0 ? DESKTOP_COLS[3] : DESKTOP_COLS[4])
 
   if (!tiles.length) {
     return null
   }
 
   return (
-    <section className="py-6 small:py-12">
-      {/* Mobile: horizontal chip strip (hi-fi screen 01) — active pill ink,
-          rest surface. Desktop keeps the round-tile grid. */}
-      <div className="flex gap-2.5 overflow-x-auto no-scrollbar px-5 small:hidden">
-        <LocalizedClientLink
-          href={ROUTES.store}
-          className="shrink-0 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white"
-        >
-          Tất cả
-        </LocalizedClientLink>
-        {tiles.map((tile) => (
+    <section className="pb-10 small:pb-14">
+      <h2 className="section-label px-6">Mua theo danh mục</h2>
+      <div className={`mt-6 grid grid-cols-2 gap-1 small:mt-8 small:gap-2 ${cols}`}>
+        {tiles.map((tile, i) => (
           <LocalizedClientLink
             key={tile.key}
             href={tile.href}
-            className="shrink-0 rounded-full bg-surface px-4 py-2 text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
+            className={`group relative block overflow-hidden bg-ink small:col-span-1 small:aspect-[4/3] ${
+              // Mobile is a 2-column grid: with an odd count the first tile
+              // goes full width so no cell is left empty.
+              i === 0 && tiles.length % 2 === 1
+                ? "col-span-2 aspect-[2/1]"
+                : "aspect-square"
+            }`}
           >
-            {tile.label}
-          </LocalizedClientLink>
-        ))}
-      </div>
-
-      <div className="content-container hidden small:grid small:grid-cols-6 small:gap-5">
-        {tiles.map((tile) => (
-          <LocalizedClientLink
-            key={tile.key}
-            href={tile.href}
-            className="group flex flex-col items-center gap-2.5"
-          >
-            <div className="relative w-full aspect-square overflow-hidden rounded-full border border-line bg-surface transition-colors group-hover:border-ink">
-              {tile.image ? (
-                <>
-                  <div className="absolute inset-0 img-skeleton" aria-hidden />
-                  <Image
-                    src={tile.image}
-                    alt={tile.label}
-                    fill
-                    quality={70}
-                    sizes="(max-width: 1024px) 33vw, 16vw"
-                    className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-110"
-                  />
-                </>
-              ) : (
-                <span className="absolute inset-0 flex items-center justify-center text-xs font-semibold text-faint">
-                  {tile.label}
-                </span>
-              )}
-            </div>
-            <span className="text-xs font-medium text-muted text-center transition-colors group-hover:text-ink">
+            <Image
+              src={tile.image}
+              alt=""
+              fill
+              quality={70}
+              sizes="(max-width: 1024px) 50vw, 33vw"
+              className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
+            <span className="absolute inset-x-3 bottom-5 text-center font-display text-2xl uppercase leading-tight text-white small:bottom-8 small:text-[32px]">
               {tile.label}
             </span>
           </LocalizedClientLink>

@@ -21,7 +21,7 @@ const FilterTabs = ({ panels }: { panels: Panel[] }) => {
       <div
         role="tablist"
         aria-label="Lọc sản phẩm mới"
-        className="flex items-center justify-center gap-6 mb-6"
+        className="flex items-center justify-center gap-7 mb-8"
       >
         {panels.map((panel) => (
           <button
@@ -32,8 +32,8 @@ const FilterTabs = ({ panels }: { panels: Panel[] }) => {
             onClick={() => setActive(panel.key)}
             className={
               panel.key === active
-                ? "text-sm font-bold text-ink border-b-2 border-ink pb-1 transition-colors"
-                : "text-sm text-muted hover:text-ink pb-1 border-b-2 border-transparent transition-colors"
+                ? "text-[13px] uppercase tracking-[0.12em] text-ink border-b border-ink pb-1 transition-colors"
+                : "text-[13px] uppercase tracking-[0.12em] text-muted hover:text-ink pb-1 border-b border-transparent transition-colors"
             }
           >
             {panel.label}

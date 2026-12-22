@@ -26,7 +26,7 @@ const AccountLayout: React.FC<AccountLayoutProps> = ({
             <div>
               <AccountNav customer={customer} />
             </div>
-            <div className="min-w-0 flex-1 overflow-hidden rounded-[16px] bg-paper small:border small:border-line">
+            <div className="min-w-0 flex-1 overflow-hidden rounded-none bg-paper small:border small:border-line">
               <div className="p-6 small:p-8">{children}</div>
             </div>
           </div>
@@ -37,7 +37,7 @@ const AccountLayout: React.FC<AccountLayoutProps> = ({
         {customer && (
           <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-line pt-8 small:flex-row small:items-end">
             <div>
-              <h3 className="font-display text-lg font-bold text-ink">
+              <h3 className="font-display text-lg font-normal text-ink">
                 Cần hỗ trợ?
               </h3>
               <span className="text-sm text-muted">

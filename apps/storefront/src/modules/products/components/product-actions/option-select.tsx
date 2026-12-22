@@ -10,12 +10,14 @@ type OptionSelectProps = {
   title: string
   disabled: boolean
   isValueDisabled?: (value: string) => boolean
+  // Rendered at the right end of the size label row (the size-guide link).
+  aside?: React.ReactNode
   "data-testid"?: string
 }
 
 // Renders a product option as the Puzzles PDP expects: "Color" → swatch
-// dots, "Size" → button row (sold-out sizes disabled), anything else →
-// generic pill row. Shared by desktop ProductActions and the mobile sticky
+// dots, "Size" → filled square boxes (sold-out sizes disabled), anything
+// else → generic outlined row. Shared by desktop ProductActions and the mobile sticky
 // bar's option sheet.
 const OptionSelect: React.FC<OptionSelectProps> = ({
   option,
@@ -25,6 +27,7 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
   "data-testid": dataTestId,
   disabled,
   isValueDisabled,
+  aside,
 }) => {
   const values = (option.values ?? []).map((v) => v.value)
   const isColor = isColorOption(title)
@@ -33,7 +36,7 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
   if (isColor) {
     return (
       <div className="flex flex-col gap-2">
-        <span className="text-xs font-bold uppercase tracking-wide text-ink">
+        <span className="text-[11px] uppercase tracking-[0.12em] text-ink">
           Màu sắc{current ? `: ${current}` : ""}
         </span>
         <div className="flex flex-wrap gap-2" data-testid={dataTestId}>
@@ -56,7 +59,7 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
                     : "ring-0 border-line-strong hover:ring-1 hover:ring-line-strong hover:ring-offset-2"
                 }`}
                 style={{
-                  backgroundColor: hex ?? "#f2efe9",
+                  backgroundColor: hex ?? "#e3e3df",
                   borderColor: hex === "#ffffff" ? "#e0dacd" : undefined,
                 }}
                 data-testid="option-button"
@@ -72,9 +75,10 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
     return (
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold uppercase tracking-wide text-ink">
-            Kích cỡ
+          <span className="text-[11px] uppercase tracking-[0.12em] text-ink">
+            Kích cỡ{current ? `: ${current}` : ""}
           </span>
+          {aside}
         </div>
         <div className="flex flex-wrap gap-2" data-testid={dataTestId}>
           {values.map((v) => {
@@ -89,12 +93,12 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
                 disabled={disabled || soldOut}
                 aria-pressed={selected}
                 title={soldOut ? `${v} — hết hàng` : v}
-                className={`h-[38px] min-w-[44px] rounded-[8px] px-3 text-xs font-semibold border transition-colors disabled:cursor-not-allowed ${
+                className={`h-10 min-w-[46px] px-3 text-[11px] uppercase tracking-[0.08em] transition-colors disabled:cursor-not-allowed ${
                   selected
-                    ? "bg-ink text-white border-ink"
+                    ? "bg-ink text-white"
                     : soldOut
-                    ? "text-faint border-line line-through"
-                    : "text-ink border-line-strong hover:border-ink"
+                    ? "bg-surface text-faint line-through"
+                    : "bg-surface text-ink hover:bg-line"
                 }`}
                 data-testid="option-button"
               >
@@ -109,7 +113,7 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
 
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-xs font-bold uppercase tracking-wide text-ink">
+      <span className="text-[11px] uppercase tracking-[0.12em] text-ink">
         {title}
       </span>
       <div className="flex flex-wrap gap-2" data-testid={dataTestId}>
@@ -124,7 +128,7 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
               onClick={() => updateOption(option.id, v)}
               disabled={disabled || optionDisabled}
               aria-pressed={selected}
-              className={`h-9 rounded-[8px] px-3 text-xs font-semibold border transition-colors disabled:cursor-not-allowed disabled:text-faint disabled:border-line ${
+              className={`h-10 px-3 text-[11px] uppercase tracking-[0.08em] border transition-colors disabled:cursor-not-allowed disabled:text-faint disabled:border-line ${
                 selected
                   ? "bg-ink text-white border-ink"
                   : "text-ink border-line-strong hover:border-ink"

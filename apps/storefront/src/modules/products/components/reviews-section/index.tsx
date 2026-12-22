@@ -40,7 +40,7 @@ const ReviewsSection = ({ reviewData }: ReviewsSectionProps) => {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center gap-4">
-        <span className="font-display text-3xl font-extrabold text-ink">
+        <span className="font-display text-3xl font-normal text-ink">
           {average.toFixed(1)}
         </span>
         <div className="flex flex-col gap-1">
@@ -79,7 +79,7 @@ const ReviewsSection = ({ reviewData }: ReviewsSectionProps) => {
                     key={`${review.id}-${i}`}
                     src={src}
                     alt=""
-                    className="h-16 w-16 rounded-[6px] object-cover"
+                    className="h-16 w-16 rounded-none object-cover"
                   />
                 ))}
               </div>
