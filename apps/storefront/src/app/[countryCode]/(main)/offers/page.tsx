@@ -72,7 +72,7 @@ export default async function OffersPage(props: Props) {
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">
             Dành cho bạn
           </span>
-          <h1 className="font-display text-3xl font-extrabold uppercase tracking-tight text-white small:text-5xl">
+          <h1 className="font-display text-3xl font-normal uppercase tracking-tight text-white small:text-5xl">
             Ưu đãi &amp; Quyền lợi
           </h1>
           <p className="max-w-xl text-sm leading-relaxed text-white/70 small:text-base">
@@ -88,7 +88,7 @@ export default async function OffersPage(props: Props) {
           {BENEFITS.map((b) => (
             <div
               key={b.title}
-              className="flex flex-col gap-2 rounded-[14px] border border-line bg-paper p-6"
+              className="flex flex-col gap-2 rounded-none border border-line bg-paper p-6"
             >
               <h2 className="text-sm font-bold text-ink">{b.title}</h2>
               <p className="text-sm leading-relaxed text-muted">{b.body}</p>
@@ -103,7 +103,7 @@ export default async function OffersPage(props: Props) {
           <div className="content-container py-14 small:py-20">
             <div className="mb-8 flex items-end justify-between gap-3">
               <div className="flex flex-col gap-1">
-                <h2 className="font-display text-2xl font-bold text-ink">
+                <h2 className="font-display text-2xl font-normal text-ink">
                   Sản phẩm nổi bật
                 </h2>
                 <p className="text-sm text-muted">

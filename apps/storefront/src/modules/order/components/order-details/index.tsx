@@ -39,7 +39,7 @@ const OrderDetails = ({ order, showStatus }: OrderDetailsProps) => {
         </div>
         <span
           className={clx(
-            "rounded-[4px] px-3.5 py-1.5 text-xs font-bold",
+            "rounded-none px-3.5 py-1.5 text-xs font-bold",
             toneClass[tone]
           )}
           data-testid="order-status"

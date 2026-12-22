@@ -31,7 +31,7 @@ const CheckoutSummary = ({ cart }: { cart: HttpTypes.StoreCart }) => {
     cart.items?.reduce((acc, item) => acc + item.quantity, 0) ?? 0
 
   return (
-    <div className="w-full bg-surface rounded-[14px] p-5 flex flex-col gap-4">
+    <div className="w-full bg-surface rounded-none p-5 flex flex-col gap-4">
       <span className="text-sm font-bold text-ink tracking-wide">
         ĐƠN HÀNG ({totalItems})
       </span>

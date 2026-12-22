@@ -31,7 +31,7 @@ const AuthInput = React.forwardRef<HTMLInputElement, AuthInputProps>(
             name={name}
             type={isPassword && showPassword ? "text" : type}
             required={required}
-            className="h-[46px] w-full rounded-[12px] border border-line-strong bg-paper-warm px-4 text-sm text-ink placeholder:text-faint focus:border-ink focus:outline-none"
+            className="h-[46px] w-full rounded-none border border-line-strong bg-paper-warm px-4 text-sm text-ink placeholder:text-faint focus:border-ink focus:outline-none"
             {...props}
           />
           {isPassword && (

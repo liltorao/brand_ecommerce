@@ -6,7 +6,7 @@ import HeroCarousel, { HeroSlide } from "./hero-carousel"
 // (self-hosted under public/hero/ — see CREDITS.txt).
 const FALLBACK_SLIDES: HeroSlide[] = [
   {
-    image: "/hero/hero-collection.jpg",
+    image: "/hero/slide-editorial.jpg",
     eyebrow: "Bộ sưu tập Thu Đông 2026",
     title: "Chuẩn phom. Chất riêng.",
     description:
@@ -15,7 +15,7 @@ const FALLBACK_SLIDES: HeroSlide[] = [
     href: "/store",
   },
   {
-    image: "/hero/hero-sale.jpg",
+    image: "/hero/slide-sale.jpg",
     eyebrow: "Ưu đãi tuần này",
     title: "Giảm đến 30%",
     description: "Săn ngay các thiết kế bán chạy trước khi hết size yêu thích.",
@@ -23,7 +23,7 @@ const FALLBACK_SLIDES: HeroSlide[] = [
     href: "/store",
   },
   {
-    image: "/hero/hero-basics.jpg",
+    image: "/hero/slide-basics.jpg",
     eyebrow: "Everyday Basics",
     title: "Tủ đồ cơ bản",
     description:

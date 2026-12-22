@@ -61,7 +61,7 @@ export default function CheckoutLayout({
           </LocalizedClientLink>
           <LocalizedClientLink
             href="/"
-            className="font-display font-extrabold text-sm tracking-[3px] text-ink uppercase"
+            className="font-display font-normal text-sm tracking-[3px] text-ink uppercase"
             data-testid="store-link"
           >
             PUZZLES

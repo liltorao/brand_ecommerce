@@ -36,7 +36,7 @@ const ItemsPreviewTemplate = ({ cart }: ItemsTemplateProps) => {
               )
             })
         : repeat(3).map((i) => (
-            <div key={i} className="animate-pulse bg-surface h-[66px] rounded-[8px] my-2" />
+            <div key={i} className="animate-pulse bg-surface h-[66px] rounded-none my-2" />
           ))}
     </div>
   )

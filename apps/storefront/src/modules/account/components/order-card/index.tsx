@@ -32,7 +32,7 @@ const OrderCard = ({ order }: OrderCardProps) => {
 
   return (
     <div
-      className="flex flex-col gap-3 rounded-[12px] border border-line p-4"
+      className="flex flex-col gap-3 rounded-none border border-line p-4"
       data-testid="order-card"
     >
       <div className="flex items-center justify-between border-b border-line pb-2.5">
@@ -46,7 +46,7 @@ const OrderCard = ({ order }: OrderCardProps) => {
           </span>
         </span>
         <span
-          className={clx("rounded-[3px] px-2.5 py-1 text-[11px] font-bold", toneClass[tone])}
+          className={clx("rounded-none px-2.5 py-1 text-[11px] font-bold", toneClass[tone])}
         >
           {getOrderStatusLabel(order)}
         </span>

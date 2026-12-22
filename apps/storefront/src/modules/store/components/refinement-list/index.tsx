@@ -159,8 +159,8 @@ const RefinementList = ({
                   aria-pressed={active}
                   className={
                     active
-                      ? "flex h-[30px] min-w-[36px] items-center justify-center rounded-[6px] bg-ink px-2 text-[11px] font-semibold text-white"
-                      : "flex h-[30px] min-w-[36px] items-center justify-center rounded-[6px] border border-line-strong px-2 text-[11px] font-semibold text-ink hover:border-ink transition-colors"
+                      ? "flex h-[30px] min-w-[36px] items-center justify-center rounded-none bg-ink px-2 text-[11px] font-semibold text-white"
+                      : "flex h-[30px] min-w-[36px] items-center justify-center rounded-none border border-line-strong px-2 text-[11px] font-semibold text-ink hover:border-ink transition-colors"
                   }
                 >
                   {size}

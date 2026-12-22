@@ -38,7 +38,7 @@ export default async function CollectionsIndexPage() {
         <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-accent">
           Puzzles
         </p>
-        <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-ink small:text-4xl">
+        <h1 className="mt-2 font-display text-3xl font-normal tracking-tight text-ink small:text-4xl">
           Bộ sưu tập
         </h1>
         <p className="mt-3 text-sm text-muted">
@@ -58,7 +58,7 @@ export default async function CollectionsIndexPage() {
               <LocalizedClientLink
                 key={collection.id}
                 href={`/collections/${collection.handle}`}
-                className="group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[14px] bg-ink p-6"
+                className="group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-none bg-ink p-6"
               >
                 {thumb && (
                   <Image
@@ -71,7 +71,7 @@ export default async function CollectionsIndexPage() {
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-transparent" />
                 <div className="relative">
-                  <h2 className="font-display text-2xl font-extrabold tracking-tight text-white">
+                  <h2 className="font-display text-2xl font-normal tracking-tight text-white">
                     {collection.title}
                   </h2>
                   {desc && (

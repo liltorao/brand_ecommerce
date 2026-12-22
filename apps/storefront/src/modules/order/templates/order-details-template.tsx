@@ -21,7 +21,7 @@ const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({
 }) => {
   return (
     <div
-      className="overflow-hidden rounded-[16px] border border-line bg-paper"
+      className="overflow-hidden rounded-none border border-line bg-paper"
       data-testid="order-details-container"
     >
       <div className="px-6 pt-3.5 text-xs text-muted small:px-10">

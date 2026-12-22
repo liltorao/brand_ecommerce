@@ -74,7 +74,7 @@ const ReviewForm = ({ productId, orderId: _orderId, itemId: _itemId }: ReviewFor
 
   if (submitted) {
     return (
-      <div className="flex flex-col items-center gap-2 rounded-[12px] bg-surface p-6 text-center">
+      <div className="flex flex-col items-center gap-2 rounded-none bg-surface p-6 text-center">
         <p className="text-sm font-semibold text-ink">Cảm ơn bạn đã đánh giá!</p>
         <p className="text-xs text-muted">
           Đánh giá của bạn đã được gửi và đang chờ duyệt. Nội dung sẽ hiển thị
@@ -102,7 +102,7 @@ const ReviewForm = ({ productId, orderId: _orderId, itemId: _itemId }: ReviewFor
               className="transition-transform hover:scale-110"
             >
               {value <= displayRating ? (
-                <StarSolid width={34} height={34} color="#b23a2e" />
+                <StarSolid width={34} height={34} color="#9c1c2b" />
               ) : (
                 <Star width={34} height={34} color="#e0dacd" />
               )}
@@ -125,11 +125,11 @@ const ReviewForm = ({ productId, orderId: _orderId, itemId: _itemId }: ReviewFor
               key={src}
               src={src}
               alt=""
-              className="h-[76px] w-[76px] rounded-[4px] object-cover"
+              className="h-[76px] w-[76px] rounded-none object-cover"
             />
           ))}
           {images.length < MAX_IMAGES && (
-            <label className="flex h-[76px] w-[76px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-[4px] border border-dashed border-line-strong text-[10px] text-muted">
+            <label className="flex h-[76px] w-[76px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-none border border-dashed border-line-strong text-[10px] text-muted">
               <span className="text-xl leading-none">＋</span>
               Ảnh
               <input
@@ -151,7 +151,7 @@ const ReviewForm = ({ productId, orderId: _orderId, itemId: _itemId }: ReviewFor
           onChange={(e) => setComment(e.target.value)}
           placeholder="Chia sẻ cảm nhận về chất liệu, form dáng, kích cỡ..."
           rows={4}
-          className="w-full rounded-[12px] border border-line-strong bg-paper-warm p-3.5 text-sm text-ink placeholder:text-faint focus:border-ink focus:outline-none"
+          className="w-full rounded-none border border-line-strong bg-paper-warm p-3.5 text-sm text-ink placeholder:text-faint focus:border-ink focus:outline-none"
         />
       </div>
 
@@ -161,7 +161,7 @@ const ReviewForm = ({ productId, orderId: _orderId, itemId: _itemId }: ReviewFor
           aria-checked={isAnonymous}
           onClick={() => setIsAnonymous((v) => !v)}
           className={clx(
-            "flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-[3px]",
+            "flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-none",
             isAnonymous ? "bg-ink" : "border border-line-strong"
           )}
         >

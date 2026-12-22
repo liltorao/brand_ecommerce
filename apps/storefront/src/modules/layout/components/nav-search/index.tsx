@@ -123,16 +123,16 @@ const NavSearch = () => {
   return (
     <div
       ref={containerRef}
-      className="relative hidden small:block w-[300px] large:w-[340px]"
+      className="relative hidden small:block w-[150px] medium:w-[190px] large:w-[220px]"
     >
-      {/* Soft pill: light surface at rest → paper + subtle neutral ring on focus
-          (no harsh red line — the input suppresses the global focus-visible ring
-          via focus-visible:shadow-none; the whole pill shows the focus state). */}
+      {/* Underlined field: no box, just a hairline that darkens on focus (the
+          input suppresses the global focus-visible ring via
+          focus-visible:shadow-none; the underline carries the focus state). */}
       <div
-        className={`flex items-center gap-2.5 h-10 px-4 rounded-full text-xs transition-all duration-200 ${
+        className={`flex h-8 flex-row-reverse items-center gap-2 border-b text-[12px] uppercase tracking-[0.1em] transition-colors duration-200 ${
           showDropdown
-            ? "bg-paper ring-1 ring-line-strong shadow-sm"
-            : "bg-surface hover:bg-[#ece8df] focus-within:bg-paper focus-within:ring-1 focus-within:ring-line-strong"
+            ? "border-ink"
+            : "border-line-strong hover:border-ink focus-within:border-ink"
         }`}
       >
         <button
@@ -154,12 +154,12 @@ const NavSearch = () => {
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={handleKeyDown}
-          placeholder="Tìm sản phẩm..."
+          placeholder="Tìm kiếm"
           autoComplete="off"
           role="combobox"
           aria-expanded={showDropdown}
           aria-controls="nav-search-suggestions"
-          className="flex-1 min-w-0 bg-transparent text-ink placeholder:text-muted outline-none focus:outline-none focus-visible:shadow-none [&::-webkit-search-cancel-button]:hidden"
+          className="flex-1 min-w-0 bg-transparent normal-case tracking-normal text-ink placeholder:uppercase placeholder:tracking-[0.1em] placeholder:text-muted outline-none focus:outline-none focus-visible:shadow-none [&::-webkit-search-cancel-button]:hidden"
           data-testid="nav-search-input"
         />
         {value && (
@@ -182,7 +182,7 @@ const NavSearch = () => {
         <div
           id="nav-search-suggestions"
           role="listbox"
-          className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 overflow-hidden rounded-[12px] border border-line bg-paper shadow-lg"
+          className="absolute right-0 top-[calc(100%+12px)] z-50 w-[340px] overflow-hidden border border-line bg-paper normal-case tracking-normal shadow-lg"
         >
           {loading && suggestions.length === 0 ? (
             <div className="px-4 py-6 text-center text-xs text-muted">
@@ -204,7 +204,7 @@ const NavSearch = () => {
                       i === activeIndex ? "bg-surface" : "hover:bg-surface"
                     }`}
                   >
-                    <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-[8px] bg-surface">
+                    <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-none bg-surface">
                       {s.thumbnail && (
                         <Image
                           src={s.thumbnail}

@@ -52,9 +52,9 @@ const StoreTemplate = async ({
         <Breadcrumb items={[{ label: "Trang chủ", href: "/" }, { label: "Tất cả sản phẩm" }]} />
       </div>
 
-      <div className="mb-6 flex h-[120px] flex-col items-start justify-center gap-1 rounded-[12px] bg-surface px-6">
+      <div className="mb-6 flex h-[120px] flex-col items-start justify-center gap-1 rounded-none bg-surface px-6">
         <h1
-          className="font-display text-2xl font-extrabold tracking-tight text-ink"
+          className="font-display text-2xl font-normal tracking-tight text-ink"
           data-testid="store-page-title"
         >
           Tất cả sản phẩm

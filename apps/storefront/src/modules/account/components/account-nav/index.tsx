@@ -51,7 +51,7 @@ const AccountNav = ({
           </LocalizedClientLink>
         ) : (
           <>
-            <div className="mb-4 flex items-center gap-3 rounded-[12px] bg-ink px-5 py-4 text-white">
+            <div className="mb-4 flex items-center gap-3 rounded-none bg-ink px-5 py-4 text-white">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 text-sm font-bold">
                 {getInitials(customer)}
               </div>
@@ -59,7 +59,7 @@ const AccountNav = ({
                 <span className="text-sm font-semibold">
                   {customer?.first_name} {customer?.last_name}
                 </span>
-                <span className="inline-flex w-fit items-center rounded-full bg-gradient-to-r from-[#c9a227] to-gold px-2.5 py-0.5 text-[10px] font-bold text-ink">
+                <span className="inline-flex w-fit items-center rounded-none bg-gradient-to-r from-[#c9a227] to-gold px-2.5 py-0.5 text-[10px] font-bold text-ink">
                   Thành viên Puzzles
                 </span>
               </div>
@@ -99,7 +99,7 @@ const AccountNav = ({
       </div>
 
       <div className="hidden small:block" data-testid="account-nav">
-        <div className="flex flex-col gap-1 overflow-hidden rounded-[16px] border border-line bg-paper">
+        <div className="flex flex-col gap-1 overflow-hidden rounded-none border border-line bg-paper">
           <div className="flex items-center gap-3 bg-ink px-5 py-5 text-white">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/15 text-sm font-bold">
               {getInitials(customer)}
@@ -108,7 +108,7 @@ const AccountNav = ({
               <span className="text-sm font-semibold leading-none">
                 {customer?.first_name} {customer?.last_name}
               </span>
-              <span className="inline-flex w-fit items-center rounded-full bg-gradient-to-r from-[#c9a227] to-gold px-2.5 py-0.5 text-[10px] font-bold text-ink">
+              <span className="inline-flex w-fit items-center rounded-none bg-gradient-to-r from-[#c9a227] to-gold px-2.5 py-0.5 text-[10px] font-bold text-ink">
                 Thành viên Puzzles
               </span>
             </div>
@@ -127,7 +127,7 @@ const AccountNav = ({
                 type="button"
                 onClick={handleLogout}
                 data-testid="logout-button"
-                className="flex w-full items-center gap-2.5 rounded-[8px] px-3 py-2.5 text-sm text-muted transition-colors hover:bg-surface hover:text-ink"
+                className="flex w-full items-center gap-2.5 rounded-none px-3 py-2.5 text-sm text-muted transition-colors hover:bg-surface hover:text-ink"
               >
                 <ArrowRightOnRectangle />
                 Đăng xuất
@@ -156,7 +156,7 @@ const AccountNavLink = ({ href, route, children, icon: Icon }: AccountNavLinkPro
     <LocalizedClientLink
       href={href}
       className={clx(
-        "flex items-center gap-2.5 rounded-[8px] px-3 py-2.5 text-sm transition-colors",
+        "flex items-center gap-2.5 rounded-none px-3 py-2.5 text-sm transition-colors",
         active
           ? "bg-ink text-white"
           : "text-muted hover:bg-surface hover:text-ink"

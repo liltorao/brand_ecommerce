@@ -7,7 +7,7 @@ export default async function PreviewPrice({ price }: { price: VariantPrice }) {
   }
 
   return (
-    <div className="flex items-center gap-x-2 text-sm">
+    <div className="flex items-center gap-x-2 text-[13px]">
       {price.price_type === "sale" && (
         <Text
           className="line-through text-ink-subtle"
@@ -17,8 +17,8 @@ export default async function PreviewPrice({ price }: { price: VariantPrice }) {
         </Text>
       )}
       <Text
-        className={clx("text-ink font-medium", {
-          "text-brand font-semibold": price.price_type === "sale",
+        className={clx("text-ink", {
+          "text-brand": price.price_type === "sale",
         })}
         data-testid="price"
       >

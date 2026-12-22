@@ -68,7 +68,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
         className="flex gap-x-3 py-3 items-center border-b border-line last:border-0"
         data-testid="product-row"
       >
-        <div className="w-12 h-[60px] relative flex-none rounded-[8px] overflow-hidden bg-surface">
+        <div className="w-12 h-[60px] relative flex-none rounded-none overflow-hidden bg-surface">
           {item.thumbnail && (
             <Image
               src={item.thumbnail}
@@ -94,12 +94,12 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
 
   return (
     <div
-      className="flex gap-3.5 p-3.5 bg-paper rounded-[14px] border border-line items-center"
+      className="flex gap-3.5 p-3.5 bg-paper rounded-none border border-line items-center"
       data-testid="product-row"
     >
       <LocalizedClientLink
         href={ROUTES.product(item.product_handle!)}
-        className="w-20 h-[100px] relative flex-none rounded-[10px] overflow-hidden bg-surface"
+        className="w-20 h-[100px] relative flex-none rounded-none overflow-hidden bg-surface"
       >
         {item.thumbnail ? (
           <Image
@@ -135,7 +135,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
       </div>
 
       {/* Quantity stepper */}
-      <div className="flex items-center justify-between gap-2 h-[34px] px-1 rounded-full border border-line-strong flex-none w-24">
+      <div className="flex items-center justify-between gap-2 h-[34px] px-1 border border-line-strong flex-none w-24">
         <button
           type="button"
           onClick={() => changeQuantity(item.quantity - 1)}

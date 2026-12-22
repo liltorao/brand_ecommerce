@@ -19,7 +19,7 @@ const PaymentDetails = ({ order }: PaymentDetailsProps) => {
   const label = paymentInfoMap[payment.provider_id]?.title ?? payment.provider_id
 
   return (
-    <div className="flex flex-col gap-2 rounded-[12px] border border-line p-4">
+    <div className="flex flex-col gap-2 rounded-none border border-line p-4">
       <span className="text-xs font-bold uppercase tracking-wide text-ink">
         Thanh toán
       </span>

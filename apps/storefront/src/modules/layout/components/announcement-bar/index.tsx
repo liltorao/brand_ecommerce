@@ -2,13 +2,23 @@
 
 import { useEffect, useState } from "react"
 
-// Dark utility strip (design_handoff wireframe screen 01) with a dismiss ✕.
-// The dismissal is remembered in localStorage so it stays closed across visits.
-// Rendered as its own client island so the Nav shell stays a server component.
+// Black utility strip above the header. Cycles through the store's standing
+// promises one at a time (a single centred line reads better than a crowded
+// row) and can be dismissed; the dismissal is remembered in localStorage so it
+// stays closed across visits. Rendered as its own client island so the Nav
+// shell stays a server component.
 const STORAGE_KEY = "puzzles-announcement-dismissed"
+const ROTATE_MS = 4500
+
+const MESSAGES = [
+  "Freeship cho đơn từ 500K",
+  "Đổi trả trong 30 ngày",
+  "Tích điểm thành viên",
+]
 
 const AnnouncementBar = () => {
   const [visible, setVisible] = useState(true)
+  const [index, setIndex] = useState(0)
 
   useEffect(() => {
     try {
@@ -17,6 +27,18 @@ const AnnouncementBar = () => {
       }
     } catch {}
   }, [])
+
+  // Rotation is skipped for reduced-motion users: the first message stays put.
+  useEffect(() => {
+    if (!visible) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+
+    const id = window.setInterval(
+      () => setIndex((i) => (i + 1) % MESSAGES.length),
+      ROTATE_MS
+    )
+    return () => window.clearInterval(id)
+  }, [visible])
 
   if (!visible) {
     return null
@@ -30,10 +52,14 @@ const AnnouncementBar = () => {
   }
 
   return (
-    <div className="relative bg-ink text-white text-[11px] tracking-[0.04em]">
-      <div className="content-container flex items-center justify-center gap-2 py-1.5 px-8 text-center">
-        FREESHIP đơn từ 500K · Tích điểm thành viên · Đổi trả trong 30 ngày
-      </div>
+    <div className="relative bg-ink text-white">
+      <p
+        key={index}
+        aria-live="off"
+        className="animate-fade-in-top px-10 py-2 text-center text-[12px] uppercase tracking-[0.12em]"
+      >
+        {MESSAGES[index]}
+      </p>
       <button
         type="button"
         onClick={dismiss}

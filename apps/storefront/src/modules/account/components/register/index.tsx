@@ -17,7 +17,7 @@ const Register = ({ setCurrentView }: Props) => {
   return (
     <div className="flex w-full flex-col gap-5" data-testid="register-page">
       {message?.state === "verification_required" && (
-        <div className="rounded-[12px] bg-surface p-4 text-center text-sm text-ink">
+        <div className="rounded-none bg-surface p-4 text-center text-sm text-ink">
           Chúng tôi đã gửi liên kết xác thực đến{" "}
           <strong>{message.email}</strong>. Vui lòng kiểm tra hộp thư rồi
           đăng nhập.

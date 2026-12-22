@@ -9,7 +9,7 @@ type SizeGuideProps = {
   product: HttpTypes.StoreProduct
 }
 
-// "Bảng size" trigger + modal (design_handoff wireframe screen 03): a
+// "Bảng size" trigger + modal: a
 // measurement table plus a short how-to-measure guide. Static reference data
 // per garment type — see ./data.ts for the source + accuracy caveat.
 const SizeGuide = ({ product }: SizeGuideProps) => {
@@ -21,9 +21,9 @@ const SizeGuide = ({ product }: SizeGuideProps) => {
       <button
         type="button"
         onClick={open}
-        className="text-xs font-semibold text-accent hover:opacity-70 transition-opacity underline underline-offset-2"
+        className="text-[11px] uppercase tracking-[0.12em] text-ink hover:opacity-60 transition-opacity underline underline-offset-4"
       >
-        Hướng dẫn chọn size
+        Bảng size
       </button>
 
       <Modal isOpen={state} close={close} size="medium" data-testid="size-guide-modal">

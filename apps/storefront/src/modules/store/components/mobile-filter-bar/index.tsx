@@ -86,7 +86,7 @@ const MobileFilterBar = (props: MobileFilterBarProps) => {
             key={chip.key}
             type="button"
             onClick={chip.remove}
-            className="flex shrink-0 items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[11px] font-semibold text-white"
+            className="flex shrink-0 items-center gap-1.5 rounded-none bg-ink px-3 py-1.5 text-[11px] font-semibold text-white"
           >
             {chip.label} <span aria-hidden>✕</span>
           </button>
@@ -95,7 +95,7 @@ const MobileFilterBar = (props: MobileFilterBarProps) => {
           <button
             type="button"
             onClick={() => setParams({ minPrice: undefined, maxPrice: undefined })}
-            className="flex shrink-0 items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[11px] font-semibold text-white"
+            className="flex shrink-0 items-center gap-1.5 rounded-none bg-ink px-3 py-1.5 text-[11px] font-semibold text-white"
           >
             Giá <span aria-hidden>✕</span>
           </button>
@@ -128,7 +128,7 @@ const MobileFilterBar = (props: MobileFilterBarProps) => {
             >
               <Dialog.Panel className="max-h-[85vh] overflow-y-auto rounded-t-2xl bg-paper px-5 pb-[calc(env(safe-area-inset-bottom)+16px)]">
                 <div className="sticky top-0 -mx-5 flex items-center justify-between border-b border-line bg-paper px-5 py-3.5">
-                  <Dialog.Title className="font-display text-base font-bold text-ink">
+                  <Dialog.Title className="font-display text-base font-normal text-ink">
                     Bộ lọc &amp; Sắp xếp
                   </Dialog.Title>
                   <button

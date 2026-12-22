@@ -30,7 +30,7 @@ export default function SearchInput({ defaultValue }: { defaultValue?: string })
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex h-[46px] items-center gap-2.5 rounded-[12px] border border-ink bg-paper px-4 text-sm"
+      className="flex h-[46px] items-center gap-2.5 rounded-none border border-ink bg-paper px-4 text-sm"
     >
       <span className="text-muted" aria-hidden>
         ⌕

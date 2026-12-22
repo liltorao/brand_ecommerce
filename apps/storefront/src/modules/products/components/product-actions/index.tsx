@@ -4,6 +4,7 @@ import { addToCart } from "@lib/data/cart"
 import { useIntersection } from "@lib/hooks/use-in-view"
 import { flyToTarget } from "@lib/util/fly-to-target"
 import { getProductPrice } from "@lib/util/get-product-price"
+import { isSizeOption } from "@lib/util/product-options"
 import { HttpTypes } from "@medusajs/types"
 import { clx } from "@modules/common/components/ui"
 import SizeGuide from "@modules/products/components/size-guide"
@@ -40,12 +41,11 @@ const isVariantInStock = (variant: HttpTypes.StoreProductVariant): boolean => {
   return (variant.inventory_quantity ?? 0) > 0
 }
 
-// Price block — intentionally not reusing `../product-price` (out of this
-// phase's file ownership); the Puzzles PDP wants a larger accent price +
-// strike + sale tag than that shared preview-card component renders.
+// Price block: quiet sans price directly under the title; a sale shows the
+// accent price, the struck original and the discount badge.
 const PriceBlock = ({ price }: { price: VariantPrice | null }) => {
   if (!price) {
-    return <div className="h-9 w-40 rounded bg-surface animate-pulse" />
+    return <div className="h-6 w-32 bg-surface animate-pulse" />
   }
 
   const isSale = price.price_type === "sale"
@@ -54,7 +54,7 @@ const PriceBlock = ({ price }: { price: VariantPrice | null }) => {
     <div className="flex items-baseline gap-3 flex-wrap">
       <span
         className={clx(
-          "font-display text-[26px] font-extrabold tracking-tight",
+          "text-base tracking-[0.02em]",
           isSale ? "text-accent" : "text-ink"
         )}
         data-testid="product-price"
@@ -250,6 +250,11 @@ export default function ProductActions({
     : price.cheapestPrice
 
   const isMultiVariant = (product.variants?.length ?? 0) > 1
+  // The size-guide link sits in the size row; products without a visible
+  // size option still get it on a line of its own.
+  const hasSizeOption =
+    isMultiVariant &&
+    (product.options ?? []).some((o) => isSizeOption(o.title ?? ""))
 
   return (
     <>
@@ -267,18 +272,41 @@ export default function ProductActions({
                 title={option.title ?? ""}
                 disabled={!!disabled || isAdding || isBuyingNow}
                 isValueDisabled={(value) => isValueDisabled(option.id, value)}
+                aside={
+                  isSizeOption(option.title ?? "") ? (
+                    <SizeGuide product={product} />
+                  ) : undefined
+                }
                 data-testid="product-options"
               />
             ))}
           </div>
         )}
 
-        <div>
-          <SizeGuide product={product} />
-        </div>
+        {!hasSizeOption && (
+          <div>
+            <SizeGuide product={product} />
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={(e) => handleAddToCart(e.currentTarget)}
+          disabled={!canPurchase || isAdding || isBuyingNow}
+          className="btn-primary w-full disabled:opacity-40 disabled:pointer-events-none"
+          data-testid="add-product-button"
+        >
+          {isAdding
+            ? "Đang thêm…"
+            : !selectedVariant
+            ? "Chọn phân loại"
+            : !inStock
+            ? "Hết hàng"
+            : "Thêm vào giỏ"}
+        </button>
 
         <div className="flex items-center gap-3">
-          <div className="flex items-center justify-between h-[52px] w-[120px] shrink-0 rounded-[12px] border border-line-strong px-3">
+          <div className="flex items-center justify-between h-[52px] w-[120px] shrink-0 border border-line-strong px-3">
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -289,7 +317,7 @@ export default function ProductActions({
               −
             </button>
             <span
-              className="text-sm font-semibold text-ink"
+              className="text-sm text-ink"
               data-testid="quantity"
             >
               {quantity}
@@ -307,30 +335,14 @@ export default function ProductActions({
 
           <button
             type="button"
-            onClick={(e) => handleAddToCart(e.currentTarget)}
+            onClick={handleBuyNow}
             disabled={!canPurchase || isAdding || isBuyingNow}
-            className="btn-primary flex-1 disabled:opacity-40 disabled:pointer-events-none"
-            data-testid="add-product-button"
+            className="btn-outline flex-1 !px-4 disabled:opacity-40 disabled:pointer-events-none"
+            data-testid="buy-now-button"
           >
-            {isAdding
-              ? "Đang thêm…"
-              : !selectedVariant
-              ? "Chọn phân loại"
-              : !inStock
-              ? "Hết hàng"
-              : "Thêm vào giỏ"}
+            {isBuyingNow ? "Đang xử lý…" : "Mua ngay"}
           </button>
         </div>
-
-        <button
-          type="button"
-          onClick={handleBuyNow}
-          disabled={!canPurchase || isAdding || isBuyingNow}
-          className="inline-flex items-center justify-center w-full h-[52px] rounded-[12px] bg-accent text-white text-sm font-semibold tracking-wide hover:bg-accent-600 active:scale-[0.98] transition-all duration-200 disabled:opacity-40 disabled:pointer-events-none"
-          data-testid="buy-now-button"
-        >
-          {isBuyingNow ? "Đang xử lý…" : "Mua ngay"}
-        </button>
 
         {actionError && (
           <p className="text-xs text-accent" role="alert">
@@ -338,14 +350,9 @@ export default function ProductActions({
           </p>
         )}
 
-        <div className="flex flex-col gap-2 border-t border-line pt-4 text-xs text-muted">
-          <span className="flex items-center gap-2">
-            🚚 Freeship đơn từ 500K
-          </span>
-          <span className="flex items-center gap-2">
-            ↩ Đổi trả trong 30 ngày
-          </span>
-        </div>
+        <p className="text-[11px] uppercase tracking-[0.1em] text-muted">
+          Freeship đơn từ 500K · Đổi trả trong 30 ngày
+        </p>
 
         <MobileActions
           product={product}

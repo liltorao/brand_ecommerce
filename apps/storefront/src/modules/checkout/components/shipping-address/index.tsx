@@ -9,7 +9,7 @@ import {
 import AddressSelect from "../address-select"
 
 const inputClass =
-  "h-[42px] w-full rounded-[11px] border border-line-strong bg-paper-warm px-3.5 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-ink transition-colors"
+  "h-[42px] w-full rounded-none border border-line-strong bg-paper-warm px-3.5 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-ink transition-colors"
 
 const Field = ({
   label,
@@ -146,7 +146,7 @@ const ShippingAddress = ({
   return (
     <div className="flex flex-col gap-3">
       {customer && (addressesInRegion?.length || 0) > 0 && (
-        <div className="mb-1 flex flex-col gap-y-3 bg-surface rounded-[11px] p-4">
+        <div className="mb-1 flex flex-col gap-y-3 bg-surface rounded-none p-4">
           <p className="text-xs text-muted">
             Chào {customer.first_name}, dùng địa chỉ đã lưu?
           </p>

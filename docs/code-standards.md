@@ -12,9 +12,11 @@ Deep-detail companion to the root [`CLAUDE.md`](../CLAUDE.md). `CLAUDE.md` holds
 5. [Formatting & linting](#5-formatting--linting)
 6. [Naming & file organization](#6-naming--file-organization)
 7. [Testing](#7-testing)
-8. [SEO & performance checklist](#8-seo--performance-checklist)
+8. [SEO & performance](#8-seo--performance)
 9. [Security checklist](#9-security-checklist)
 10. [Commits & PRs](#10-commits--prs)
+11. [Conversion & merchandising](#11-conversion--merchandising)
+12. [Pre-launch checklist](#12-pre-launch-checklist)
 
 ---
 
@@ -253,6 +255,16 @@ export const listWishlist = async () =>
   sdk.client.fetch<{ items: WishlistItem[] }>("/store/customers/me/wishlist", { method: "GET" })
 ```
 
+**Every read states its cache policy** — never rely on the framework default, which has changed between Next versions. Pick one per data function and say why in a comment:
+
+| Data | Policy | Why |
+|------|--------|-----|
+| Catalog an operator edits (products, categories, collections, banners) | `next: { revalidate: 60, tags }` | Edits reach the storefront within ~1 min. Indefinite `cache: "force-cache"` hid admin changes until a rebuild — do not reintroduce it. |
+| Per-customer data (cart, customer, orders, wishlist) | tagged + `revalidateTag` after the mutation | Must never be shared between shoppers or go stale after an action. |
+| Stock / price at the moment of purchase | read fresh in the cart/checkout step | A cached "in stock" that fails at checkout costs the sale. |
+
+Fetch independent data in parallel (`Promise.all`), not in a waterfall of `await`s.
+
 ### 3.3 Mutations via React Query
 
 ```ts
@@ -292,16 +304,17 @@ new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" }).format(am
 
 ### 3.8 Design tokens — Puzzles design system (AUTHORITATIVE)
 
-Source of truth: `design_handoff_routine_ecommerce/` (`README.md` tokens; `Routine Mobile Hi-fi.dc.html` for exact values). Palette + fonts centralized in `apps/storefront/tailwind.config.js` + `app/layout.tsx`. **Use these tokens — do not reintroduce ad-hoc `slate-*` / `blue-*` or old taupe/red:**
+Source of truth: `apps/storefront/tailwind.config.js` (palette, radius, fonts) + `src/styles/globals.css` (primitives) + `app/layout.tsx` (font loading). The look is an editorial one: bone background, near-black type, square corners, uppercase tracked labels, serif display headings, black footer. The earlier `design_handoff_routine_ecommerce/` handoff described the previous warm/rounded look and is no longer the style reference (it is not in the repo). **Use these tokens — do not reintroduce ad-hoc `slate-*` / `blue-*`:**
 
-- `ink` (`#141414`) — primary text, **primary CTA (black)**, dark header, active tab.
-- `paper` (`#fff`), `paper-warm` (`#faf8f4`, cart/checkout/account bg), `surface` (`#f2efe9`, chips/inputs/placeholders).
-- `line` (`#eee7db`) — hairlines/borders. `muted` (`#8a8578`) — secondary text. `faint` (`#b3ac9f`) — placeholder/empty stars/chevrons.
-- `accent` (`#b23a2e`) — sale tag, sale price, emphasis CTA, stars, progress. **Tweakable.**
-- **Fonts:** `font-display` = Bricolage Grotesque (headings, PUZZLES logo, weights 700/800, negative tracking); `font-sans` = Archivo (body/UI). Loaded via `next/font` in `app/layout.tsx`.
-- Shape: product card radius `10px`, CTA height 52–54px, product image `aspect-[3/4]`, screen padding 20–22px.
-- Reusable primitives in `globals.css`: `.btn-primary` (ink/black), `.btn-outline`, `.badge-sale` (accent).
-- Rebuild rule: **layout ← wireframe web, style ← hi-fi**. Use real Medusa data + region price helper — never hardcode `"349.000đ"`.
+- `ink` (`#111111`) — primary text, **primary CTA (black)**, footer, announcement bar.
+- `paper` (`#f5f5f3`, page background), `paper-warm` (`#ebebe8`, cart/checkout/account bg), `surface` / `paper-deep` (`#e3e3df`, chips/inputs/image placeholders/editorial panels).
+- `line` (`#d6d6d1`) — hairlines/borders; `line-strong` (`#b9b9b3`) — input borders. `muted` (`#66665f`) — secondary text. `faint` (`#a3a39c`) — placeholder/empty stars/chevrons.
+- `accent` (`#9c1c2b`, alias `brand`) — sale badge, sale price, the "Ưu đãi" nav entry, stars. One accent only.
+- **Fonts:** `font-display` = Playfair Display (headings, PUZZLES wordmark — always `font-normal`, usually uppercase; never bold); `font-sans` = Inter (body/UI). Both loaded with the `vietnamese` subset via `next/font` in `app/layout.tsx` — any replacement face must ship Vietnamese diacritics.
+- **Shape: square corners everywhere.** The whole radius scale resolves to `0` in `tailwind.config.js` (`rounded`, `rounded-md`, `rounded-lg`, the Medusa UI preset names…); only `rounded-full` / `rounded-circle` stay round, for genuinely circular things (dots, avatars, radio marks). Do not add `rounded-[Npx]`.
+- Product image `aspect-[2/3]`, CTA height 52px, uppercase UI text at 12–13px with `tracking-[0.1em]`–`[0.14em]`.
+- Reusable primitives in `globals.css`: `.btn-primary` (ink), `.btn-outline`, `.btn-underline` (underlined text CTA for image banners), `.section-label` (centred, widely tracked section heading), `.badge-sale` (accent), `.badge-new` (ink).
+- Use real Medusa data + region price helper — never hardcode `"349.000đ"`.
 
 ### 3.7 Storefront checklist
 
@@ -334,6 +347,7 @@ Source of truth: `design_handoff_routine_ecommerce/` (`README.md` tokens; `Routi
 | `apps/backend` | **Yes** (matches existing `src/api/**`) | — | `medusa lint` (`@medusajs/eslint-plugin`) |
 
 - Run the app's `lint` before finishing a change; fix, don't disable, warnings.
+- **Current state of the gates (storefront):** `next lint` crashes with a tooling error, and `next.config.js` sets `eslint.ignoreDuringBuilds` and `typescript.ignoreBuildErrors`, so a build passes with type errors in it. Until those are fixed, **`npx tsc --noEmit -p .` in `apps/storefront` is the gate** — run it before calling work done. Do not add new code that only "works" because the build ignores errors.
 - 2-space indent, double quotes (matches existing code). Let Prettier decide wrapping in the storefront.
 - Don't add `eslint-disable` without a one-line reason comment.
 
@@ -362,15 +376,64 @@ Source of truth: `design_handoff_routine_ecommerce/` (`README.md` tokens; `Routi
 
 ---
 
-## 8. SEO & performance checklist
+## 8. SEO & performance
 
-Fashion storefront cares about discovery and Core Web Vitals (see plan Phase 6).
+Speed is a sales feature here: most Vietnamese e-commerce revenue comes from phones, so judge every change on a mid-range Android over mobile data, not on a desktop.
 
-- Every indexable page exports `generateMetadata` (title, description, `openGraph`, `alternates.canonical`, `alternates.languages` for hreflang).
-- JSON-LD via a reusable component: `Product` + `Offer` (price VND, availability from real stock) + `BreadcrumbList` on PDP; `Organization`/`WebSite` in layout. Validate with Google Rich Results Test.
-- Images: `next/image` with correct `sizes`, `priority` for the LCP image, fixed aspect-ratio to avoid CLS.
-- Use ISR (`revalidate`) for product/category pages; keep `next-sitemap` (`siteUrl`, product/category paths, robots) current.
-- Target (mobile Lighthouse): SEO ≥ 95, Performance ≥ 85, CLS ~0.
+### 8.1 Targets
+
+Core Web Vitals "good" thresholds, measured at the 75th percentile of real visits (web.dev):
+
+| Metric | Good | Poor |
+|--------|------|------|
+| LCP (largest element painted) | ≤ 2.5 s | > 4.0 s |
+| INP (response to a tap) | ≤ 200 ms | > 500 ms |
+| CLS (layout shift) | ≤ 0.1 | > 0.25 |
+
+Lab floor on mobile Lighthouse: Performance ≥ 85, SEO ≥ 95. **These are targets, not measurements — no production build of this storefront has been profiled yet.** Measure only on `next build && next start` in an incognito window; the dev server compiles on demand and caches differently, so its numbers mean nothing.
+
+### 8.2 Images (the biggest lever on a photo-led store)
+
+- `next/image` always, with a real `sizes` that matches the rendered width. A wrong `sizes` silently ships a 1200px file into a 180px card.
+- **Exactly one `priority` image per viewport** — the LCP element (hero slide 1, the first PDP photo). Everything below the fold stays lazy. Never lazy-load the LCP image.
+- A component that renders a desktop and a mobile variant of the same photo must not mark both `priority`: each emits its own `<link rel="preload">`, and the hidden one is downloaded anyway. Prefer one set of elements whose layout is switched by CSS (as `products/components/image-gallery` does) over two copies.
+- Carousel slides after the first are not `priority`.
+- Fixed aspect-ratio box (`aspect-[2/3]`, etc.) around every image so nothing shifts when it loads.
+- Source photos: portrait 1200×1800 for products, ≤ 2400px wide for banners, JPEG ~q80, under ~500 KB. The optimizer makes AVIF/WebP variants; it cannot fix an 8 MB upload.
+- A replaced photo gets a **new filename** — optimized variants are cached by URL for 7 days.
+
+### 8.3 JavaScript and interaction
+
+- Server Component by default. Put `"use client"` on the smallest leaf that needs state or events (the `quick-add` island, not the whole product card).
+- Heavy, rarely-opened UI (lightbox, size-guide modal, filter drawer) is a candidate for `next/dynamic` — load it on first open, not on page load.
+- Import one function, not the library: `import isEqual from "lodash/isEqual"`, never `from "lodash"`.
+- Third-party scripts (analytics, chat, pixels) go through `next/script` with `strategy="afterInteractive"` or `lazyOnload`. Each one is a cost to INP; add them deliberately.
+- In an event handler, update what the shopper sees first, then do the slow work (`flyToTarget` fires before `addToCart` resolves for exactly this reason).
+- Keep long lists paginated; do not render hundreds of cards into one page.
+- Before adding a dependency, check its size; run `@next/bundle-analyzer` when a route feels heavy.
+
+### 8.4 Rendering and streaming
+
+- `cookies()` / `searchParams` make a route dynamic. Wrap the part that needs them in `<Suspense>` with a skeleton so the rest streams immediately (pattern: `ProductActionsWrapper` on the PDP).
+- Skeletons reserve the final size (`modules/skeletons`) — a skeleton that collapses is a layout shift.
+- Missing today, add before launch: route-level `error.tsx` / `global-error.tsx` (a failed fetch should not show a blank page) and field measurement of Web Vitals (`useReportWebVitals`).
+
+### 8.5 SEO
+
+- Every indexable page exports `generateMetadata`: title, description, `openGraph`, `alternates.canonical`. The store is single-language, so no hreflang.
+- JSON-LD through `modules/common/components/json-ld` + `lib/util/structured-data.ts`: `Product` + `Offer` (VND price, availability from real stock) + `AggregateRating` + `BreadcrumbList` on PDP; `Organization` / `WebSite` on home. Image URLs must be absolute. Validate with Google's Rich Results Test.
+- `app/sitemap.ts` and `app/robots.ts` are the sitemap/robots source; a new indexable route type is added there. Filtered listing URLs (`?minPrice=…`, `?color=…`) stay canonical to the unfiltered page.
+- One `<h1>` per page; product and category names are real text, not text baked into images.
+- A structured-data rating must come from real customer reviews (see §12).
+
+### 8.6 Performance checklist
+
+- [ ] One `priority` image per viewport; correct `sizes` everywhere
+- [ ] No new `"use client"` higher than it needs to be
+- [ ] Every new `lib/data` read states its cache policy
+- [ ] No layout shift from images, fonts, banners or skeletons
+- [ ] New third-party script justified and loaded via `next/script`
+- [ ] Checked at 390px on a production build
 
 ---
 
@@ -393,4 +456,82 @@ Fashion storefront cares about discovery and Core Web Vitals (see plan Phase 6).
 
 ---
 
-_Last updated: 2026-07-02. Keep in sync with `CLAUDE.md`._
+## 11. Conversion & merchandising
+
+Rules for anything a shopper sees between landing and paying. The reference numbers are Baymard Institute's survey of why shoppers abandon a checkout (US shoppers; treat as direction, not as Vietnamese data): extra costs too high 40%, delivery too slow 20%, didn't trust the site with payment details 19%, forced account creation 18%, checkout too long or complicated 17%, site errors 17%, unsatisfactory returns policy 13%, couldn't see the total cost up front 12%.
+
+### 11.1 Honest promises
+
+- **No promise without a mechanism.** Free-shipping thresholds, discounts, loyalty points, return windows and delivery times may appear in the UI only when the backend actually applies them (a shipping rule, a promotion, a module) or the business has confirmed the policy in writing. A promise the checkout does not honour is the "extra costs" abandonment reason, self-inflicted.
+- **One source per number.** A threshold or percentage lives in one constant (or comes from the backend) and every surface reads it. The free-shipping threshold is currently duplicated as text in a dozen components — consolidate it when it is next touched.
+- No fake urgency: no invented countdowns, stock counters or "X people are viewing this". Low-stock messages come from real `inventory_quantity`.
+- Sale badges and struck-through prices come from the price list (`calculated_price` vs `original_price`), never hardcoded.
+
+### 11.2 Cost and delivery clarity
+
+- Show the shipping cost (or the real free-shipping rule) on the product page and in the cart, before checkout begins.
+- The cart and every checkout step show the full total: subtotal, shipping, discount, final amount in VND.
+- State the delivery estimate and the return policy where the buy decision is made (PDP panel, cart), not only in the footer.
+
+### 11.3 Checkout
+
+- **Guest checkout stays available.** Never force an account before payment; offer one after the order.
+- **COD first.** It is the default and best-understood method here; other methods shown as "coming soon" must not look selectable.
+- Ask only for what fulfilment needs. Address is province → ward (§ VN address in `CLAUDE.md`); the phone field is validated and uses `inputMode="tel"`; never add optional fields "for later".
+- Validate inline, keep what the shopper typed after an error, and say how to fix it in Vietnamese.
+- No surprises at the last step: nothing may be added to the total that was not visible in the cart.
+
+### 11.4 Product discovery and the product page
+
+- Product photos are the product. 3+ portrait photos per product, the first on a clean background, and photos must show the actual item and colour.
+- Price, available sizes and the add-to-cart control are visible without scrolling on a phone. The mobile sticky buy bar stays.
+- Sold-out sizes are shown but disabled, never hidden — hiding them reads as "this store doesn't carry my size".
+- Size guide is one tap from the size selector.
+- Reviews and rating are shown where they exist and say nothing where they don't (no "5★" placeholders).
+- Quick-add on cards, the fly-to-cart animation and the persistent cart icon keep shoppers browsing after adding — do not replace them with a redirect to the cart.
+- Empty states sell: an empty cart, search with no results and a 404 all offer products or categories to continue with.
+- Categories and collections with no products are hidden from navigation.
+
+### 11.5 Mobile first
+
+- Design and test at 390px before desktop. Tap targets are at least 44×44px; nothing important depends on hover (quick-add has its "+" toggle for this reason).
+- The bottom nav and sticky bars must never cover a primary button or the last form field (`.*-safe` utilities).
+- Keep text inputs at 16px or larger so iOS does not zoom the page on focus.
+
+### 11.6 Measurement
+
+There is **no analytics in the storefront today**, so no conversion claim about this store can be checked. When it is added:
+
+- Use GA4's ecommerce event names, in funnel order: `view_item_list`, `select_item`, `view_item`, `add_to_cart`, `add_to_wishlist`, `view_cart`, `remove_from_cart`, `begin_checkout`, `add_shipping_info`, `add_payment_info`, `purchase` (plus `view_promotion` / `select_promotion` for banners).
+- Send `currency: "VND"` with every `value`; each item carries `item_id` and `item_name`; `purchase` carries the order's `transaction_id`. Prices are sent as-is (never ×100 or ÷100).
+- Fire `purchase` once per order (guard against the confirmation page being reloaded).
+- One tracking helper in `lib/`, called from the existing add-to-cart / checkout code paths — no `gtag()` calls scattered through components.
+- A change made "to lift conversion" names the metric it expects to move, and is checked against it afterwards.
+
+### 11.7 Conversion checklist
+
+- [ ] Every promise on the page is backed by a mechanism or a confirmed policy
+- [ ] Total cost visible before checkout; no new cost at the last step
+- [ ] Guest checkout and COD still work end to end
+- [ ] Buy controls reachable without scrolling at 390px
+- [ ] Empty and error states offer a next step
+
+---
+
+## 12. Pre-launch checklist
+
+The demo data and placeholders below are fine for development and must not reach real customers.
+
+- [ ] **Unbacked promises** (as of 2026-12-22): "Freeship đơn từ 500K" — shipping options are flat 30.000₫ / 25.000₫ and no promotion exists; "Tích điểm thành viên" — no loyalty module; "giảm 10% cho đơn hàng đầu tiên" (newsletter) — no promotion exists; "Đổi trả 30 ngày miễn phí" — business policy to confirm. Build the mechanism or remove the claim.
+- [ ] **Seeded reviews** — `seed-fashion-vn.ts` creates approved reviews that feed the on-page rating and the `AggregateRating` structured data. Delete them before launch; publishing invented reviews misleads shoppers and breaches search-engine review guidelines.
+- [ ] **Placeholder photography** — product and home photos are Unsplash stand-ins, not the actual products (`public/products/CREDITS.txt`, `public/hero/CREDITS.txt`).
+- [ ] **Demo categories** — the empty English categories (Shirts, Sweatshirts, Pants, Merch) still show in the listing sidebar.
+- [ ] **Quality gates** — fix `next lint`, then remove `ignoreDuringBuilds` / `ignoreBuildErrors` from `next.config.js`.
+- [ ] **Production build** — run `next build && next start`, place a full COD order, and record real Lighthouse and Web Vitals numbers against §8.1.
+- [ ] **Resilience** — add `error.tsx` / `global-error.tsx`; set `NEXT_PUBLIC_BASE_URL` and `MEDUSA_BACKEND_URL` for the real domains.
+- [ ] **Analytics** — wired per §11.6, with the consent handling the business decides on.
+- [ ] **Payments** — only methods that work are selectable.
+
+---
+
+_Last updated: 2026-12-22. Keep in sync with `CLAUDE.md`._

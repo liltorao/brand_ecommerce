@@ -72,8 +72,8 @@ export default async function CollectionTemplate({
         />
       </div>
 
-      <div className="mb-6 flex h-[120px] flex-col items-start justify-center gap-1 rounded-[12px] bg-surface px-6">
-        <h1 className="font-display text-2xl font-extrabold tracking-tight text-ink">
+      <div className="mb-6 flex h-[120px] flex-col items-start justify-center gap-1 rounded-none bg-surface px-6">
+        <h1 className="font-display text-2xl font-normal tracking-tight text-ink">
           {collection.title}
         </h1>
       </div>

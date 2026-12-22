@@ -6,9 +6,8 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import ProductPreview from "@modules/products/components/product-preview"
 import FilterTabs from "./filter-tabs"
 
-// "SẢN PHẨM MỚI" section (design_handoff screen 01): centered heading with
-// rule lines, filter tabs (Tất cả/Áo/Quần/Sơ mi), 4-col product grid, "Xem tất
-// cả" outline CTA. Tabs need client interactivity but ProductPreview is an
+// "Sản phẩm mới" section: centred section label, filter tabs (Tất cả/Áo/
+// Quần/Sơ mi), 4-col product grid, "Xem tất cả" outline CTA. Tabs need client interactivity but ProductPreview is an
 // async server component, so each tab's grid is rendered here on the server
 // and handed to the client FilterTabs as pre-rendered content (RSC
 // composition) instead of re-fetching/re-rendering on the client.
@@ -50,7 +49,7 @@ const NewArrivals = async ({ region }: { region: HttpTypes.StoreRegion }) => {
       limit: 24,
       order: "-created_at",
       fields:
-        "*images,*variants.calculated_price,+variants.inventory_quantity,+metadata,+tags,*categories,+created_at",
+        "*images,*variants.calculated_price,+variants.inventory_quantity,+variants.options.value,+variants.options.option.title,+metadata,+tags,*categories,+created_at",
     },
   })
 
@@ -71,7 +70,7 @@ const NewArrivals = async ({ region }: { region: HttpTypes.StoreRegion }) => {
       key: tab.key,
       label: tab.label,
       content: (
-        <ul className="grid grid-cols-2 small:grid-cols-3 large:grid-cols-4 gap-x-4 gap-y-8">
+        <ul className="grid grid-cols-2 small:grid-cols-3 large:grid-cols-4 gap-x-2 gap-y-8 small:gap-x-3 small:gap-y-10">
           {items.map((product) => (
             <li key={product.id}>
               <ProductPreview product={product} region={region} isFeatured />
@@ -83,18 +82,12 @@ const NewArrivals = async ({ region }: { region: HttpTypes.StoreRegion }) => {
   })
 
   return (
-    <section className="content-container py-10 small:py-16">
-      <div className="flex items-center justify-center gap-3 mb-2">
-        <span className="h-px w-10 bg-line" />
-        <h2 className="text-base font-bold uppercase tracking-[0.15em] text-ink">
-          Sản phẩm mới
-        </h2>
-        <span className="h-px w-10 bg-line" />
-      </div>
+    <section className="px-2 py-10 small:px-3 small:py-16">
+      <h2 className="section-label mb-5">Sản phẩm mới</h2>
 
       <FilterTabs panels={panels} />
 
-      <div className="flex justify-center mt-8">
+      <div className="flex justify-center mt-10">
         <LocalizedClientLink href={ROUTES.store} className="btn-outline">
           Xem tất cả
         </LocalizedClientLink>

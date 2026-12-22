@@ -55,7 +55,7 @@ const RadioRow = ({
 }) => (
   <div
     className={
-      "flex items-center gap-3 h-[52px] px-3.5 rounded-[12px] border cursor-pointer transition-colors " +
+      "flex items-center gap-3 h-[52px] px-3.5 rounded-none border cursor-pointer transition-colors " +
       (checked ? "border-ink" : "border-line-strong") +
       (disabled ? " opacity-40 cursor-not-allowed" : "")
     }

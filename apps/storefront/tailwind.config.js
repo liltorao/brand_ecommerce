@@ -10,6 +10,25 @@ module.exports = {
     "./src/modules/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
+    // Square corners are part of the visual language: every radius utility
+    // (Tailwind defaults + the Medusa UI preset names) resolves to 0, and only
+    // `full`/`circle` stay round for genuinely circular things (dots, avatars).
+    borderRadius: {
+      none: "0px",
+      sm: "0px",
+      DEFAULT: "0px",
+      md: "0px",
+      lg: "0px",
+      xl: "0px",
+      "2xl": "0px",
+      "3xl": "0px",
+      soft: "0px",
+      base: "0px",
+      rounded: "0px",
+      large: "0px",
+      full: "9999px",
+      circle: "9999px",
+    },
     extend: {
       transitionProperty: {
         width: "width margin",
@@ -33,55 +52,48 @@ module.exports = {
           80: "#1F2937",
           90: "#111827",
         },
-        // ink=near-black text/CTA, paper=white, accent=#b23a2e. `brand` kept as an
-        // alias of accent for back-compat with earlier components. Use these
-        // instead of ad-hoc slate-*/blue-* (see CLAUDE.md + docs/code-standards §3.8).
+        // Editorial palette: bone paper, near-black ink, one wine accent.
+        // `brand` stays an alias of accent for back-compat with earlier
+        // components. Use these tokens instead of ad-hoc slate-*/blue-*
+        // (see CLAUDE.md + docs/code-standards §3.8).
         paper: {
-          DEFAULT: "#ffffff", // main background
-          warm: "#faf8f4", // secondary bg (cart/checkout/account)
-          deep: "#f2efe9", // alias of surface (deeper panel)
+          DEFAULT: "#f5f5f3", // main background (bone)
+          warm: "#ebebe8", // secondary bg (cart/checkout/account)
+          deep: "#e3e3df", // alias of surface (deeper panel)
         },
-        surface: "#f2efe9", // chips, input, image placeholder
+        surface: "#e3e3df", // chips, input, image placeholder
         line: {
-          DEFAULT: "#eee7db", // hairline / divider
-          strong: "#e0dacd", // input border
+          DEFAULT: "#d6d6d1", // hairline / divider
+          strong: "#b9b9b3", // input border
         },
         muted: {
-          DEFAULT: "#8a8578", // secondary text
-          soft: "#9a948a",
+          DEFAULT: "#66665f", // secondary text
+          soft: "#7d7d76",
         },
         faint: {
-          DEFAULT: "#b3ac9f", // placeholder, empty star, chevron
-          soft: "#c9c2b4",
+          DEFAULT: "#a3a39c", // placeholder, empty star, chevron
+          soft: "#bdbdb6",
         },
         accent: {
-          DEFAULT: "#b23a2e", // sale, emphasis CTA, stars, progress (tweakable)
-          600: "#8f2e24",
+          DEFAULT: "#9c1c2b", // sale, emphasis CTA, stars, progress
+          600: "#7c1622",
         },
-        gold: "#e8c65a", // tier badge
+        gold: "#c9a646", // tier badge
         brand: {
-          DEFAULT: "#b23a2e", // alias → accent (back-compat)
-          50: "#fbeeec",
-          100: "#f4d5d0",
-          500: "#b23a2e",
-          600: "#8f2e24",
-          700: "#6e231c",
+          DEFAULT: "#9c1c2b", // alias → accent (back-compat)
+          50: "#f7ebec",
+          100: "#ecd0d3",
+          500: "#9c1c2b",
+          600: "#7c1622",
+          700: "#5e111a",
         },
         ink: {
-          DEFAULT: "#141414", // primary text / near-black / primary CTA
-          muted: "#8a8578", // secondary text
-          subtle: "#9a948a", // tertiary / captions
-          line: "#eee7db", // hairline borders (alias of line)
-          surface: "#f2efe9", // subtle panel background (alias of surface)
+          DEFAULT: "#111111", // primary text / near-black / primary CTA
+          muted: "#66665f", // secondary text
+          subtle: "#7d7d76", // tertiary / captions
+          line: "#d6d6d1", // hairline borders (alias of line)
+          surface: "#e3e3df", // subtle panel background (alias of surface)
         },
-      },
-      borderRadius: {
-        none: "0px",
-        soft: "2px",
-        base: "4px",
-        rounded: "8px",
-        large: "16px",
-        circle: "9999px",
       },
       maxWidth: {
         "8xl": "100rem",
@@ -101,7 +113,7 @@ module.exports = {
       fontFamily: {
         sans: [
           "var(--font-sans)",
-          "Archivo",
+          "Inter",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
@@ -110,9 +122,9 @@ module.exports = {
         ],
         display: [
           "var(--font-display)",
-          "Bricolage Grotesque",
-          "Archivo",
-          "sans-serif",
+          "Playfair Display",
+          "Georgia",
+          "serif",
         ],
       },
       keyframes: {

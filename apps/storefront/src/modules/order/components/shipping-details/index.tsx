@@ -12,7 +12,7 @@ const ShippingDetails = ({ order }: ShippingDetailsProps) => {
 
   return (
     <div
-      className="flex flex-col gap-2 rounded-[12px] border border-line p-4"
+      className="flex flex-col gap-2 rounded-none border border-line p-4"
       data-testid="shipping-address-summary"
     >
       <span className="text-xs font-bold uppercase tracking-wide text-ink">

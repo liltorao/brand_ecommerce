@@ -28,7 +28,7 @@ const ItemsTemplate = ({ cart }: ItemsTemplateProps) => {
       </div>
 
       {cart && (
-        <div className="flex flex-col gap-2 bg-surface rounded-[12px] px-4 py-3">
+        <div className="flex flex-col gap-2 bg-surface rounded-none px-4 py-3">
           {remaining > 0 ? (
             <span className="text-xs text-ink">
               Mua thêm{" "}
@@ -73,7 +73,7 @@ const ItemsTemplate = ({ cart }: ItemsTemplateProps) => {
             return (
               <div
                 key={i}
-                className="animate-pulse bg-surface h-[128px] rounded-[14px] w-full"
+                className="animate-pulse bg-surface h-[128px] rounded-none w-full"
               />
             )
           })}

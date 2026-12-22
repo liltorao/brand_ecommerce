@@ -181,32 +181,32 @@ const HeroCarousel = ({ slides }: { slides: HeroSlide[] }) => {
                 sizes="100vw"
                 className="object-cover object-[center_25%]"
               />
-              {/* Scrim for legibility (stronger on the left where the copy sits). */}
-              <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/40 to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
+              {/* Scrim for legibility (strongest at the bottom, where the
+                  centred copy sits). */}
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/25 to-ink/10" />
 
-              <div className="absolute inset-0 flex items-center">
+              <div className="absolute inset-0 flex items-end pb-16 small:pb-20">
                 <div className="content-container">
-                  <div className="max-w-xl text-white">
+                  <div className="mx-auto flex max-w-3xl flex-col items-center text-center text-white">
                     {slide.eyebrow && (
-                      <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-white/90">
+                      <p className="text-[12px] uppercase tracking-[0.4em] text-white/90 small:text-sm">
                         {slide.eyebrow}
                       </p>
                     )}
-                    <h1 className="mt-3 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl large:text-6xl">
+                    <h1 className="mt-4 font-display text-5xl uppercase leading-[1.02] text-white sm:text-6xl large:text-[88px]">
                       {slide.title}
                     </h1>
                     {slide.description && (
-                      <p className="mt-3 max-w-md text-sm text-white/85 sm:text-base">
+                      <p className="mt-4 max-w-md text-sm text-white/85 sm:text-base">
                         {slide.description}
                       </p>
                     )}
                     <LocalizedClientLink
                       href={slide.href}
                       draggable={false}
-                      className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 text-sm font-semibold uppercase tracking-wide text-ink transition-colors hover:bg-accent hover:text-white"
+                      className="btn-underline mt-7 text-white"
                     >
-                      {slide.cta} →
+                      {slide.cta}
                     </LocalizedClientLink>
                   </div>
                 </div>
@@ -217,7 +217,7 @@ const HeroCarousel = ({ slides }: { slides: HeroSlide[] }) => {
 
         {/* Dots — the only visible control now that arrows are removed. */}
         {many && (
-          <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2">
+          <div className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2">
             {slides.map((s, i) => (
               <button
                 key={`${s.title}-${i}`}
@@ -230,8 +230,8 @@ const HeroCarousel = ({ slides }: { slides: HeroSlide[] }) => {
                 aria-current={i === realIndex}
                 className={
                   i === realIndex
-                    ? "h-1.5 w-6 rounded-full bg-white transition-all"
-                    : "h-1.5 w-1.5 rounded-full bg-white/50 transition-all hover:bg-white/80"
+                    ? "h-px w-8 bg-white transition-all"
+                    : "h-px w-8 bg-white/40 transition-all hover:bg-white/80"
                 }
               />
             ))}

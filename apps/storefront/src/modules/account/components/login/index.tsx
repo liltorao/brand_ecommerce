@@ -15,7 +15,7 @@ const Login = ({ setCurrentView }: Props) => {
   return (
     <div className="flex w-full flex-col gap-5" data-testid="login-page">
       {message?.state === "verification_required" && (
-        <div className="rounded-[12px] bg-surface p-4 text-center text-sm text-ink">
+        <div className="rounded-none bg-surface p-4 text-center text-sm text-ink">
           Chúng tôi đã gửi liên kết xác thực đến{" "}
           <strong>{message.email}</strong>. Vui lòng xác thực email rồi đăng
           nhập lại.
@@ -43,7 +43,7 @@ const Login = ({ setCurrentView }: Props) => {
             <input
               type="checkbox"
               defaultChecked
-              className="h-3.5 w-3.5 rounded-[3px] border-line-strong accent-ink"
+              className="h-3.5 w-3.5 rounded-none border-line-strong accent-ink"
             />
             Ghi nhớ đăng nhập
           </label>

@@ -71,9 +71,13 @@ export function productJsonLd({
     (v) => (v.inventory_quantity ?? 0) > 0 || v.allow_backorder
   )
 
+  // Self-hosted photos are stored as storefront-relative paths; schema.org
+  // needs absolute URLs.
+  const absolute = (u: string) => (u.startsWith("/") ? `${getBaseURL()}${u}` : u)
   const images = (product.images ?? [])
     .map((i) => i.url)
     .filter((u): u is string => Boolean(u))
+    .map(absolute)
 
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -83,7 +87,7 @@ export function productJsonLd({
     image: images.length
       ? images
       : product.thumbnail
-      ? [product.thumbnail]
+      ? [absolute(product.thumbnail)]
       : [],
     sku: product.variants?.[0]?.sku ?? undefined,
     brand: { "@type": "Brand", name: BRAND },

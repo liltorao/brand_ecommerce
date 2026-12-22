@@ -21,7 +21,7 @@ export default async function Orders() {
   return (
     <div className="w-full" data-testid="orders-page-wrapper">
       <div className="mb-6 flex flex-col gap-y-2">
-        <h1 className="font-display text-xl font-bold text-ink">Đơn hàng</h1>
+        <h1 className="font-display text-xl font-normal text-ink">Đơn hàng</h1>
         <p className="text-sm text-muted">
           Xem toàn bộ đơn hàng và trạng thái giao hàng của bạn.
         </p>

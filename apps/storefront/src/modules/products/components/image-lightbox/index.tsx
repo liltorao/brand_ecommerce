@@ -196,7 +196,7 @@ const ImageLightbox = ({
                         onIndexChange(i)
                       }}
                       className={
-                        "relative aspect-[3/4] h-16 shrink-0 overflow-hidden rounded-[6px] border-2 transition-colors " +
+                        "relative aspect-[3/4] h-16 shrink-0 overflow-hidden rounded-none border-2 transition-colors " +
                         (i === safeIndex
                           ? "border-white"
                           : "border-transparent opacity-60 hover:opacity-100")

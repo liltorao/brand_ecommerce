@@ -54,7 +54,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
     <div className="flex flex-col gap-6" data-testid="overview-page-wrapper">
       <div className="flex items-center justify-between gap-2">
         <span
-          className="font-display text-xl font-bold text-ink"
+          className="font-display text-xl font-normal text-ink"
           data-testid="welcome-message"
           data-value={customer?.first_name}
         >
@@ -89,7 +89,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
             {tab.label}
             <span
               className={clx(
-                "rounded-full px-1.5 py-0.5 text-[11px] font-bold leading-none transition-colors",
+                "rounded-none px-1.5 py-0.5 text-[11px] font-bold leading-none transition-colors",
                 activeTab === tab.key
                   ? "bg-ink text-white"
                   : "bg-surface text-muted"
@@ -110,7 +110,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
           ))
         ) : (
           <li
-            className="flex flex-col items-center gap-3 rounded-[12px] border border-dashed border-line-strong py-14 text-center"
+            className="flex flex-col items-center gap-3 rounded-none border border-dashed border-line-strong py-14 text-center"
             data-testid="no-orders-message"
           >
             <span className="text-sm text-muted">

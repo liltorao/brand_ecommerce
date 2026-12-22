@@ -7,7 +7,7 @@ import { sdk } from "../lib/sdk";
 
 // Collection detail widget: Medusa collections have no native image field, so the
 // storefront cover lives in `metadata.thumbnail`. This lets an operator set /
-// preview that cover image URL (e.g. /hero/collection-basics.jpg) without editing
+// preview that cover image URL (e.g. /hero/cover-basics.jpg) without editing
 // raw metadata JSON. Storefront reads the same key (seed-collections-vn.ts).
 const CollectionThumbnailWidget = ({
   data,
@@ -39,7 +39,7 @@ const CollectionThumbnailWidget = ({
       <div className="flex flex-col gap-4 px-6 py-4">
         <Text size="small" className="text-ui-fg-subtle">
           Ảnh bìa hiển thị trên storefront (mục "Bộ sưu tập"). Nhập đường dẫn ảnh,
-          ví dụ <code>/hero/collection-basics.jpg</code>.
+          ví dụ <code>/hero/cover-basics.jpg</code>.
         </Text>
 
         {thumbnail ? (
@@ -59,7 +59,7 @@ const CollectionThumbnailWidget = ({
 
         <div className="flex items-center gap-2">
           <Input
-            placeholder="/hero/collection-basics.jpg"
+            placeholder="/hero/cover-basics.jpg"
             value={thumbnail}
             onChange={(e) => setThumbnail(e.target.value)}
           />

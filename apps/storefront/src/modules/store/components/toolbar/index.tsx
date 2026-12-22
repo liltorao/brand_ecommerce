@@ -56,8 +56,8 @@ export default function Toolbar({
             onClick={() => setParams({ cols: value, page: undefined })}
             className={
               cols === value
-                ? "hidden h-[34px] w-[34px] items-center justify-center rounded-[10px] border border-ink bg-surface text-sm text-ink small:flex"
-                : "hidden h-[34px] w-[34px] items-center justify-center rounded-[10px] border border-line-strong text-sm text-muted transition-colors hover:border-ink hover:text-ink small:flex"
+                ? "hidden h-[34px] w-[34px] items-center justify-center rounded-none border border-ink bg-surface text-sm text-ink small:flex"
+                : "hidden h-[34px] w-[34px] items-center justify-center rounded-none border border-line-strong text-sm text-muted transition-colors hover:border-ink hover:text-ink small:flex"
             }
           >
             {value === 3 ? "▦" : "▤"}

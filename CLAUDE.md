@@ -6,7 +6,7 @@ Instructions for AI agents and developers working in this repo. **Living documen
 >
 > 📖 **Deep detail with code examples (correct vs wrong): [`docs/code-standards.md`](docs/code-standards.md).** This file is the short contract; that file is the reference.
 >
-> 🎨 **UI design source (AUTHORITATIVE): `design_handoff_routine_ecommerce/`** — storefront brand is **Puzzles** (renamed from the original "Routine"; the design-handoff folder + tokens keep the old `routine` name, do not rename them). 12 web screens + design tokens. Tokens/fonts summarized in `docs/code-standards.md §3.8`. Layout ← wireframe, style ← hi-fi. Build order + route mapping in the plan's `## Puzzles 12-screen roadmap`.
+> 🎨 **UI design source (AUTHORITATIVE): `apps/storefront/tailwind.config.js` + `src/styles/globals.css`**, summarized in `docs/code-standards.md §3.8`. Storefront brand is **Puzzles**. The look is editorial: bone background, near-black type, **square corners**, uppercase tracked labels, serif display headings (Playfair Display) over Inter, black footer. The earlier `design_handoff_routine_ecommerce/` handoff (warm, rounded) is superseded and not in the repo.
 
 ---
 
@@ -98,7 +98,7 @@ File organization: modules `src/modules/<name>/`, workflows `src/workflows/<name
 
 **Home banners / campaigns:** `homeBanner` (module name camelCase `homeBanner`, folder `home-banner`) → admin CRUD `GET/POST /admin/home-banners`, `POST/DELETE /admin/home-banners/:id`; public `GET /store/home-banners` returns only **live** banners (is_active + within optional `starts_at`/`ends_at`), ordered by `rank`. Fields: title/eyebrow/subtitle/cta_label/image_url/link_url/rank/is_active/starts_at/ends_at. `link_url` is a **free-form storefront path** (e.g. `/collections/sale-20`, `/categories/men`) — a sale campaign links to a Collection the admin creates (no separate "sale" concept). The **Banner tab** of the media-manager page (`src/admin/routes/media-manager/banners-panel.tsx`, Extensions **"Tuỳ chỉnh ảnh"**) uploads the image via Medusa's built-in File module (`sdk.admin.upload` → served from backend `/static`; storefront `next.config` already allows `localhost`). **File-URL port gotcha:** the local file provider defaults `backend_url` to **:9000**, but this server runs on **:9001** → uploaded URLs would be unreachable (broken preview + broken home image). Fixed two ways: (1) `medusa-config.ts` configures `@medusajs/medusa/file` → `@medusajs/medusa/file-local` with `backend_url = ${MEDUSA_BACKEND_URL || http://localhost:9001}/static` (set `MEDUSA_BACKEND_URL` in prod; **restart backend** to apply); (2) the admin upload handler normalises the returned file URL to `window.location.origin` (the admin is served from the backend origin) so uploads work even before restart. After pulling, run `npx medusa db:migrate` to create the `home_banner` table.
 
-**Newsletter opt-in:** `newsletterSubscriber` (module name camelCase `newsletterSubscriber`, folder `newsletter`) — home "Đăng ký nhận ưu đãi" form persists emails. Public `POST /store/newsletter` (`{email, source}`, **idempotent** — email unique+lowercased, re-subscribe returns `created:false`, never errors); admin `GET /admin/newsletter-subscribers`. Storefront `modules/home/components/newsletter` calls it via `sdk.client.fetch` (client component). Admin page **"Đăng ký nhận tin"** (`src/admin/routes/newsletter`) lists subscribers + **CSV export**. After pulling, run `npx medusa db:migrate` to create `newsletter_subscriber`.
+**Newsletter opt-in:** `newsletterSubscriber` (module name camelCase `newsletterSubscriber`, folder `newsletter`) — footer "Đăng ký nhận ưu đãi" form (every page) persists emails. Public `POST /store/newsletter` (`{email, source}`, **idempotent** — email unique+lowercased, re-subscribe returns `created:false`, never errors); admin `GET /admin/newsletter-subscribers`. Storefront `modules/layout/components/newsletter` calls it via `sdk.client.fetch` (client component). Admin page **"Đăng ký nhận tin"** (`src/admin/routes/newsletter`) lists subscribers + **CSV export**. After pulling, run `npx medusa db:migrate` to create `newsletter_subscriber`.
 
 → Full backend examples (module, workflow+step, link, route+zod, querying): [`docs/code-standards.md` §2](docs/code-standards.md#2-backend-standards-medusa-216).
 
@@ -118,6 +118,12 @@ File organization: modules `src/modules/<name>/`, workflows `src/workflows/<name
 - Prefer **RSC + server data functions** (`lib/data/*`) for reads; keep client components lean. Filters/state should live in URL search params (SSR-friendly, shareable).
 - Path aliases: `@lib/*`, `@modules/*`. Reuse existing modules under `src/modules/*` before creating new ones.
 - **Mobile web PWA (mobile-only):** installable + offline app-shell via hand-written `public/sw.js` (network-first navigations, SWR for static, `/offline` fallback — never caches Medusa API) registered by `service-worker-register` **prod-only + `matchMedia("(max-width:1023px)")`** (no SW / no install prompt on desktop); `app/manifest.ts` → `/manifest.webmanifest`; icons in `public/icons/`. Mobile chrome (`layout/components/{bottom-nav,mobile-app-bar}`, `.sticky-bottom-bar`, `.*-safe`) is **mobile-only (`small:hidden`, `<1024px`)** — keep desktop layouts intact. Global Nav stays the persistent header; don't add per-screen app bars on tab destinations.
+- **Header / mega-menu:** `layout/templates/nav` is a 3-zone grid (logo · menu · search+icons). The "Cửa hàng" entry opens a full-width mega-menu (`layout/components/mega-menu`, server component: categories + collections columns, image tiles from `metadata.thumbnail`), revealed by `nav-links` (client) on hover/focus. The panel is positioned against `<header>`, so keep `<nav>` and the wrappers around `NavLinks` non-positioned. Desktop only; mobile keeps logo + cart + bottom nav. Empty categories are hidden from the mega-menu, footer and home tiles.
+- **Product card quick-add:** `products/components/product-preview` renders a `quick-add` client island over the image: variants grouped colour → size (`buildQuickAdd`), one click adds via `addToCart` + `flyToTarget`. Hover/focus on desktop, a "+" toggle on touch. Card links and overlay buttons are siblings — never nest a button in the card `<a>`.
+- **Product page (PDP):** wide photo grid on the left (`image-gallery`: two-up then one full-width, repeating; every photo opens the lightbox; swipe strip on mobile) + a narrow **sticky** buy panel on the right (title, rating, price, options with the size-guide link in the size row, CTA, then `product-details` — native `<details>` panels for description / material / delivery, a server component). Reviews are a full-width section below (`#reviews`), then related products. Works best with 3+ portrait (2:3) photos per product.
+- **Product photos:** self-hosted in `apps/storefront/public/products/<handle>-<n>.jpg` (3 portrait 1200×1800 shots each, royalty-free Unsplash placeholders — see `CREDITS.txt` there) and stored on the product as **storefront-relative** paths (`/products/…`), same idea as collection covers. Consequence: they render on the storefront but **not as thumbnails in the Medusa admin** (the admin resolves them against the backend origin). `seed-fashion-vn.ts` writes these paths on a fresh DB; `npx medusa exec ./src/scripts/set-product-images-vn.ts` applies them to an existing one. JSON-LD turns relative image paths into absolute URLs. Product reads in `lib/data/products.ts` use `revalidate: 60` (not indefinite `force-cache`), so admin edits to photos/prices/stock show within ~1 min.
+- **Home / cover photos:** `apps/storefront/public/hero/` holds the hero fallback slides (`slide-*.jpg`), Nam/Nữ banners (`gender-*.jpg`), the story block (`story.jpg`) and bundled collection covers (`cover-*.jpg`); sources in `CREDITS.txt`. **Never overwrite a photo in place** — `next/image` caches optimized files by URL for 7 days, so a replacement needs a new filename plus an updated reference. `seed-collections-vn.ts` moves collections off retired bundled covers but leaves operator-set covers alone. Category reads (`lib/data/categories.ts`) also use `revalidate: 60`.
+- **Home sections (in order):** hero → `price-links` (store pre-filtered by `minPrice`/`maxPrice`) → `category-tiles` → `gender-banners` → `new-arrivals` → `collections-showcase` → `lookbook` (split story block) → `usp-strip`. The newsletter form lives in the footer (`layout/components/newsletter`), so it appears on every page.
 - **Home hero banners:** `modules/home/components/hero` is a **server** component (`index.tsx`) that fetches admin-configured banners via `lib/data/home-banners.ts` (`listHomeBanners`, `revalidate: 60` — short TTL so admin edits appear within ~1 min, **not** indefinite `force-cache`) and renders the client `hero-carousel.tsx`. Falls back to built-in `FALLBACK_SLIDES` when no banner is live, so home never renders empty. Banner `image_url` may be an absolute backend `/static` URL (uploaded) or a local `/hero/*.jpg`. Managed from admin **"Tuỳ chỉnh ảnh" → tab Banner** (see §4 `homeBanner`).
 - **SEO structured data (JSON-LD):** builders in `lib/util/structured-data.ts` (`productJsonLd`/`breadcrumbJsonLd`/`organizationJsonLd`/`websiteJsonLd`, brand `Puzzles`), rendered via `modules/common/components/json-ld` (escapes `<`). PDP emits Product+Offer+AggregateRating (rating from the `productReview` module) + BreadcrumbList; home emits Organization+WebSite (SearchAction); category/collection emit BreadcrumbList. Absolute URLs use `getBaseURL()` (`NEXT_PUBLIC_BASE_URL`) — keep that env in sync with the storefront port.
 
@@ -161,6 +167,23 @@ Confirm with the user before treating provisional decisions as final.
 
 ---
 
+## 9. Performance & conversion (short contract)
+
+Full rules, numbers and checklists: [`docs/code-standards.md` §8](docs/code-standards.md#8-seo--performance), [§11](docs/code-standards.md#11-conversion--merchandising), [§12 pre-launch](docs/code-standards.md#12-pre-launch-checklist).
+
+- **Phone first.** Design, test and judge speed at 390px; nothing important depends on hover.
+- **Images:** one `priority` image per viewport (the LCP element), real `sizes`, fixed aspect boxes, new filename when a photo is replaced.
+- **JS:** Server Component by default; `"use client"` on the smallest leaf; `import x from "lodash/x"`; third-party scripts only via `next/script`.
+- **Caching:** every `lib/data` read states its policy — operator-edited catalog data `revalidate: 60`, per-customer data tagged and revalidated after mutations. No indefinite `force-cache` on catalog data.
+- **Measure on a production build** (`next build && next start`), never on the dev server. Targets: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1.
+- **Gate:** `npx tsc --noEmit -p .` in `apps/storefront` before calling work done — `next lint` is broken and the build ignores type errors (fix tracked in §12).
+- **No promise without a mechanism.** Free shipping, discounts, loyalty, return windows appear in the UI only when the backend applies them or the policy is confirmed. Several current claims are unbacked — see §12 before adding more.
+- **No fake urgency or invented social proof**; badges, sale prices and stock messages come from real data.
+- **Checkout:** guest checkout stays, COD is the default, total cost is visible before checkout and never grows at the last step.
+- **No analytics exists yet.** When added: GA4 ecommerce event names, `currency: "VND"`, one helper in `lib/`.
+
+---
+
 ## Maintaining this file
 
 This file improves over time. Add an entry when you:
@@ -171,4 +194,4 @@ This file improves over time. Add an entry when you:
 
 Rules for edits: keep it concise and scannable (this loads every session — bloat costs tokens). Put durable rules here; put deep detail in `docs/` and link to it. Remove rules that become false. Prefer editing an existing section over appending duplicates.
 
-_Last updated: 2026-07-02._
+_Last updated: 2026-12-22._

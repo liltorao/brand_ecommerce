@@ -48,15 +48,11 @@ export default async function RelatedProducts({
 
   return (
     <div>
-      <div className="flex items-center justify-center gap-3 mb-8">
-        <span className="h-px w-10 bg-line" />
-        <h2 className="text-base font-bold uppercase tracking-[0.15em] text-ink">
-          Sản phẩm liên quan
-        </h2>
-        <span className="h-px w-10 bg-line" />
-      </div>
+      <h2 className="font-display text-2xl small:text-[32px] font-normal uppercase text-ink mb-6 small:mb-8">
+        Có thể bạn cũng thích
+      </h2>
 
-      <ul className="grid grid-cols-2 small:grid-cols-3 medium:grid-cols-4 gap-x-4 gap-y-8">
+      <ul className="grid grid-cols-2 small:grid-cols-3 medium:grid-cols-4 gap-x-2 gap-y-8 small:gap-x-3 small:gap-y-10">
         {products.slice(0, 4).map((product) => (
           <li key={product.id}>
             <Product region={region} product={product} />

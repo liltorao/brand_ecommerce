@@ -22,7 +22,7 @@ export default function OpengraphImage() {
           justifyContent: "center",
           width: "100%",
           height: "100%",
-          background: "#141414",
+          background: "#111111",
           color: "#ffffff",
         }}
       >

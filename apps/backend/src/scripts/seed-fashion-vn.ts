@@ -23,7 +23,15 @@ import { PRODUCT_REVIEW_MODULE } from "../modules/product-review";
 // content under /vn. Safe to re-run: existing rows (by name/handle) are skipped.
 // Run: npx medusa exec ./src/scripts/seed-fashion-vn.ts
 
-const S3 = "https://medusa-public-images.s3.eu-west-1.amazonaws.com";
+// Product photos are self-hosted by the storefront (apps/storefront/public/
+// products/<handle>-<n>.jpg, three portrait shots each; sources in CREDITS.txt
+// there). Stored as storefront-relative paths, like collection/category covers.
+const PHOTOS_PER_PRODUCT = 3;
+const photos = (handle: string) =>
+  Array.from(
+    { length: PHOTOS_PER_PRODUCT },
+    (_, i) => `/products/${handle}-${i + 1}.jpg`
+  );
 const SIZES = ["S", "M", "L", "XL"];
 const COLORS = ["Đen", "Trắng", "Xám"];
 
@@ -50,7 +58,7 @@ const PRODUCTS: SeedProduct[] = [
       "Áo thun cotton 100% co giãn nhẹ, form regular chuẩn dáng. Chất vải dày dặn, thoáng mát, dễ phối đồ hằng ngày.",
     vnd: 199000,
     eur: 12,
-    images: [`${S3}/tee-black-front.png`, `${S3}/tee-black-back.png`],
+    images: photos("ao-thun-cotton-basic-nam"),
   },
   {
     title: "Áo Thun Oversize Nữ",
@@ -61,7 +69,7 @@ const PRODUCTS: SeedProduct[] = [
       "Áo thun form oversize trẻ trung, chất cotton mềm mịn. Phù hợp phong cách streetwear năng động.",
     vnd: 229000,
     eur: 13,
-    images: [`${S3}/tee-white-front.png`, `${S3}/tee-white-back.png`],
+    images: photos("ao-thun-oversize-nu"),
   },
   {
     title: "Áo Polo Cotton Cao Cấp",
@@ -72,7 +80,7 @@ const PRODUCTS: SeedProduct[] = [
       "Áo polo cổ bẻ thanh lịch, chất cotton pique thoáng khí. Lịch sự cho cả đi làm lẫn dạo phố.",
     vnd: 259000,
     eur: 15,
-    images: [`${S3}/tee-black-front.png`, `${S3}/tee-white-front.png`],
+    images: photos("ao-polo-cotton-cao-cap"),
   },
   {
     title: "Hoodie Nỉ Bông Unisex",
@@ -83,10 +91,7 @@ const PRODUCTS: SeedProduct[] = [
       "Hoodie nỉ bông dày dặn, giữ ấm tốt, mũ 2 lớp. Form unisex thoải mái cho mùa thu đông.",
     vnd: 399000,
     eur: 22,
-    images: [
-      `${S3}/sweatshirt-vintage-front.png`,
-      `${S3}/sweatshirt-vintage-back.png`,
-    ],
+    images: photos("hoodie-ni-bong-unisex"),
   },
   {
     title: "Hoodie Zip Basic",
@@ -97,10 +102,7 @@ const PRODUCTS: SeedProduct[] = [
       "Áo hoodie khóa kéo tiện lợi, chất nỉ chân cua mềm mại. Dễ mặc dễ cởi, phối layer cực hợp.",
     vnd: 449000,
     eur: 25,
-    images: [
-      `${S3}/sweatshirt-vintage-back.png`,
-      `${S3}/sweatshirt-vintage-front.png`,
-    ],
+    images: photos("hoodie-zip-basic"),
   },
   {
     title: "Hoodie Croptop Nữ",
@@ -111,7 +113,7 @@ const PRODUCTS: SeedProduct[] = [
       "Hoodie croptop cá tính, chất nỉ mỏng nhẹ phù hợp khí hậu Việt Nam. Trẻ trung, năng động.",
     vnd: 359000,
     eur: 20,
-    images: [`${S3}/sweatshirt-vintage-front.png`],
+    images: photos("hoodie-croptop-nu"),
   },
   {
     title: "Sơ Mi Oxford Dài Tay Nam",
@@ -122,7 +124,7 @@ const PRODUCTS: SeedProduct[] = [
       "Sơ mi Oxford cotton dài tay, form slim lịch lãm. Ít nhăn, đứng form, hợp môi trường công sở.",
     vnd: 349000,
     eur: 20,
-    images: [`${S3}/shorts-vintage-front.png`, `${S3}/shorts-vintage-back.png`],
+    images: photos("so-mi-oxford-dai-tay-nam"),
   },
   {
     title: "Sơ Mi Lụa Nữ",
@@ -133,7 +135,7 @@ const PRODUCTS: SeedProduct[] = [
       "Sơ mi chất lụa mềm rũ, tôn dáng và sang trọng. Dễ phối cùng chân váy hoặc quần âu.",
     vnd: 379000,
     eur: 21,
-    images: [`${S3}/shorts-vintage-back.png`],
+    images: photos("so-mi-lua-nu"),
   },
 ];
 

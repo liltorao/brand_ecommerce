@@ -19,7 +19,7 @@ const Wishlist = ({ products, region }: WishlistProps) => {
         <div className="flex h-16 w-16 items-center justify-center rounded-full bg-surface text-2xl">
           ♡
         </div>
-        <h1 className="font-display text-lg font-bold text-ink">
+        <h1 className="font-display text-lg font-normal text-ink">
           Chưa có sản phẩm yêu thích
         </h1>
         <p className="max-w-[360px] text-sm text-muted">
@@ -42,7 +42,7 @@ const Wishlist = ({ products, region }: WishlistProps) => {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-lg font-bold text-ink">
+        <h1 className="font-display text-lg font-normal text-ink">
           Sản phẩm yêu thích ({products.length})
         </h1>
         <WishlistBulkActions items={bulkItems} />
