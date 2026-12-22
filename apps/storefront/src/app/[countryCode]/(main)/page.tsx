@@ -11,6 +11,7 @@ import Lookbook from "@modules/home/components/lookbook"
 import NewArrivals from "@modules/home/components/new-arrivals"
 import PriceLinks from "@modules/home/components/price-links"
 import SeasonalSpotlight from "@modules/home/components/seasonal-spotlight"
+import SocialFeed from "@modules/home/components/social-feed"
 import UspStrip from "@modules/home/components/usp-strip"
 
 export async function generateMetadata(props: {
@@ -54,6 +55,7 @@ export default async function Home(props: {
       <NewArrivals region={region} />
       <CollectionsShowcase />
       <Lookbook />
+      <SocialFeed />
       <UspStrip />
     </>
   )

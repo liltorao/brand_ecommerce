@@ -21,6 +21,7 @@ class StoreContentModuleService extends MedusaService({
       ...DEFAULT_STOREFRONT_CONTENT,
       ...saved,
       story: { ...DEFAULT_STOREFRONT_CONTENT.story, ...(saved.story ?? {}) },
+      social: { ...DEFAULT_STOREFRONT_CONTENT.social, ...(saved.social ?? {}) },
     };
   }
 }

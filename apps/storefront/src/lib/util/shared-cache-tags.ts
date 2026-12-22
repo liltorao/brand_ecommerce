@@ -9,6 +9,7 @@ export const SHARED_CACHE_TAGS = [
   "home-banners",
   "reviews",
   "store-content",
+  "social-posts",
 ] as const
 
 export type SharedCacheTag = (typeof SHARED_CACHE_TAGS)[number]

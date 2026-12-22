@@ -12,7 +12,8 @@ export type StorefrontCacheTag =
   | "collections"
   | "home-banners"
   | "reviews"
-  | "store-content";
+  | "store-content"
+  | "social-posts";
 
 type Logger = { warn: (message: string) => void };
 

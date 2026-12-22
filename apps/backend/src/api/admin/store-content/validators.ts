@@ -33,6 +33,23 @@ export const SaveStorefrontContentSchema = z.object({
     image_url: line(500),
     video_url: z.string().trim().max(500).optional(),
   }),
+  social: z.object({
+    eyebrow: line(40),
+    title: line(80),
+    body: line(200),
+    hashtag: z
+      .string()
+      .trim()
+      .max(40)
+      .regex(/^#?[\p{L}\p{N}_]*$/u, "Hashtag chỉ gồm chữ, số và dấu gạch dưới.")
+      .optional(),
+    profile_url: z
+      .string()
+      .trim()
+      .max(300)
+      .regex(/^(https:\/\/.+)?$/, "Link trang phải bắt đầu bằng https://")
+      .optional(),
+  }),
   offers: z.object({
     hero_title: line(80),
     hero_body: line(300),
