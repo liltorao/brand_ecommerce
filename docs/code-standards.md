@@ -292,16 +292,17 @@ new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" }).format(am
 
 ### 3.8 Design tokens — Puzzles design system (AUTHORITATIVE)
 
-Source of truth: `design_handoff_routine_ecommerce/` (`README.md` tokens; `Routine Mobile Hi-fi.dc.html` for exact values). Palette + fonts centralized in `apps/storefront/tailwind.config.js` + `app/layout.tsx`. **Use these tokens — do not reintroduce ad-hoc `slate-*` / `blue-*` or old taupe/red:**
+Source of truth: `apps/storefront/tailwind.config.js` (palette, radius, fonts) + `src/styles/globals.css` (primitives) + `app/layout.tsx` (font loading). The look is an editorial one: bone background, near-black type, square corners, uppercase tracked labels, serif display headings, black footer. The earlier `design_handoff_routine_ecommerce/` handoff described the previous warm/rounded look and is no longer the style reference (it is not in the repo). **Use these tokens — do not reintroduce ad-hoc `slate-*` / `blue-*`:**
 
-- `ink` (`#141414`) — primary text, **primary CTA (black)**, dark header, active tab.
-- `paper` (`#fff`), `paper-warm` (`#faf8f4`, cart/checkout/account bg), `surface` (`#f2efe9`, chips/inputs/placeholders).
-- `line` (`#eee7db`) — hairlines/borders. `muted` (`#8a8578`) — secondary text. `faint` (`#b3ac9f`) — placeholder/empty stars/chevrons.
-- `accent` (`#b23a2e`) — sale tag, sale price, emphasis CTA, stars, progress. **Tweakable.**
-- **Fonts:** `font-display` = Bricolage Grotesque (headings, PUZZLES logo, weights 700/800, negative tracking); `font-sans` = Archivo (body/UI). Loaded via `next/font` in `app/layout.tsx`.
-- Shape: product card radius `10px`, CTA height 52–54px, product image `aspect-[3/4]`, screen padding 20–22px.
-- Reusable primitives in `globals.css`: `.btn-primary` (ink/black), `.btn-outline`, `.badge-sale` (accent).
-- Rebuild rule: **layout ← wireframe web, style ← hi-fi**. Use real Medusa data + region price helper — never hardcode `"349.000đ"`.
+- `ink` (`#111111`) — primary text, **primary CTA (black)**, footer, announcement bar.
+- `paper` (`#f5f5f3`, page background), `paper-warm` (`#ebebe8`, cart/checkout/account bg), `surface` / `paper-deep` (`#e3e3df`, chips/inputs/image placeholders/editorial panels).
+- `line` (`#d6d6d1`) — hairlines/borders; `line-strong` (`#b9b9b3`) — input borders. `muted` (`#66665f`) — secondary text. `faint` (`#a3a39c`) — placeholder/empty stars/chevrons.
+- `accent` (`#9c1c2b`, alias `brand`) — sale badge, sale price, the "Ưu đãi" nav entry, stars. One accent only.
+- **Fonts:** `font-display` = Playfair Display (headings, PUZZLES wordmark — always `font-normal`, usually uppercase; never bold); `font-sans` = Inter (body/UI). Both loaded with the `vietnamese` subset via `next/font` in `app/layout.tsx` — any replacement face must ship Vietnamese diacritics.
+- **Shape: square corners everywhere.** The whole radius scale resolves to `0` in `tailwind.config.js` (`rounded`, `rounded-md`, `rounded-lg`, the Medusa UI preset names…); only `rounded-full` / `rounded-circle` stay round, for genuinely circular things (dots, avatars, radio marks). Do not add `rounded-[Npx]`.
+- Product image `aspect-[2/3]`, CTA height 52px, uppercase UI text at 12–13px with `tracking-[0.1em]`–`[0.14em]`.
+- Reusable primitives in `globals.css`: `.btn-primary` (ink), `.btn-outline`, `.btn-underline` (underlined text CTA for image banners), `.section-label` (centred, widely tracked section heading), `.badge-sale` (accent), `.badge-new` (ink).
+- Use real Medusa data + region price helper — never hardcode `"349.000đ"`.
 
 ### 3.7 Storefront checklist
 
