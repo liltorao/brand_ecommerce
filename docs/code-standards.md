@@ -416,7 +416,8 @@ Lab floor on mobile Lighthouse: Performance ≥ 85, SEO ≥ 95. **These are targ
 
 - `cookies()` / `searchParams` make a route dynamic. Wrap the part that needs them in `<Suspense>` with a skeleton so the rest streams immediately (pattern: `ProductActionsWrapper` on the PDP).
 - Skeletons reserve the final size (`modules/skeletons`) — a skeleton that collapses is a layout shift.
-- Missing today, add before launch: route-level `error.tsx` / `global-error.tsx` (a failed fetch should not show a blank page) and field measurement of Web Vitals (`useReportWebVitals`).
+- Error boundaries exist: `(main)/error.tsx` and `(checkout)/error.tsx` (shared body in `modules/common/components/error-state`) plus `app/global-error.tsx`. A new route group needs its own `error.tsx`. Never render `error.message` to shoppers.
+- Missing today, add before launch: field measurement of Web Vitals (`useReportWebVitals`).
 
 ### 8.5 SEO
 
@@ -522,13 +523,15 @@ There is **no analytics in the storefront today**, so no conversion claim about 
 
 The demo data and placeholders below are fine for development and must not reach real customers.
 
-- [ ] **Unbacked promises** (as of 2026-12-22): "Freeship đơn từ 500K" — shipping options are flat 30.000₫ / 25.000₫ and no promotion exists; "Tích điểm thành viên" — no loyalty module; "giảm 10% cho đơn hàng đầu tiên" (newsletter) — no promotion exists; "Đổi trả 30 ngày miễn phí" — business policy to confirm. Build the mechanism or remove the claim.
+- [x] **Free shipping from 500K** — applied by the backend as a conditional 0₫ price on both VN shipping options (`item_total >= 500000`); `seed-fashion-vn.ts` creates it and `set-free-shipping-vn.ts` adds it to an existing database. The amount lives in `apps/backend/src/scripts/shared/vn-shipping.ts` and `apps/storefront/src/lib/util/free-shipping.ts` — change both together, and never hardcode "500K" in a component.
+- [x] **Loyalty points and the 10% first-order discount** — removed from the UI; nothing implemented them. Re-add the copy only together with the mechanism.
+- [ ] **"Đổi trả 30 ngày miễn phí"** — still shown in several places; a business policy the owner must confirm or change.
 - [ ] **Seeded reviews** — `seed-fashion-vn.ts` creates approved reviews that feed the on-page rating and the `AggregateRating` structured data. Delete them before launch; publishing invented reviews misleads shoppers and breaches search-engine review guidelines.
 - [ ] **Placeholder photography** — product and home photos are Unsplash stand-ins, not the actual products (`public/products/CREDITS.txt`, `public/hero/CREDITS.txt`).
 - [ ] **Demo categories** — the empty English categories (Shirts, Sweatshirts, Pants, Merch) still show in the listing sidebar.
 - [ ] **Quality gates** — fix `next lint`, then remove `ignoreDuringBuilds` / `ignoreBuildErrors` from `next.config.js`.
-- [ ] **Production build** — run `next build && next start`, place a full COD order, and record real Lighthouse and Web Vitals numbers against §8.1.
-- [ ] **Resilience** — add `error.tsx` / `global-error.tsx`; set `NEXT_PUBLIC_BASE_URL` and `MEDUSA_BACKEND_URL` for the real domains.
+- [ ] **Production build** — `next build` currently **fails** while prerendering `/404` (React error #31). Cause: the installed dependency tree hoists `next` to the repo root next to React 18.3.1 (pulled in by the Medusa admin), while the storefront's own code uses React 19.0.5, so one render mixes two React copies. Fix the install so `next` and React 19 resolve from the same place, then run `next build && next start`, place a full COD order, and record real Lighthouse and Web Vitals numbers against §8.1.
+- [ ] **Resilience** — set `NEXT_PUBLIC_BASE_URL` and `MEDUSA_BACKEND_URL` for the real domains.
 - [ ] **Analytics** — wired per §11.6, with the consent handling the business decides on.
 - [ ] **Payments** — only methods that work are selectable.
 
