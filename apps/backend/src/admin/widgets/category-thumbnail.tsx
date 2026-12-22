@@ -4,6 +4,7 @@ import { Button, Container, Heading, Input, Label, Text, toast } from "@medusajs
 import { Photo } from "@medusajs/icons";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
+import { uploadAdminImage } from "../lib/media";
 import { sdk } from "../lib/sdk";
 
 // Category detail widget: Medusa product categories have no native image field,
@@ -41,15 +42,7 @@ const CategoryThumbnailWidget = ({
   const handleUpload = async (file: File) => {
     setUploading(true);
     try {
-      const res = await sdk.admin.upload.create({ files: [file] });
-      const raw = res.files?.[0]?.url;
-      if (!raw) {
-        throw new Error("Upload không trả về URL");
-      }
-      // Normalise to the admin (= backend) origin so the URL is always
-      // reachable regardless of the file provider's configured backend_url.
-      const parsed = new URL(raw, window.location.origin);
-      setThumbnail(`${window.location.origin}${parsed.pathname}${parsed.search}`);
+      setThumbnail(await uploadAdminImage(file));
       toast.success("Đã tải ảnh lên");
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Tải ảnh thất bại");

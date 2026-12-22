@@ -4,7 +4,7 @@ type ShippingDetailsProps = {
   order: HttpTypes.StoreOrder
 }
 
-// Screen 10 "ĐỊA CHỈ NHẬN HÀNG" card — reused as-is (self-contained card) by
+// "ĐỊA CHỈ NHẬN HÀNG" card — reused as-is (self-contained card) by
 // the checkout confirmation template, so it must not depend on an outer
 // wrapper for its border/padding.
 const ShippingDetails = ({ order }: ShippingDetailsProps) => {

@@ -21,7 +21,7 @@ const toneClass = {
   muted: "bg-line-strong text-muted",
 }
 
-// Screen 06 order row — mã đơn + status badge, thumbnail/name/qty, total,
+// Order row — mã đơn + status badge, thumbnail/name/qty, total,
 // "Xem chi tiết" / "Mua lại" actions.
 const OrderCard = ({ order }: OrderCardProps) => {
   const itemCount = useMemo(

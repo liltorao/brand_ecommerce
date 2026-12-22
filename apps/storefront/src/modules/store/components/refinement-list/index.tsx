@@ -39,7 +39,7 @@ const colorSwatchStyle = (value: string): CSSProperties => ({
   backgroundColor: value.toLowerCase(),
 })
 
-// Left filter rail (wireframe screen 02 "bộ lọc"): DANH MỤC / KÍCH CỠ /
+// Left filter rail: DANH MỤC / KÍCH CỠ /
 // MÀU SẮC / KHOẢNG GIÁ. Size/color options come from `facets` computed
 // server-side in lib/data/products.ts (see comment there for why they're
 // derived in-memory rather than via a server-side filter param). All

@@ -1,6 +1,8 @@
 import "server-only"
 import { cookies as nextCookies } from "next/headers"
 
+import { SharedCacheTag, sharedCacheTag } from "@lib/util/shared-cache-tags"
+
 export const getAuthHeaders = async (): Promise<
   { authorization: string } | Record<string, never>
 > => {
@@ -47,6 +49,23 @@ export const getCacheOptions = async (
   }
 
   return { tags: [`${cacheTag}`] }
+}
+
+// Cache options for catalog and content the operator edits in the admin.
+// Two things keep it fresh: the shared tag lets the backend refresh it the
+// moment something changes (app/api/revalidate), and the one-minute lifetime
+// is the safety net if that call never arrives. `tag` is the per-visitor tag
+// existing code already revalidates; `shared` is the storefront-wide one.
+export const getCatalogCacheOptions = async (
+  tag: string,
+  shared: SharedCacheTag = tag as SharedCacheTag
+): Promise<{ tags: string[]; revalidate: number }> => {
+  const visitorTag = await getCacheTag(tag)
+
+  return {
+    tags: [...(visitorTag ? [visitorTag] : []), sharedCacheTag(shared)],
+    revalidate: 60,
+  }
 }
 
 export const setAuthToken = async (token: string) => {

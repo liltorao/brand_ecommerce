@@ -23,7 +23,7 @@ const getInitials = (customer: HttpTypes.StoreCustomer | null) => {
   return (first + last || customer?.email?.[0] || "?").toUpperCase()
 }
 
-// Screen 06 sidebar — dark profile card (avatar + name + gold membership
+// Sidebar — dark profile card (avatar + name + gold membership
 // badge) above the nav menu. Mobile shows a collapsed link list instead.
 const AccountNav = ({
   customer,

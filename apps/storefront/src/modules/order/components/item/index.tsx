@@ -11,9 +11,9 @@ type ItemProps = {
   canReview?: boolean
 }
 
-// Screen 10 product row: thumbnail + name/variant + line total (no table
-// chrome — matches the card list in the wireframe). Delivered orders show a
-// "Viết đánh giá" link into the screen 11 review form.
+// Product row: thumbnail + name/variant + line total (a card list, no
+// table chrome). Delivered orders show a
+// "Viết đánh giá" link into the review form.
 const Item = ({ item, currencyCode, orderId, canReview }: ItemProps) => {
   return (
     <div

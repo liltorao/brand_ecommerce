@@ -10,7 +10,7 @@ import SortProducts, { SortOptions } from "../refinement-list/sort-products"
 export const GRID_COLS = [3, 4] as const
 export type GridCols = (typeof GRID_COLS)[number]
 
-// Toolbar row above the filter rail + grid (wireframe screen 02): product
+// Toolbar row above the filter rail + grid: product
 // count, sort dropdown, and a column-density toggle (comfy 3-col vs dense
 // 4-col). Both controls round-trip through the URL like every other
 // filter/sort control on the PLP.

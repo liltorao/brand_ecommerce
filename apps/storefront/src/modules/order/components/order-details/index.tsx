@@ -16,7 +16,7 @@ const toneClass = {
   muted: "bg-line-strong text-muted",
 }
 
-// `showStatus` renders the screen 10 header (order code + status badge +
+// `showStatus` renders the header (order code + status badge +
 // meta line). Without it, renders the lighter confirmation-page summary
 // (order-completed-template) — order email/date/number only.
 const OrderDetails = ({ order, showStatus }: OrderDetailsProps) => {

@@ -45,7 +45,7 @@ const Newsletter = ({ source = "footer" }: { source?: string }) => {
         Đăng ký nhận ưu đãi
       </h2>
       <p className="mt-3 text-[13px] leading-relaxed text-white/70">
-        Nhận tin về bộ sưu tập mới và giảm 10% cho đơn hàng đầu tiên.
+        Nhận tin về bộ sưu tập mới và các chương trình ưu đãi sớm nhất.
       </p>
 
       <form

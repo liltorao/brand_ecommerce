@@ -11,6 +11,7 @@ import {
   UpdateHomeBannerSchema,
 } from "./admin/home-banners/validators";
 import { SubscribeNewsletterSchema } from "./store/newsletter/validators";
+import { SaveStorefrontContentSchema } from "./admin/store-content/validators";
 
 export default defineMiddlewares({
   routes: [
@@ -47,6 +48,12 @@ export default defineMiddlewares({
       matcher: "/admin/home-banners/:id",
       method: "POST",
       middlewares: [validateAndTransformBody(UpdateHomeBannerSchema)],
+    },
+    // Storefront copy — /admin/* is auto-protected, validate body.
+    {
+      matcher: "/admin/store-content",
+      method: "POST",
+      middlewares: [validateAndTransformBody(SaveStorefrontContentSchema)],
     },
     // Newsletter opt-in — public route, only validate the body.
     {

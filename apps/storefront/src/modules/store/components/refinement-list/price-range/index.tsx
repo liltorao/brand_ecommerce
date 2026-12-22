@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 
 // Dual-thumb price slider — two overlapping <input type="range"> on one
-// track (no extra slider dependency; matches wireframe's "KHOẢNG GIÁ" rail).
+// track (no extra slider dependency).
 // Commits to the URL debounced so dragging doesn't spam router.push.
 export default function PriceRange({
   min,

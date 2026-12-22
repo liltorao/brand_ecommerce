@@ -9,7 +9,7 @@ import {
 import { sortProducts } from "@lib/util/sort-products"
 import { HttpTypes } from "@medusajs/types"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
-import { getAuthHeaders, getCacheOptions } from "./cookies"
+import { getAuthHeaders, getCatalogCacheOptions } from "./cookies"
 import { getRegion, retrieveRegion } from "./regions"
 
 export const listProducts = async ({
@@ -57,7 +57,7 @@ export const listProducts = async ({
   // Short time-based revalidation (not indefinite force-cache), so edits made
   // in the admin — photos, prices, stock — reach the storefront within ~1 min.
   const next = {
-    ...(await getCacheOptions("products")),
+    ...(await getCatalogCacheOptions("products")),
     revalidate: 60,
   }
 
@@ -126,7 +126,7 @@ export const searchProductsSuggestions = async ({
   }
 
   const headers = { ...(await getAuthHeaders()) }
-  const next = { ...(await getCacheOptions("products")), revalidate: 60 }
+  const next = { ...(await getCatalogCacheOptions("products")), revalidate: 60 }
 
   const { products } = await sdk.client.fetch<{
     products: HttpTypes.StoreProduct[]

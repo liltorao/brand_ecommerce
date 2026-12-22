@@ -25,8 +25,23 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
       ) / reviews.length
     : 0;
 
+  // This endpoint is public, so only shopper-facing fields leave the server:
+  // never the customer id or moderation status, and no name on a review the
+  // author marked anonymous.
+  const publicReviews = reviews.map((review) => ({
+    id: review.id,
+    product_id: review.product_id,
+    customer_name: review.is_anonymous ? null : review.customer_name,
+    rating: review.rating,
+    title: review.title,
+    content: review.content,
+    images: review.images,
+    is_anonymous: review.is_anonymous,
+    created_at: review.created_at,
+  }));
+
   return res.json({
-    reviews,
+    reviews: publicReviews,
     count,
     average_rating: Math.round(averageRating * 10) / 10,
   });

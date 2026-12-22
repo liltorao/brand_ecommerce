@@ -11,7 +11,7 @@ export enum LOGIN_VIEW {
   REGISTER = "register",
 }
 
-// Screen 08 "Đăng nhập / Đăng ký" — 2-column: brand panel + tabbed form.
+// "Đăng nhập / Đăng ký" — 2-column: brand panel + tabbed form.
 const LoginTemplate = () => {
   const [currentView, setCurrentView] = useState<LOGIN_VIEW>(LOGIN_VIEW.SIGN_IN)
 

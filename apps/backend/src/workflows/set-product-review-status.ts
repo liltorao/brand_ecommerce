@@ -2,16 +2,14 @@ import {
   createWorkflow,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk";
-import { setProductReviewStatusStep } from "./steps/set-product-review-status";
-
-type Input = {
-  id: string;
-  status: "pending" | "approved" | "rejected";
-};
+import {
+  setProductReviewStatusStep,
+  type SetProductReviewStatusInput,
+} from "./steps/set-product-review-status";
 
 export const setProductReviewStatusWorkflow = createWorkflow(
   "set-product-review-status",
-  function (input: Input) {
+  function (input: SetProductReviewStatusInput) {
     const review = setProductReviewStatusStep(input);
     return new WorkflowResponse({ review });
   }

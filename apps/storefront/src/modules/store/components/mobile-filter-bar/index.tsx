@@ -10,7 +10,7 @@ import RefinementList, {
 } from "@modules/store/components/refinement-list"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 
-// Mobile filter/sort control (design_handoff hi-fi screen 02): a split
+// Mobile filter/sort control: a split
 // "Bộ lọc | Sắp xếp" bar + active-filter chips, opening a bottom sheet that
 // reuses the desktop RefinementList. Mobile-only; the rail shows inline on
 // desktop. Keeps all state in the URL like the rest of the PLP.

@@ -33,7 +33,7 @@ const FALLBACK_SLIDES: HeroSlide[] = [
   },
 ]
 
-// Puzzles home hero (design_handoff screen 01). Banners are managed in the
+// Puzzles home hero. Banners are managed in the
 // admin dashboard ("Banner trang chủ"); when none are live, the built-in
 // slides above are shown instead.
 const Hero = async () => {

@@ -12,7 +12,7 @@ type WishlistItemActionsProps = {
   variantId?: string | null
 }
 
-// Screen 12 card overlay — filled heart (remove from wishlist) + "Thêm vào
+// Card overlay — filled heart (remove from wishlist) + "Thêm vào
 // giỏ" quick-add. The heart optimistically hides the card and reverts if the
 // DELETE call fails.
 const WishlistItemActions = ({ productId, variantId }: WishlistItemActionsProps) => {

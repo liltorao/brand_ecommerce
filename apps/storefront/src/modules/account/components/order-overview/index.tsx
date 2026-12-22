@@ -5,7 +5,7 @@ import { HttpTypes } from "@medusajs/types"
 import OrderCard from "../order-card"
 
 // Full order history (`/account/orders`) — same order-card styling as the
-// screen 06 tab list, without the status filter.
+// tab list, without the status filter.
 const OrderOverview = ({ orders }: { orders: HttpTypes.StoreOrder[] }) => {
   if (orders?.length) {
     return (

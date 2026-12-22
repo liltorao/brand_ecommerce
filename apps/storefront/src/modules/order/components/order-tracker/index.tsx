@@ -3,7 +3,7 @@ import { HttpTypes } from "@medusajs/types"
 import { clx } from "@modules/common/components/ui"
 import { getOrderTrackerSteps } from "@modules/order/utils/order-status"
 
-// Screen 10 "Chi tiết đơn hàng" — horizontal 4-step tracker (Đã đặt / Xác
+// "Chi tiết đơn hàng" — horizontal 4-step tracker (Đã đặt / Xác
 // nhận / Đang giao / Đã giao). Done steps use the accent fill + connecting
 // line, the current step glows, upcoming steps stay hollow.
 const OrderTracker = ({ order }: { order: HttpTypes.StoreOrder }) => {

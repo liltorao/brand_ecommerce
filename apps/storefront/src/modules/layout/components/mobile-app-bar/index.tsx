@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation"
 import { ReactNode } from "react"
 
-// Mobile app bar (design_handoff hi-fi: back ← + centered title + optional
+// Mobile app bar (back ← + centered title + optional
 // right action). Mobile-only (hidden ≥ small); desktop keeps the full Nav.
 // `sticky` keeps it pinned while the page scrolls under it.
 type MobileAppBarProps = {

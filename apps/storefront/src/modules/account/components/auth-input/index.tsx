@@ -8,7 +8,7 @@ type AuthInputProps = React.InputHTMLAttributes<HTMLInputElement> & {
   label: string
 }
 
-// Screen 08 login/register field — plain labeled input on a warm background,
+// Login/register field — plain labeled input on a warm background,
 // with a show/hide toggle for password fields. Deliberately bypasses the
 // shared `modules/common/components/input` (floating-label, ui-* tokens)
 // since this phase doesn't own that file and its look doesn't match the

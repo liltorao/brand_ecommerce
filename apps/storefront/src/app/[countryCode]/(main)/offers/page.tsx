@@ -1,3 +1,4 @@
+import { getStorefrontContent } from "@lib/data/store-content"
 import { Metadata } from "next"
 
 import { listProducts } from "@lib/data/products"
@@ -18,34 +19,17 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return {
     title: "Ưu đãi | Puzzles",
     description:
-      "Ưu đãi và quyền lợi thành viên tại Puzzles: freeship, tích điểm, đổi trả 30 ngày cùng các sản phẩm nổi bật.",
+      "Ưu đãi và quyền lợi khi mua sắm tại Puzzles: freeship, đổi trả 30 ngày, thanh toán khi nhận hàng cùng các sản phẩm nổi bật.",
     alternates: { canonical: `/${countryCode}/offers` },
   }
 }
 
-// Quyền lợi có thật (đồng bộ với thanh utility trên header) — không bịa khuyến mãi.
-const BENEFITS = [
-  {
-    title: "Freeship đơn từ 500K",
-    body: "Miễn phí giao hàng toàn quốc cho mọi đơn từ 500.000 ₫.",
-  },
-  {
-    title: "Tích điểm thành viên",
-    body: "Nhận điểm thưởng cho mỗi đơn hàng, đổi ưu đãi cho lần mua sau.",
-  },
-  {
-    title: "Đổi trả trong 30 ngày",
-    body: "Không vừa ý? Đổi hoặc trả trong vòng 30 ngày, thủ tục đơn giản.",
-  },
-  {
-    title: "Thanh toán COD",
-    body: "Thanh toán khi nhận hàng — kiểm tra sản phẩm trước khi trả tiền.",
-  },
-]
-
 export default async function OffersPage(props: Props) {
   const { countryCode } = await props.params
-  const region = await getRegion(countryCode)
+  const [region, { offers }] = await Promise.all([
+    getRegion(countryCode),
+    getStorefrontContent(),
+  ])
 
   let featured: HttpTypes.StoreProduct[] = []
   if (region) {
@@ -73,19 +57,20 @@ export default async function OffersPage(props: Props) {
             Dành cho bạn
           </span>
           <h1 className="font-display text-3xl font-normal uppercase tracking-tight text-white small:text-5xl">
-            Ưu đãi &amp; Quyền lợi
+            {offers.hero_title}
           </h1>
           <p className="max-w-xl text-sm leading-relaxed text-white/70 small:text-base">
-            Mua sắm tại Puzzles luôn kèm những quyền lợi thiết thực — giao nhanh,
-            đổi trả dễ dàng và tích điểm cho mỗi đơn hàng.
+            {offers.hero_body}
           </p>
         </div>
       </section>
 
       {/* Benefits */}
       <section className="content-container py-14 small:py-20">
-        <div className="grid gap-6 small:grid-cols-2 large:grid-cols-4">
-          {BENEFITS.map((b) => (
+        {/* Benefit cards come from admin → "Nội dung cửa hàng"; list only what
+            the store really does. */}
+        <div className="grid gap-6 small:grid-cols-3">
+          {offers.benefits.map((b) => (
             <div
               key={b.title}
               className="flex flex-col gap-2 rounded-none border border-line bg-paper p-6"

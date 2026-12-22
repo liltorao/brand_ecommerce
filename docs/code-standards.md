@@ -259,9 +259,17 @@ export const listWishlist = async () =>
 
 | Data | Policy | Why |
 |------|--------|-----|
-| Catalog an operator edits (products, categories, collections, banners) | `next: { revalidate: 60, tags }` | Edits reach the storefront within ~1 min. Indefinite `cache: "force-cache"` hid admin changes until a rebuild — do not reintroduce it. |
+| Catalog and content an operator edits (products, categories, collections, banners, reviews, store content) | `next: await getCatalogCacheOptions("<tag>")` (`lib/data/cookies.ts`) | Adds a storefront-wide tag the backend refreshes the moment an admin saves, plus `revalidate: 60` as the safety net. Indefinite `cache: "force-cache"` hid admin changes until a rebuild — do not reintroduce it. |
 | Per-customer data (cart, customer, orders, wishlist) | tagged + `revalidateTag` after the mutation | Must never be shared between shoppers or go stale after an action. |
 | Stock / price at the moment of purchase | read fresh in the cart/checkout step | A cached "in stock" that fails at checkout costs the sale. |
+
+**Admin → storefront sync.** An admin save reaches shoppers immediately, not after the minute:
+
+- Storefront: `POST /api/revalidate` (`app/api/revalidate/route.ts`) takes `{ tags }`, checks the `x-revalidate-secret` header against `REVALIDATE_SECRET`, and revalidates only the tags listed in `lib/util/shared-cache-tags.ts`.
+- Backend: `src/lib/revalidate-storefront.ts` makes that call (never throws; logs a warning). `src/subscribers/storefront-revalidate.ts` fires it on core `product`, `product-variant`, `product-category` and `product-collection` events, so native admin pages are covered; custom admin routes (banners, review status, store content) call it after their workflow succeeds.
+- Env: `REVALIDATE_SECRET` (same value in both apps) and backend `STOREFRONT_URL`. Without the secret nothing breaks — edits just take up to a minute.
+- **A new operator-edited read needs all three:** a tag in `shared-cache-tags.ts` *and* in the backend's `StorefrontCacheTag`, `getCatalogCacheOptions` on the read, and a `revalidateStorefront([...])` call where it is written.
+- Not covered (still up to a minute): stock levels and price-list changes, which emit no product event.
 
 Fetch independent data in parallel (`Promise.all`), not in a waterfall of `await`s.
 
@@ -416,7 +424,8 @@ Lab floor on mobile Lighthouse: Performance ≥ 85, SEO ≥ 95. **These are targ
 
 - `cookies()` / `searchParams` make a route dynamic. Wrap the part that needs them in `<Suspense>` with a skeleton so the rest streams immediately (pattern: `ProductActionsWrapper` on the PDP).
 - Skeletons reserve the final size (`modules/skeletons`) — a skeleton that collapses is a layout shift.
-- Missing today, add before launch: route-level `error.tsx` / `global-error.tsx` (a failed fetch should not show a blank page) and field measurement of Web Vitals (`useReportWebVitals`).
+- Error boundaries exist: `(main)/error.tsx` and `(checkout)/error.tsx` (shared body in `modules/common/components/error-state`) plus `app/global-error.tsx`. A new route group needs its own `error.tsx`. Never render `error.message` to shoppers.
+- Missing today, add before launch: field measurement of Web Vitals (`useReportWebVitals`).
 
 ### 8.5 SEO
 
@@ -522,13 +531,15 @@ There is **no analytics in the storefront today**, so no conversion claim about 
 
 The demo data and placeholders below are fine for development and must not reach real customers.
 
-- [ ] **Unbacked promises** (as of 2026-12-22): "Freeship đơn từ 500K" — shipping options are flat 30.000₫ / 25.000₫ and no promotion exists; "Tích điểm thành viên" — no loyalty module; "giảm 10% cho đơn hàng đầu tiên" (newsletter) — no promotion exists; "Đổi trả 30 ngày miễn phí" — business policy to confirm. Build the mechanism or remove the claim.
+- [x] **Free shipping threshold** — applied by the backend as a conditional 0₫ price on both VN shipping options (`item_total >= threshold`). The operator sets the threshold in admin → "Nội dung cửa hàng"; saving moves the price rule in the same workflow, and storefront copy uses the `{freeship}` placeholder, so promise and charge cannot drift. Seed default 500.000₫ (`apps/backend/src/scripts/shared/vn-shipping.ts`; storefront fallback in `lib/util/free-shipping.ts`). Never hardcode "500K" in a component.
+- [x] **Loyalty points and the 10% first-order discount** — removed from the UI; nothing implemented them. Re-add the copy only together with the mechanism.
+- [x] **"Đổi trả 30 ngày miễn phí"** — confirmed by the owner on 2026-12-22 as the store's policy.
 - [ ] **Seeded reviews** — `seed-fashion-vn.ts` creates approved reviews that feed the on-page rating and the `AggregateRating` structured data. Delete them before launch; publishing invented reviews misleads shoppers and breaches search-engine review guidelines.
 - [ ] **Placeholder photography** — product and home photos are Unsplash stand-ins, not the actual products (`public/products/CREDITS.txt`, `public/hero/CREDITS.txt`).
 - [ ] **Demo categories** — the empty English categories (Shirts, Sweatshirts, Pants, Merch) still show in the listing sidebar.
 - [ ] **Quality gates** — fix `next lint`, then remove `ignoreDuringBuilds` / `ignoreBuildErrors` from `next.config.js`.
-- [ ] **Production build** — run `next build && next start`, place a full COD order, and record real Lighthouse and Web Vitals numbers against §8.1.
-- [ ] **Resilience** — add `error.tsx` / `global-error.tsx`; set `NEXT_PUBLIC_BASE_URL` and `MEDUSA_BACKEND_URL` for the real domains.
+- [ ] **Production build** — `next build` currently **fails** prerendering `/404` (React error #31). Cause: the backend needs React 18 (Medusa admin) and the storefront React 19; npm hoists `next` to the repo root, and with the current, in-sync lockfile the root React is 18, so `next` renders with React 18 while the app code uses React 19. (The lockfile committed in git is out of sync with `package.json` and cannot be installed with `npm ci`.) Decide how to pin the layout — e.g. keep `next` and React 19 together inside `apps/storefront` — then run `next build && next start`, place a full COD order, and record real Lighthouse and Web Vitals numbers against §8.1. Check the layout with `npm ls react`.
+- [ ] **Resilience** — set `NEXT_PUBLIC_BASE_URL` and `MEDUSA_BACKEND_URL` for the real domains.
 - [ ] **Analytics** — wired per §11.6, with the consent handling the business decides on.
 - [ ] **Payments** — only methods that work are selectable.
 

@@ -1,5 +1,6 @@
 "use client"
 
+import { shippingSummaryLabel } from "@lib/util/free-shipping"
 import { convertToLocale } from "@lib/util/money"
 import { ROUTES } from "@lib/routes"
 import DiscountCode from "@modules/checkout/components/discount-code"
@@ -8,6 +9,7 @@ import { HttpTypes } from "@medusajs/types"
 
 type SummaryProps = {
   cart: HttpTypes.StoreCart
+  freeShippingThreshold: number
 }
 
 function getCheckoutStep(cart: HttpTypes.StoreCart) {
@@ -37,13 +39,12 @@ const Row = ({
   </div>
 )
 
-const Summary = ({ cart }: SummaryProps) => {
+const Summary = ({ cart, freeShippingThreshold }: SummaryProps) => {
   const step = getCheckoutStep(cart)
   const currency_code = cart.currency_code
 
   const subtotal = cart.item_subtotal ?? 0
   const discountTotal = cart.discount_total ?? 0
-  const shippingTotal = cart.shipping_subtotal ?? 0
   const total = cart.total ?? 0
 
   return (
@@ -71,11 +72,7 @@ const Summary = ({ cart }: SummaryProps) => {
         )}
         <Row
           label="Phí vận chuyển"
-          value={
-            shippingTotal > 0
-              ? convertToLocale({ amount: shippingTotal, currency_code })
-              : "Miễn phí"
-          }
+          value={shippingSummaryLabel(cart, freeShippingThreshold)}
         />
       </div>
 

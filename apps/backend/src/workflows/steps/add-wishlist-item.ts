@@ -1,7 +1,7 @@
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk";
 import { WISHLIST_MODULE } from "../../modules/wishlist";
 
-type Input = {
+export type AddWishlistItemInput = {
   customer_id: string;
   product_id: string;
 };
@@ -10,7 +10,7 @@ type Input = {
 // existing item is returned and no new row is created (no compensation).
 export const addWishlistItemStep = createStep(
   "add-wishlist-item",
-  async ({ customer_id, product_id }: Input, { container }) => {
+  async ({ customer_id, product_id }: AddWishlistItemInput, { container }) => {
     const wishlistService = container.resolve(WISHLIST_MODULE);
 
     const existing = await wishlistService.listWishlistItems({

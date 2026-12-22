@@ -2,6 +2,8 @@
 
 import { sdk } from "@lib/config"
 
+import { getCatalogCacheOptions } from "./cookies"
+
 export type HomeBanner = {
   id: string
   title: string
@@ -13,14 +15,13 @@ export type HomeBanner = {
   rank: number
 }
 
-// Live hero/campaign banners configured in the admin dashboard. Uses a short
-// time-based revalidate (not indefinite force-cache) so banners edited in admin
-// appear on the storefront within ~1 minute without a manual cache bust. Never
+// Live hero/campaign banners configured in the admin dashboard. Refreshed as
+// soon as a banner is saved in admin, with a one-minute lifetime as fallback. Never
 // throws — the home hero falls back to its built-in slides if this fails.
 export const listHomeBanners = async (): Promise<HomeBanner[]> => {
   return await sdk.client
     .fetch<{ banners: HomeBanner[] }>("/store/home-banners", {
-      next: { revalidate: 60 },
+      next: await getCatalogCacheOptions("home-banners"),
     })
     .then(({ banners }) => banners ?? [])
     .catch(() => [])

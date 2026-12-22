@@ -9,7 +9,7 @@ import { HttpTypes } from "@medusajs/types"
 import { clx } from "@modules/common/components/ui"
 import SizeGuide from "@modules/products/components/size-guide"
 import { VariantPrice } from "types/global"
-import { isEqual } from "lodash"
+import isEqual from "lodash/isEqual"
 import {
   useParams,
   usePathname,
@@ -24,6 +24,8 @@ type ProductActionsProps = {
   product: HttpTypes.StoreProduct
   region: HttpTypes.StoreRegion
   disabled?: boolean
+  // The free-shipping threshold written short ("500K"), set in admin.
+  freeShippingLabel: string
 }
 
 const optionsAsKeymap = (
@@ -80,6 +82,7 @@ const PriceBlock = ({ price }: { price: VariantPrice | null }) => {
 export default function ProductActions({
   product,
   disabled,
+  freeShippingLabel,
 }: ProductActionsProps) {
   const router = useRouter()
   const pathname = usePathname()
@@ -351,7 +354,7 @@ export default function ProductActions({
         )}
 
         <p className="text-[11px] uppercase tracking-[0.1em] text-muted">
-          Freeship đơn từ 500K · Đổi trả trong 30 ngày
+          Freeship đơn từ {freeShippingLabel} · Đổi trả trong 30 ngày
         </p>
 
         <MobileActions

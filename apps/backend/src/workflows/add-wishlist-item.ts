@@ -2,16 +2,14 @@ import {
   createWorkflow,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk";
-import { addWishlistItemStep } from "./steps/add-wishlist-item";
-
-type Input = {
-  customer_id: string;
-  product_id: string;
-};
+import {
+  addWishlistItemStep,
+  type AddWishlistItemInput,
+} from "./steps/add-wishlist-item";
 
 export const addWishlistItemWorkflow = createWorkflow(
   "add-wishlist-item",
-  function (input: Input) {
+  function (input: AddWishlistItemInput) {
     const item = addWishlistItemStep(input);
     return new WorkflowResponse({ item });
   }

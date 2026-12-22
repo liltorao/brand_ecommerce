@@ -1,10 +1,17 @@
 "use client"
 
 import { HttpTypes } from "@medusajs/types"
+import dynamic from "next/dynamic"
 import Image from "next/image"
 import { useRef, useState } from "react"
 
-import ImageLightbox from "@modules/products/components/image-lightbox"
+// The zoom viewer (dialog, transitions, pan/zoom) is only needed once a
+// shopper taps a photo, so its code is fetched on first open instead of being
+// shipped with every product page.
+const ImageLightbox = dynamic(
+  () => import("@modules/products/components/image-lightbox"),
+  { ssr: false }
+)
 
 type ImageGalleryProps = {
   images: HttpTypes.StoreProductImage[]
@@ -42,6 +49,8 @@ const buildRows = (count: number): { index: number; wide: boolean }[] => {
 const ImageGallery = ({ images, title }: ImageGalleryProps) => {
   const [activeIndex, setActiveIndex] = useState(0)
   const [lightboxOpen, setLightboxOpen] = useState(false)
+  // Stays true after the first open so the close transition can still play.
+  const [lightboxLoaded, setLightboxLoaded] = useState(false)
   const stripRef = useRef<HTMLDivElement>(null)
 
   if (!images.length) {
@@ -54,6 +63,7 @@ const ImageGallery = ({ images, title }: ImageGalleryProps) => {
 
   const openAt = (index: number) => {
     setActiveIndex(index)
+    setLightboxLoaded(true)
     setLightboxOpen(true)
   }
 
@@ -132,14 +142,16 @@ const ImageGallery = ({ images, title }: ImageGalleryProps) => {
         </div>
       )}
 
-      <ImageLightbox
-        images={images}
-        index={Math.min(activeIndex, images.length - 1)}
-        onIndexChange={syncStrip}
-        open={lightboxOpen}
-        onClose={() => setLightboxOpen(false)}
-        title={title}
-      />
+      {lightboxLoaded && (
+        <ImageLightbox
+          images={images}
+          index={Math.min(activeIndex, images.length - 1)}
+          onIndexChange={syncStrip}
+          open={lightboxOpen}
+          onClose={() => setLightboxOpen(false)}
+          title={title}
+        />
+      )}
     </div>
   )
 }

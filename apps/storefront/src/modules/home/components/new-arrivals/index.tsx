@@ -18,7 +18,7 @@ const TABS: { key: string; label: string }[] = [
   { key: "so-mi", label: "Sơ mi" },
 ]
 
-// Map the wireframe's VN tab labels onto real category names — covers both the
+// Map the VN tab labels onto real category names — covers both the
 // VN fashion catalogue (Áo thun/Hoodie/Sơ mi) and the English demo seed
 // (Shirts/Sweatshirts/Merch/Pants) so the filter reflects live data.
 const matchesTab = (

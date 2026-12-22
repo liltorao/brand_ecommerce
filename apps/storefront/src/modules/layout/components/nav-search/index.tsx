@@ -10,7 +10,7 @@ import { ROUTES } from "@lib/routes"
 import { convertToLocale } from "@lib/util/money"
 import { MagnifyingGlass, XMark } from "@medusajs/icons"
 
-// Header typeahead search (wireframe screen 01): a real inline search that
+// Header typeahead search: a real inline search that
 // fetches product suggestions as you type and shows them in a dropdown — no
 // jump to a separate search page just to see matches. Enter (or "Xem tất cả")
 // still opens the full /search?q= results page; clicking a suggestion goes

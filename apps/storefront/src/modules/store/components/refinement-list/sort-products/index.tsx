@@ -14,7 +14,7 @@ const sortOptions: { value: SortOptions; label: string }[] = [
   { value: "price_desc", label: "Giá: Cao đến Thấp" },
 ]
 
-// Toolbar sort control — styled native <select> to match the wireframe's
+// Toolbar sort control — styled native <select> to match the
 // "Sắp xếp: Mới nhất ▾" pill without building a custom popover (KISS).
 const SortProducts = ({
   "data-testid": dataTestId,

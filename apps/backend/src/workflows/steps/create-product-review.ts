@@ -2,7 +2,7 @@ import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk";
 import { MedusaError } from "@medusajs/framework/utils";
 import { PRODUCT_REVIEW_MODULE } from "../../modules/product-review";
 
-type Input = {
+export type CreateProductReviewInput = {
   product_id: string;
   customer_id?: string | null;
   customer_name?: string | null;
@@ -17,7 +17,7 @@ type Input = {
 // validated here (business rule belongs in the step, not the route).
 export const createProductReviewStep = createStep(
   "create-product-review",
-  async (input: Input, { container }) => {
+  async (input: CreateProductReviewInput, { container }) => {
     if (input.rating < 1 || input.rating > 5) {
       throw new MedusaError(
         MedusaError.Types.INVALID_DATA,

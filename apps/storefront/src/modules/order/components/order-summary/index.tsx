@@ -6,8 +6,8 @@ type OrderSummaryProps = {
   order: HttpTypes.StoreOrder
 }
 
-// Screen 10 "THANH TOÁN" card — subtotal/discount/shipping/total plus the
-// payment method line, merged into a single warm card as in the wireframe.
+// "THANH TOÁN" card — subtotal/discount/shipping/total plus the
+// payment method line, merged into a single warm card.
 const OrderSummary = ({ order }: OrderSummaryProps) => {
   const getAmount = (amount?: number | null) =>
     convertToLocale({ amount: amount ?? 0, currency_code: order.currency_code })

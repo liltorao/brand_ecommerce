@@ -1,12 +1,12 @@
 import { ExecArgs } from "@medusajs/framework/types";
 import { updateProductsWorkflow } from "@medusajs/medusa/core-flows";
+import { productPhotos } from "./shared/vn-product-photos";
 
 // Points the VN fashion products at their self-hosted photos
 // (apps/storefront/public/products/<handle>-<n>.jpg) and makes the first one
 // the thumbnail. For databases seeded before the photos existed; a fresh
 // seed-fashion-vn.ts run already uses the same paths. Idempotent.
 //   npx medusa exec ./src/scripts/set-product-images-vn.ts
-const PHOTOS_PER_PRODUCT = 3;
 const HANDLES = [
   "ao-thun-cotton-basic-nam",
   "ao-thun-oversize-nu",
@@ -18,12 +18,6 @@ const HANDLES = [
   "so-mi-lua-nu",
 ];
 
-const photos = (handle: string) =>
-  Array.from(
-    { length: PHOTOS_PER_PRODUCT },
-    (_, i) => `/products/${handle}-${i + 1}.jpg`
-  );
-
 export default async function setProductImagesVn({ container }: ExecArgs) {
   const query = container.resolve("query");
   const { data: products } = await query.graph({
@@ -33,9 +27,9 @@ export default async function setProductImagesVn({ container }: ExecArgs) {
   });
 
   const updates = products
-    .filter((p) => p.thumbnail !== photos(p.handle)[0])
+    .filter((p) => p.thumbnail !== productPhotos(p.handle)[0])
     .map((p) => {
-      const urls = photos(p.handle);
+      const urls = productPhotos(p.handle);
       return {
         id: p.id,
         thumbnail: urls[0],

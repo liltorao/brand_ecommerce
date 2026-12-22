@@ -14,8 +14,8 @@ type BuyAgainButtonProps = {
 }
 
 // Shared "Mua lại" behavior — re-adds every line item's variant to the cart
-// then navigates to /cart. Used by the account order list (screen 06) and
-// the order-detail action row (screen 10).
+// then navigates to /cart. Used by the account order list and
+// the order-detail action row.
 const BuyAgainButton = ({ order, className, buttonClassName }: BuyAgainButtonProps) => {
   const { countryCode } = useParams() as { countryCode: string }
   const router = useRouter()

@@ -11,7 +11,7 @@ interface AccountLayoutProps {
   children: React.ReactNode
 }
 
-// Screen 06 "Tài khoản" shell — warm background, sidebar (avatar/tier +
+// "Tài khoản" shell — warm background, sidebar (avatar/tier +
 // menu) next to the content card. Wraps every /account/* page, including
 // login (no sidebar shown until authenticated).
 const AccountLayout: React.FC<AccountLayoutProps> = ({

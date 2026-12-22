@@ -23,7 +23,7 @@ type MobileActionsProps = {
   optionsDisabled: boolean
 }
 
-// Sticky bottom add-to-cart bar (design_handoff mobile hi-fi screen 03):
+// Sticky bottom add-to-cart bar:
 // surfaces once the desktop actions block scrolls out of view. Tapping
 // "Chọn phân loại" opens a bottom sheet with the same color/size selectors.
 const MobileActions: React.FC<MobileActionsProps> = ({

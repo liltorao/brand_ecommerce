@@ -1,14 +1,14 @@
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk";
 import { WISHLIST_MODULE } from "../../modules/wishlist";
 
-type Input = {
+export type RemoveWishlistItemInput = {
   customer_id: string;
   product_id: string;
 };
 
 export const removeWishlistItemStep = createStep(
   "remove-wishlist-item",
-  async ({ customer_id, product_id }: Input, { container }) => {
+  async ({ customer_id, product_id }: RemoveWishlistItemInput, { container }) => {
     const wishlistService = container.resolve(WISHLIST_MODULE);
 
     const items = await wishlistService.listWishlistItems({

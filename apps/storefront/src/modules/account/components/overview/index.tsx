@@ -23,7 +23,7 @@ const TABS: { key: OrderStatusBucket | "all"; label: string }[] = [
   { key: "canceled", label: "Đã hủy" },
 ]
 
-// Screen 06 "Tài khoản" main content — order-status tabs + order list. This
+// "Tài khoản" main content — order-status tabs + order list. This
 // is the account landing page (`/account`).
 const Overview = ({ customer, orders }: OverviewProps) => {
   const [activeTab, setActiveTab] = useState<OrderStatusBucket | "all">("all")

@@ -9,8 +9,7 @@ import { SortOptions } from "@modules/store/components/refinement-list/sort-prod
 
 const PRODUCT_LIMIT = 12
 
-// Results header + sort + grid (wireframe screen 07 "results header" /
-// "results grid" — 4-col). Text search uses the store product-list `q`
+// Results header + sort + grid (4-col). Text search uses the store product-list `q`
 // param directly (Medusa's built-in search — MVP per phase-02 notes,
 // Algolia/Meilisearch left for a later iteration).
 export default async function SearchResults({
