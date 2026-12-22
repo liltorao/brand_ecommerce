@@ -1,9 +1,11 @@
+import { FREE_SHIPPING_LABEL } from "@lib/util/free-shipping"
+
 // Store promises as a full-bleed ruled grid: each cell is separated by an ink
 // hairline, with a serif title and one line of copy. Static server component.
 const USPS = [
   {
     key: "shipping",
-    title: "Freeship từ 500K",
+    title: `Freeship từ ${FREE_SHIPPING_LABEL}`,
     desc: "Giao nhanh toàn quốc.",
   },
   {

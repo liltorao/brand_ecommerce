@@ -1,3 +1,5 @@
+import { FREE_SHIPPING_LABEL, FREE_SHIPPING_THRESHOLD } from "@lib/util/free-shipping"
+import { convertToLocale } from "@lib/util/money"
 import { Metadata } from "next"
 
 import { listProducts } from "@lib/data/products"
@@ -18,7 +20,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return {
     title: "Ưu đãi | Puzzles",
     description:
-      "Ưu đãi và quyền lợi thành viên tại Puzzles: freeship, tích điểm, đổi trả 30 ngày cùng các sản phẩm nổi bật.",
+      "Ưu đãi và quyền lợi khi mua sắm tại Puzzles: freeship, đổi trả 30 ngày, thanh toán khi nhận hàng cùng các sản phẩm nổi bật.",
     alternates: { canonical: `/${countryCode}/offers` },
   }
 }
@@ -26,12 +28,11 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 // Quyền lợi có thật (đồng bộ với thanh utility trên header) — không bịa khuyến mãi.
 const BENEFITS = [
   {
-    title: "Freeship đơn từ 500K",
-    body: "Miễn phí giao hàng toàn quốc cho mọi đơn từ 500.000 ₫.",
-  },
-  {
-    title: "Tích điểm thành viên",
-    body: "Nhận điểm thưởng cho mỗi đơn hàng, đổi ưu đãi cho lần mua sau.",
+    title: `Freeship đơn từ ${FREE_SHIPPING_LABEL}`,
+    body: `Miễn phí giao hàng toàn quốc cho mọi đơn từ ${convertToLocale({
+      amount: FREE_SHIPPING_THRESHOLD,
+      currency_code: "vnd",
+    })}.`,
   },
   {
     title: "Đổi trả trong 30 ngày",
@@ -77,14 +78,14 @@ export default async function OffersPage(props: Props) {
           </h1>
           <p className="max-w-xl text-sm leading-relaxed text-white/70 small:text-base">
             Mua sắm tại Puzzles luôn kèm những quyền lợi thiết thực — giao nhanh,
-            đổi trả dễ dàng và tích điểm cho mỗi đơn hàng.
+            đổi trả dễ dàng và thanh toán khi nhận hàng.
           </p>
         </div>
       </section>
 
       {/* Benefits */}
       <section className="content-container py-14 small:py-20">
-        <div className="grid gap-6 small:grid-cols-2 large:grid-cols-4">
+        <div className="grid gap-6 small:grid-cols-3">
           {BENEFITS.map((b) => (
             <div
               key={b.title}

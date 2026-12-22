@@ -1,3 +1,4 @@
+import { shippingSummaryLabel } from "@lib/util/free-shipping"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
 
@@ -25,7 +26,6 @@ const CheckoutSummary = ({ cart }: { cart: HttpTypes.StoreCart }) => {
   const currency_code = cart.currency_code
   const subtotal = cart.item_subtotal ?? 0
   const discountTotal = cart.discount_total ?? 0
-  const shippingTotal = cart.shipping_subtotal ?? 0
   const total = cart.total ?? 0
   const totalItems =
     cart.items?.reduce((acc, item) => acc + item.quantity, 0) ?? 0
@@ -57,11 +57,7 @@ const CheckoutSummary = ({ cart }: { cart: HttpTypes.StoreCart }) => {
         )}
         <Row
           label="Vận chuyển"
-          value={
-            shippingTotal > 0
-              ? convertToLocale({ amount: shippingTotal, currency_code })
-              : "Miễn phí"
-          }
+          value={shippingSummaryLabel(cart)}
         />
       </div>
 

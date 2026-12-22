@@ -1,5 +1,6 @@
 "use client"
 
+import { FREE_SHIPPING_LABEL } from "@lib/util/free-shipping"
 import { useEffect, useState } from "react"
 
 // Black utility strip above the header. Cycles through the store's standing
@@ -11,9 +12,9 @@ const STORAGE_KEY = "puzzles-announcement-dismissed"
 const ROTATE_MS = 4500
 
 const MESSAGES = [
-  "Freeship cho đơn từ 500K",
+  `Freeship cho đơn từ ${FREE_SHIPPING_LABEL}`,
   "Đổi trả trong 30 ngày",
-  "Tích điểm thành viên",
+  "Thanh toán khi nhận hàng (COD)",
 ]
 
 const AnnouncementBar = () => {

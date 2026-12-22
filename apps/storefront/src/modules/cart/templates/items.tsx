@@ -1,11 +1,10 @@
 import repeat from "@lib/util/repeat"
+import { FREE_SHIPPING_THRESHOLD } from "@lib/util/free-shipping"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
 
 import Item from "@modules/cart/components/item"
 
-// Freeship threshold used across the cart preview + full cart page. Kept in
-const FREE_SHIPPING_THRESHOLD = 500000
 
 type ItemsTemplateProps = {
   cart?: HttpTypes.StoreCart

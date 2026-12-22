@@ -1,3 +1,4 @@
+import { FREE_SHIPPING_LABEL } from "@lib/util/free-shipping"
 import { HttpTypes } from "@medusajs/types"
 import { ReactNode } from "react"
 
@@ -26,7 +27,7 @@ const ProductDetails = ({ product }: ProductDetailsProps) => {
 
       <Panel title="Giao hàng & đổi trả">
         <ul className="flex flex-col gap-2">
-          <li>Giao nhanh toàn quốc. Freeship cho đơn từ 500K.</li>
+          <li>Giao nhanh toàn quốc. Freeship cho đơn từ {FREE_SHIPPING_LABEL}.</li>
           <li>Đổi trả trong 30 ngày — miễn phí, không cần lý do.</li>
           <li>Thanh toán khi nhận hàng (COD) hoặc chuyển khoản.</li>
           <li>Sản phẩm được kiểm định trước khi giao.</li>

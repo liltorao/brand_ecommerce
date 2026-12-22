@@ -16,6 +16,7 @@ import {
   updateStoresWorkflow,
 } from "@medusajs/medusa/core-flows";
 import { PRODUCT_REVIEW_MODULE } from "../modules/product-review";
+import { vnShippingPrices } from "./shared/vn-shipping";
 
 // Idempotent Vietnam fashion seed — adds a VN/VND region, VND currency, a VN
 // service zone + shipping option, fashion products (áo thun / hoodie / sơ mi)
@@ -293,7 +294,7 @@ export default async function seedFashionVn({ container }: ExecArgs) {
             service_zone_id: vnZone!.id,
             shipping_profile_id: shippingProfile.id,
             type: o.type,
-            prices: [{ region_id: vnRegion!.id, amount: o.amount }],
+            prices: vnShippingPrices(vnRegion!.id, o.amount),
             rules: [
               { attribute: "enabled_in_store", value: "true", operator: "eq" },
               { attribute: "is_return", value: "false", operator: "eq" },

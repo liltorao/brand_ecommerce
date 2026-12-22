@@ -1,5 +1,6 @@
 "use client"
 
+import { FREE_SHIPPING_LABEL } from "@lib/util/free-shipping"
 import { addToCart } from "@lib/data/cart"
 import { useIntersection } from "@lib/hooks/use-in-view"
 import { flyToTarget } from "@lib/util/fly-to-target"
@@ -351,7 +352,7 @@ export default function ProductActions({
         )}
 
         <p className="text-[11px] uppercase tracking-[0.1em] text-muted">
-          Freeship đơn từ 500K · Đổi trả trong 30 ngày
+          Freeship đơn từ {FREE_SHIPPING_LABEL} · Đổi trả trong 30 ngày
         </p>
 
         <MobileActions

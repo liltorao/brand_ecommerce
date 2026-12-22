@@ -1,3 +1,4 @@
+import { FREE_SHIPPING_LABEL } from "@lib/util/free-shipping"
 import { Metadata } from "next"
 
 import { ROUTES } from "@lib/routes"
@@ -85,7 +86,7 @@ export default function AboutPage() {
         <div className="grid grid-cols-3 gap-4 self-center">
           {[
             { k: "30 ngày", v: "Đổi trả miễn phí" },
-            { k: "500K", v: "Freeship toàn quốc" },
+            { k: FREE_SHIPPING_LABEL, v: "Freeship toàn quốc" },
             { k: "100%", v: "Chất liệu tuyển chọn" },
           ].map((s) => (
             <div
