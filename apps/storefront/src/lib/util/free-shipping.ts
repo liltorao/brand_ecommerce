@@ -18,7 +18,7 @@ export const FREE_SHIPPING_LABEL = `${FREE_SHIPPING_THRESHOLD / 1000}K`
 export const shippingSummaryLabel = (
   cart: Pick<
     HttpTypes.StoreCart,
-    "shipping_methods" | "shipping_subtotal" | "item_subtotal" | "currency_code"
+    "shipping_methods" | "shipping_subtotal" | "item_total" | "currency_code"
   >
 ) => {
   const shippingTotal = cart.shipping_subtotal ?? 0
@@ -28,7 +28,8 @@ export const shippingSummaryLabel = (
       currency_code: cart.currency_code,
     })
   }
-  const qualifies = (cart.item_subtotal ?? 0) >= FREE_SHIPPING_THRESHOLD
+  // item_total (after discounts) is what the backend rule compares.
+  const qualifies = (cart.item_total ?? 0) >= FREE_SHIPPING_THRESHOLD
   if (cart.shipping_methods?.length || qualifies) {
     return "Miễn phí"
   }

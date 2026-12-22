@@ -13,7 +13,9 @@ type ItemsTemplateProps = {
 const ItemsTemplate = ({ cart }: ItemsTemplateProps) => {
   const items = cart?.items
   const totalItems = items?.reduce((acc, item) => acc + item.quantity, 0) || 0
-  const subtotal = cart?.item_subtotal ?? 0
+  // The backend rule compares item_total (items after discounts), so the
+  // progress bar must use the same figure.
+  const subtotal = cart?.item_total ?? 0
   const remaining = Math.max(FREE_SHIPPING_THRESHOLD - subtotal, 0)
   const progress = Math.min((subtotal / FREE_SHIPPING_THRESHOLD) * 100, 100)
 
