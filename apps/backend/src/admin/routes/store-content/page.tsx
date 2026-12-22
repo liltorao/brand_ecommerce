@@ -22,6 +22,7 @@ type StorefrontContent = {
     cta_label: string;
     link_url: string;
     image_url: string;
+    video_url?: string;
   };
   offers: {
     hero_title: string;
@@ -46,8 +47,11 @@ type ContentResponse = { content: StorefrontContent };
 
 const QUERY_KEY = ["admin-store-content"];
 
-// True when any text anywhere in the document is blank (numbers and nulls
-// are validated separately).
+// Fields that may be left empty.
+const OPTIONAL_KEYS = new Set(["video_url"]);
+
+// True when any required text anywhere in the document is blank (numbers and
+// nulls are validated separately).
 const hasBlankText = (value: unknown): boolean => {
   if (typeof value === "string") {
     return !value.trim();
@@ -56,7 +60,9 @@ const hasBlankText = (value: unknown): boolean => {
     return value.some(hasBlankText);
   }
   if (value && typeof value === "object") {
-    return Object.values(value).some(hasBlankText);
+    return Object.entries(value).some(
+      ([key, v]) => !OPTIONAL_KEYS.has(key) && hasBlankText(v)
+    );
   }
   return false;
 };
@@ -340,6 +346,17 @@ const StoreContentPage = () => {
             </Text>
           </div>
         </div>
+        <TextField
+          label="Video nền (đường dẫn .mp4, không bắt buộc)"
+          value={form.story.video_url ?? ""}
+          maxLength={500}
+          onChange={(video_url) => setStory({ video_url })}
+        />
+        <Text size="small" className="text-ui-fg-subtle">
+          Video chạy im lặng, lặp lại phía trên ảnh khi khối này nằm trong màn
+          hình. Để trống nếu chỉ muốn dùng ảnh. Có thể tải video lên ở "Tuỳ
+          chỉnh ảnh" → Banner rồi dán đường dẫn vào đây.
+        </Text>
       </Section>
 
       <Section

@@ -61,7 +61,9 @@ export const getCollectionByHandle = async (
 
   return await sdk.client
     .fetch<HttpTypes.StoreCollectionListResponse>(`/store/collections`, {
-      query: { handle, fields: "metadata,*products" },
+      // A bare field list replaces the defaults, so title and handle must be
+      // named here too or the page renders without them.
+      query: { handle, fields: "id,title,handle,metadata,*products" },
       next,
     })
     .then(({ collections }) => collections[0] || null)

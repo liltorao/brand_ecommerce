@@ -1,0 +1,18 @@
+Background video loops used on the storefront. All clips come from Mixkit and
+were published under the "Mixkit Stock Video Free License" (free for
+commercial and personal use, no attribution required) — checked on each
+clip's page on 2026-12-22. Mixkit also lists clips under a "Restricted
+License" (personal use only); do not use those.
+
+Each file is a re-encode of the first 10 seconds of the source: 1280x720,
+24 fps, H.264, no audio track, "faststart" so it plays while downloading.
+
+File                      Source (mixkit.co/free-stock-video/…)                                         Used for
+hero-editorial.mp4        woman-modeling-a-short-black-dress-805                                        home hero, first built-in slide
+story-studio.mp4          creative-studio-for-a-fashion-shoot-with-a-photographer-and-model-50639      home brand-story block (default)
+campaign-noel-2026.mp4    christmas-tree-with-ornaments-2710                                            collection "Noel 2026" hero + home "Theo mùa" panel
+
+These are placeholder brand visuals. Replace with your own footage when
+available: keep clips short (about 10 s), silent and under ~3 MB, give a
+replacement a NEW filename, and update the reference (admin banner, admin
+"Nội dung cửa hàng", collection `hero_video`, or the code fallback).

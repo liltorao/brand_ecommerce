@@ -31,6 +31,7 @@ export const SaveStorefrontContentSchema = z.object({
     cta_label: line(40),
     link_url: line(200),
     image_url: line(500),
+    video_url: z.string().trim().max(500).optional(),
   }),
   offers: z.object({
     hero_title: line(80),

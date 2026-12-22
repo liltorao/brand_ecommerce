@@ -9,6 +9,7 @@ export const CreateHomeBannerSchema = z.object({
   subtitle: z.string().nullish(),
   cta_label: z.string().nullish(),
   image_url: z.string().min(1, "Ảnh banner là bắt buộc."),
+  video_url: z.string().max(500).nullish(),
   link_url: z.string().min(1, "Link đích là bắt buộc."),
   rank: z.coerce.number().int().optional(),
   is_active: z.boolean().optional(),

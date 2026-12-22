@@ -5,6 +5,7 @@ import { useCallback } from "react"
 import type { CSSProperties } from "react"
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { colorSwatchHex } from "@modules/products/components/product-actions/color-map"
 import { buildSearchParams } from "@modules/store/utils/search-params"
 
 import PriceRange from "./price-range"
@@ -35,8 +36,11 @@ type RefinementListProps = {
 const currencyFormat = (value: number) =>
   new Intl.NumberFormat("vi-VN").format(Math.round(value))
 
+// Colour names are Vietnamese ("Đỏ đô"), which CSS cannot read, so the dot
+// uses the same name → hex map as the product page. Unknown names fall back to
+// the raw value in case it is already a CSS colour.
 const colorSwatchStyle = (value: string): CSSProperties => ({
-  backgroundColor: value.toLowerCase(),
+  backgroundColor: colorSwatchHex(value) ?? value.toLowerCase(),
 })
 
 // Left filter rail: DANH MỤC / KÍCH CỠ /

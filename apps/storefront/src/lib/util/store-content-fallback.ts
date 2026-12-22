@@ -14,6 +14,7 @@ export type StorefrontContent = {
     cta_label: string
     link_url: string
     image_url: string
+    video_url?: string
   }
   offers: {
     hero_title: string
@@ -63,6 +64,7 @@ export const STOREFRONT_CONTENT_FALLBACK: StorefrontContent = {
     cta_label: "Khám phá câu chuyện",
     link_url: "/about",
     image_url: "/hero/story.jpg",
+    video_url: "/video/story-studio.mp4",
   },
   offers: {
     hero_title: "Ưu đãi & Quyền lợi",
