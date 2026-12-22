@@ -1,4 +1,5 @@
 import { listCollections } from "@lib/data/collections"
+import { readCampaign } from "@lib/util/collection-campaign"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Image from "next/image"
 
@@ -12,9 +13,15 @@ const collectionThumb = (metadata: Record<string, unknown> | null): string | nul
 }
 
 const CollectionsShowcase = async () => {
-  const { collections } = await listCollections({ limit: "4" })
+  const { collections: all } = await listCollections()
 
-  if (!collections?.length) {
+  // Collections in season already have their own "Theo mùa" block higher on
+  // the page, so this row shows the year-round ones.
+  const collections = (all || [])
+    .filter((collection) => !readCampaign(collection.metadata).inSeason)
+    .slice(0, 4)
+
+  if (!collections.length) {
     return null
   }
 

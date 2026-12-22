@@ -52,7 +52,7 @@ cardigan-len-kem-nu-3.jpg          https://images.unsplash.com/photo-16367045932
 ao-dai-cach-tan-do-1.jpg           https://images.unsplash.com/photo-1670167873068-7cf4004c1e7f
 ao-dai-cach-tan-do-2.jpg           https://images.unsplash.com/photo-1670167873087-a19fb0dee3a0
 ao-dai-cach-tan-do-3.jpg           https://images.unsplash.com/photo-1670167872868-445c60d2a15b
-so-mi-linen-trang-nam-1.jpg        https://images.unsplash.com/photo-1627686011747-74adda3d2343
+so-mi-linen-trang-nam-1.jpg        https://images.unsplash.com/photo-1772583435283-b07bc9950497
 so-mi-linen-trang-nam-2.jpg        https://images.unsplash.com/photo-1630952323180-98ad9a192e46
 so-mi-linen-trang-nam-3.jpg        https://images.unsplash.com/photo-1529284607059-de6f2f0e661f
 blazer-oversize-be-nu-1.jpg        https://images.unsplash.com/photo-1747817330505-20c1ac06b5b3
