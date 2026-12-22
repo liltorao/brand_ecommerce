@@ -55,7 +55,7 @@ export default async function Home(props: {
       <NewArrivals region={region} />
       <CollectionsShowcase />
       <Lookbook />
-      <SocialFeed countryCode={countryCode} />
+      <SocialFeed />
       <UspStrip />
     </>
   )

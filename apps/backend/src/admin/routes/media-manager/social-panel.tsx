@@ -1,4 +1,4 @@
-import { Photo, Plus, PencilSquare, Trash, Spinner, XMark } from "@medusajs/icons";
+import { Photo, Plus, PencilSquare, Trash, Spinner } from "@medusajs/icons";
 import {
   Badge,
   Button,
@@ -14,7 +14,6 @@ import {
   Switch,
   Table,
   Text,
-  Textarea,
   toast,
 } from "@medusajs/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -24,8 +23,9 @@ import { sdk } from "../../lib/sdk";
 
 // Customer outfit posts shown as a moving strip on the storefront home page.
 // An operator picks a post a customer made on social media, asks for their
-// agreement, then adds it here: photo, link back to the post, the account
-// name and the products worn.
+// agreement, then adds it here: photo, account name and a link back to the
+// post. The storefront shows each one as a small post card (account name
+// above the photo).
 
 type Platform = "instagram" | "tiktok" | "facebook";
 
@@ -35,17 +35,12 @@ const PLATFORM_LABEL: Record<Platform, string> = {
   facebook: "Facebook",
 };
 
-// A post can tag at most this many products (matches the API validator).
-const MAX_PRODUCTS = 4;
-
 type SocialPost = {
   id: string;
   image_url: string;
   platform: Platform;
   post_url: string | null;
   author_handle: string | null;
-  caption: string | null;
-  product_handles: string[] | null;
   permission_confirmed: boolean;
   rank: number;
   is_active: boolean;
@@ -58,8 +53,6 @@ type PostForm = {
   platform: Platform;
   post_url: string;
   author_handle: string;
-  caption: string;
-  product_handles: string[];
   permission_confirmed: boolean;
   rank: number;
   is_active: boolean;
@@ -70,8 +63,6 @@ const EMPTY_FORM: PostForm = {
   platform: "instagram",
   post_url: "",
   author_handle: "",
-  caption: "",
-  product_handles: [],
   permission_confirmed: false,
   rank: 0,
   is_active: true,
@@ -86,25 +77,11 @@ const SocialPanel = () => {
   const [form, setForm] = useState<PostForm>(EMPTY_FORM);
   const [uploading, setUploading] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
-  const [productSearch, setProductSearch] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
 
   const { data, isLoading } = useQuery<PostsResponse>({
     queryKey: QUERY_KEY,
     queryFn: () => sdk.client.fetch("/admin/social-posts"),
-  });
-
-  // Product lookup for tagging: searched by name as the operator types.
-  const search = productSearch.trim();
-  const { data: found, isFetching: searching } = useQuery({
-    queryKey: ["admin-social-product-search", search],
-    queryFn: () =>
-      sdk.admin.product.list({
-        q: search,
-        limit: 6,
-        fields: "id,title,handle",
-      }),
-    enabled: open && search.length >= 2,
   });
 
   const invalidate = () => queryClient.invalidateQueries({ queryKey: QUERY_KEY });
@@ -116,8 +93,6 @@ const SocialPanel = () => {
         platform: payload.platform,
         post_url: payload.post_url.trim() || null,
         author_handle: payload.author_handle.trim() || null,
-        caption: payload.caption.trim() || null,
-        product_handles: payload.product_handles,
         rank: Number(payload.rank) || 0,
         is_active: payload.is_active,
       };
@@ -157,7 +132,6 @@ const SocialPanel = () => {
   const openCreate = () => {
     setEditing(null);
     setForm(EMPTY_FORM);
-    setProductSearch("");
     setOpen(true);
   };
 
@@ -168,13 +142,10 @@ const SocialPanel = () => {
       platform: post.platform,
       post_url: post.post_url ?? "",
       author_handle: post.author_handle ?? "",
-      caption: post.caption ?? "",
-      product_handles: post.product_handles ?? [],
       permission_confirmed: post.permission_confirmed,
       rank: post.rank,
       is_active: post.is_active,
     });
-    setProductSearch("");
     setOpen(true);
   };
 
@@ -191,22 +162,6 @@ const SocialPanel = () => {
     }
   };
 
-  const addProduct = (handle: string) => {
-    setForm((f) =>
-      f.product_handles.includes(handle) ||
-      f.product_handles.length >= MAX_PRODUCTS
-        ? f
-        : { ...f, product_handles: [...f.product_handles, handle] }
-    );
-    setProductSearch("");
-  };
-
-  const removeProduct = (handle: string) =>
-    setForm((f) => ({
-      ...f,
-      product_handles: f.product_handles.filter((h) => h !== handle),
-    }));
-
   const posts = data?.posts ?? [];
   // Bundled sample photos are storefront paths (/social/…); the admin runs on
   // the backend origin and can only preview uploaded (absolute) URLs.
@@ -215,6 +170,8 @@ const SocialPanel = () => {
     !form.post_url.trim() || /^https:\/\//.test(form.post_url.trim());
   const canSave =
     !!form.image_url &&
+    // The account name is the only text the storefront card shows.
+    !!form.author_handle.trim().replace(/^@+/, "") &&
     postUrlValid &&
     (!!editing || form.permission_confirmed) &&
     !uploading &&
@@ -252,7 +209,6 @@ const SocialPanel = () => {
             <Table.Row>
               <Table.HeaderCell>Ảnh</Table.HeaderCell>
               <Table.HeaderCell>Tài khoản</Table.HeaderCell>
-              <Table.HeaderCell>Sản phẩm</Table.HeaderCell>
               <Table.HeaderCell>Thứ tự</Table.HeaderCell>
               <Table.HeaderCell>Trạng thái</Table.HeaderCell>
               <Table.HeaderCell />
@@ -283,11 +239,6 @@ const SocialPanel = () => {
                       {PLATFORM_LABEL[p.platform]}
                     </span>
                   </div>
-                </Table.Cell>
-                <Table.Cell>
-                  <span className="text-ui-fg-subtle text-xs">
-                    {(p.product_handles ?? []).join(", ") || "—"}
-                  </span>
                 </Table.Cell>
                 <Table.Cell>{p.rank}</Table.Cell>
                 <Table.Cell>
@@ -406,7 +357,7 @@ const SocialPanel = () => {
                     </Select.Content>
                   </Select>
                 </Field>
-                <Field label="Tên tài khoản">
+                <Field label="Tên tài khoản *">
                   <Input
                     value={form.author_handle}
                     maxLength={60}
@@ -429,72 +380,6 @@ const SocialPanel = () => {
                   <Text size="small" className="text-ui-fg-error">
                     Link phải bắt đầu bằng https://
                   </Text>
-                )}
-              </Field>
-
-              <Field label="Mô tả ngắn (dùng làm mô tả ảnh)">
-                <Textarea
-                  value={form.caption}
-                  maxLength={200}
-                  onChange={(e) => setForm({ ...form, caption: e.target.value })}
-                  placeholder="Áo len đỏ phối quần jeans ống rộng"
-                />
-              </Field>
-
-              {/* Products worn */}
-              <Field label={`Sản phẩm trong outfit (tối đa ${MAX_PRODUCTS})`}>
-                {form.product_handles.length > 0 && (
-                  <div className="flex flex-wrap gap-2">
-                    {form.product_handles.map((handle) => (
-                      <span
-                        key={handle}
-                        className="flex items-center gap-1 rounded-md bg-ui-bg-subtle px-2 py-1 text-xs"
-                      >
-                        {handle}
-                        <button
-                          type="button"
-                          aria-label={`Bỏ ${handle}`}
-                          onClick={() => removeProduct(handle)}
-                        >
-                          <XMark />
-                        </button>
-                      </span>
-                    ))}
-                  </div>
-                )}
-                {form.product_handles.length < MAX_PRODUCTS && (
-                  <Input
-                    value={productSearch}
-                    onChange={(e) => setProductSearch(e.target.value)}
-                    placeholder="Gõ tên sản phẩm để tìm…"
-                  />
-                )}
-                {search.length >= 2 && (
-                  <div className="flex flex-col rounded-md border border-ui-border-base">
-                    {searching && !found ? (
-                      <Text size="small" className="text-ui-fg-subtle px-3 py-2">
-                        Đang tìm…
-                      </Text>
-                    ) : (found?.products ?? []).length === 0 ? (
-                      <Text size="small" className="text-ui-fg-subtle px-3 py-2">
-                        Không tìm thấy sản phẩm.
-                      </Text>
-                    ) : (
-                      (found?.products ?? []).map((product) => (
-                        <button
-                          key={product.id}
-                          type="button"
-                          className="px-3 py-2 text-left text-sm hover:bg-ui-bg-subtle-hover"
-                          onClick={() => addProduct(product.handle)}
-                        >
-                          {product.title}
-                          <span className="text-ui-fg-subtle ml-2 text-xs">
-                            {product.handle}
-                          </span>
-                        </button>
-                      ))
-                    )}
-                  </div>
                 )}
               </Field>
 
