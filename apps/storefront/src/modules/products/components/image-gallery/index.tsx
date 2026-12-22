@@ -33,10 +33,12 @@ const buildRows = (count: number): { index: number; wide: boolean }[] => {
   return tiles
 }
 
-// PDP gallery. Desktop: every photo is visible at once in a two-column grid
-// that scrolls with the page while the buy panel stays pinned. Mobile: a
-// swipeable full-width strip with a position indicator. Clicking any photo
-// opens the zoomable fullscreen viewer. Fixed 2:3 boxes avoid layout shift.
+// PDP gallery. One set of photo tiles serves both layouts, switched by CSS
+// alone: a swipeable full-width strip with a position indicator on mobile, a
+// two-column grid that scrolls with the page on desktop. Rendering the photos
+// once matters for speed — a second, hidden copy would still be preloaded and
+// downloaded. Clicking any photo opens the zoomable fullscreen viewer. Fixed
+// 2:3 boxes avoid layout shift.
 const ImageGallery = ({ images, title }: ImageGalleryProps) => {
   const [activeIndex, setActiveIndex] = useState(0)
   const [lightboxOpen, setLightboxOpen] = useState(false)
@@ -56,6 +58,7 @@ const ImageGallery = ({ images, title }: ImageGalleryProps) => {
   }
 
   // The lightbox can change the active photo; keep the mobile strip in step.
+  // On desktop the container does not scroll, so this is a no-op there.
   const syncStrip = (index: number) => {
     setActiveIndex(index)
     const strip = stripRef.current
@@ -73,8 +76,11 @@ const ImageGallery = ({ images, title }: ImageGalleryProps) => {
 
   return (
     <div>
-      {/* Desktop grid */}
-      <div className="hidden small:grid grid-cols-2 gap-3">
+      <div
+        ref={stripRef}
+        onScroll={onStripScroll}
+        className="-mx-6 flex snap-x snap-mandatory overflow-x-auto no-scrollbar small:mx-0 small:grid small:grid-cols-2 small:gap-3 small:overflow-visible"
+      >
         {buildRows(images.length).map(({ index, wide }) => {
           const image = images[index]
           return (
@@ -82,8 +88,8 @@ const ImageGallery = ({ images, title }: ImageGalleryProps) => {
               key={image.id}
               type="button"
               onClick={() => openAt(index)}
-              className={`relative aspect-[2/3] w-full overflow-hidden bg-surface cursor-zoom-in ${
-                wide ? "col-span-2" : ""
+              className={`relative aspect-[2/3] w-full shrink-0 snap-center overflow-hidden bg-surface small:cursor-zoom-in ${
+                wide ? "small:col-span-2" : ""
               }`}
               aria-label={`Phóng to ảnh ${index + 1}`}
             >
@@ -93,12 +99,13 @@ const ImageGallery = ({ images, title }: ImageGalleryProps) => {
                   src={image.url}
                   alt={`${title} — ảnh ${index + 1}`}
                   fill
-                  priority={index < 2}
+                  // Only the first photo is the LCP candidate in either layout.
+                  priority={index === 0}
                   quality={85}
                   sizes={
                     wide
-                      ? "(max-width: 1440px) 62vw, 900px"
-                      : "(max-width: 1440px) 31vw, 450px"
+                      ? "(max-width: 1023px) 100vw, (max-width: 1440px) 62vw, 900px"
+                      : "(max-width: 1023px) 100vw, (max-width: 1440px) 31vw, 450px"
                   }
                   className="object-cover object-center"
                 />
@@ -108,54 +115,22 @@ const ImageGallery = ({ images, title }: ImageGalleryProps) => {
         })}
       </div>
 
-      {/* Mobile swipe strip — bleeds to the screen edges */}
-      <div className="small:hidden -mx-6">
-        <div
-          ref={stripRef}
-          onScroll={onStripScroll}
-          className="flex snap-x snap-mandatory overflow-x-auto no-scrollbar"
-        >
+      {images.length > 1 && (
+        <div className="flex small:hidden items-center justify-center gap-1.5 mt-4">
           {images.map((image, index) => (
             <button
               key={image.id}
               type="button"
-              onClick={() => openAt(index)}
-              className="relative aspect-[2/3] w-full shrink-0 snap-center overflow-hidden bg-surface"
-              aria-label={`Phóng to ảnh ${index + 1}`}
-            >
-              <div className="absolute inset-0 img-skeleton" aria-hidden />
-              {image.url && (
-                <Image
-                  src={image.url}
-                  alt={`${title} — ảnh ${index + 1}`}
-                  fill
-                  priority={index === 0}
-                  quality={85}
-                  sizes="100vw"
-                  className="object-cover object-center"
-                />
-              )}
-            </button>
+              onClick={() => syncStrip(index)}
+              aria-label={`Ảnh ${index + 1}`}
+              aria-current={index === activeIndex}
+              className={`h-px transition-all ${
+                index === activeIndex ? "w-8 bg-ink" : "w-4 bg-line-strong"
+              }`}
+            />
           ))}
         </div>
-
-        {images.length > 1 && (
-          <div className="flex items-center justify-center gap-1.5 mt-4">
-            {images.map((image, index) => (
-              <button
-                key={image.id}
-                type="button"
-                onClick={() => syncStrip(index)}
-                aria-label={`Ảnh ${index + 1}`}
-                aria-current={index === activeIndex}
-                className={`h-px transition-all ${
-                  index === activeIndex ? "w-8 bg-ink" : "w-4 bg-line-strong"
-                }`}
-              />
-            ))}
-          </div>
-        )}
-      </div>
+      )}
 
       <ImageLightbox
         images={images}
