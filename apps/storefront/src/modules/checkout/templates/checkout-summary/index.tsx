@@ -22,7 +22,13 @@ const Row = ({
   </div>
 )
 
-const CheckoutSummary = ({ cart }: { cart: HttpTypes.StoreCart }) => {
+const CheckoutSummary = ({
+  cart,
+  freeShippingThreshold,
+}: {
+  cart: HttpTypes.StoreCart
+  freeShippingThreshold: number
+}) => {
   const currency_code = cart.currency_code
   const subtotal = cart.item_subtotal ?? 0
   const discountTotal = cart.discount_total ?? 0
@@ -57,7 +63,7 @@ const CheckoutSummary = ({ cart }: { cart: HttpTypes.StoreCart }) => {
         )}
         <Row
           label="Vận chuyển"
-          value={shippingSummaryLabel(cart)}
+          value={shippingSummaryLabel(cart, freeShippingThreshold)}
         />
       </div>
 

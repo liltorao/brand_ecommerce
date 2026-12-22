@@ -1,33 +1,28 @@
+import { getStorefrontContent } from "@lib/data/store-content"
 import { ROUTES } from "@lib/routes"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 // "Mua theo giá" shortcut row under the hero: outlined boxes that open the
 // store listing pre-filtered by price band. The bands use the listing's own
 // minPrice/maxPrice search params (VND, stored as-is), so every link lands on
-// a real filtered result rather than a separate page.
-//
-// The bands are sized to the current catalogue (roughly 199.000₫–449.000₫) so
-// that each one returns products; revisit them when the price range moves.
-const BANDS: { label: string; min?: number; max?: number }[] = [
-  { label: "Dưới 250K", max: 250000 },
-  { label: "250K – 350K", min: 250000, max: 350000 },
-  { label: "350K – 400K", min: 350000, max: 400000 },
-  { label: "Trên 400K", min: 400000 },
-]
-
-const hrefFor = ({ min, max }: { min?: number; max?: number }) => {
+// a real filtered result rather than a separate page. The operator sets the
+// bands in admin → "Nội dung cửa hàng" and should resize them when the
+// catalogue's price range moves, so each one still returns products.
+const hrefFor = ({ min, max }: { min: number | null; max: number | null }) => {
   const params = new URLSearchParams()
-  if (min !== undefined) params.set("minPrice", String(min))
-  if (max !== undefined) params.set("maxPrice", String(max))
+  if (min !== null) params.set("minPrice", String(min))
+  if (max !== null) params.set("maxPrice", String(max))
   return `${ROUTES.store}?${params.toString()}`
 }
 
-const PriceLinks = () => {
+const PriceLinks = async () => {
+  const { price_bands } = await getStorefrontContent()
+
   return (
     <section className="content-container py-10 small:py-14">
       <h2 className="section-label">Mua theo giá</h2>
       <ul className="mx-auto mt-6 grid max-w-[640px] grid-cols-2 gap-2 xsmall:grid-cols-4">
-        {BANDS.map((band) => (
+        {price_bands.map((band) => (
           <li key={band.label}>
             <LocalizedClientLink
               href={hrefFor(band)}

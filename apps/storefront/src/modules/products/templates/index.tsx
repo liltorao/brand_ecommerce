@@ -1,3 +1,4 @@
+import { getStorefrontContent } from "@lib/data/store-content"
 import { Suspense } from "react"
 
 import ImageGallery from "@modules/products/components/image-gallery"
@@ -40,7 +41,10 @@ const ProductTemplate = async ({
   }
 
   const primaryCategory = product.categories?.[0]
-  const reviewData = await listProductReviews(product.id)
+  const [reviewData, { free_shipping_label }] = await Promise.all([
+    listProductReviews(product.id),
+    getStorefrontContent(),
+  ])
 
   // SEO structured data (schema.org). AggregateRating is powered by the
   // productReview backend module; Offer price comes from the region variant price.
@@ -120,10 +124,15 @@ const ProductTemplate = async ({
                   disabled={true}
                   product={product}
                   region={region}
+                  freeShippingLabel={free_shipping_label}
                 />
               }
             >
-              <ProductActionsWrapper id={product.id} region={region} />
+              <ProductActionsWrapper
+                id={product.id}
+                region={region}
+                freeShippingLabel={free_shipping_label}
+              />
             </Suspense>
             <ProductDetails product={product} />
           </div>

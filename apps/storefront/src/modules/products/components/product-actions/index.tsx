@@ -1,6 +1,5 @@
 "use client"
 
-import { FREE_SHIPPING_LABEL } from "@lib/util/free-shipping"
 import { addToCart } from "@lib/data/cart"
 import { useIntersection } from "@lib/hooks/use-in-view"
 import { flyToTarget } from "@lib/util/fly-to-target"
@@ -25,6 +24,8 @@ type ProductActionsProps = {
   product: HttpTypes.StoreProduct
   region: HttpTypes.StoreRegion
   disabled?: boolean
+  // The free-shipping threshold written short ("500K"), set in admin.
+  freeShippingLabel: string
 }
 
 const optionsAsKeymap = (
@@ -81,6 +82,7 @@ const PriceBlock = ({ price }: { price: VariantPrice | null }) => {
 export default function ProductActions({
   product,
   disabled,
+  freeShippingLabel,
 }: ProductActionsProps) {
   const router = useRouter()
   const pathname = usePathname()
@@ -352,7 +354,7 @@ export default function ProductActions({
         )}
 
         <p className="text-[11px] uppercase tracking-[0.1em] text-muted">
-          Freeship đơn từ {FREE_SHIPPING_LABEL} · Đổi trả trong 30 ngày
+          Freeship đơn từ {freeShippingLabel} · Đổi trả trong 30 ngày
         </p>
 
         <MobileActions

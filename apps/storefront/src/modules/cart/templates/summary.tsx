@@ -9,6 +9,7 @@ import { HttpTypes } from "@medusajs/types"
 
 type SummaryProps = {
   cart: HttpTypes.StoreCart
+  freeShippingThreshold: number
 }
 
 function getCheckoutStep(cart: HttpTypes.StoreCart) {
@@ -38,7 +39,7 @@ const Row = ({
   </div>
 )
 
-const Summary = ({ cart }: SummaryProps) => {
+const Summary = ({ cart, freeShippingThreshold }: SummaryProps) => {
   const step = getCheckoutStep(cart)
   const currency_code = cart.currency_code
 
@@ -71,7 +72,7 @@ const Summary = ({ cart }: SummaryProps) => {
         )}
         <Row
           label="Phí vận chuyển"
-          value={shippingSummaryLabel(cart)}
+          value={shippingSummaryLabel(cart, freeShippingThreshold)}
         />
       </div>
 

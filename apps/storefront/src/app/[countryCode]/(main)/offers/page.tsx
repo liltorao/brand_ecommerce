@@ -1,5 +1,4 @@
-import { FREE_SHIPPING_LABEL, FREE_SHIPPING_THRESHOLD } from "@lib/util/free-shipping"
-import { convertToLocale } from "@lib/util/money"
+import { getStorefrontContent } from "@lib/data/store-content"
 import { Metadata } from "next"
 
 import { listProducts } from "@lib/data/products"
@@ -25,28 +24,12 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   }
 }
 
-// Quyền lợi có thật (đồng bộ với thanh utility trên header) — không bịa khuyến mãi.
-const BENEFITS = [
-  {
-    title: `Freeship đơn từ ${FREE_SHIPPING_LABEL}`,
-    body: `Miễn phí giao hàng toàn quốc cho mọi đơn từ ${convertToLocale({
-      amount: FREE_SHIPPING_THRESHOLD,
-      currency_code: "vnd",
-    })}.`,
-  },
-  {
-    title: "Đổi trả trong 30 ngày",
-    body: "Không vừa ý? Đổi hoặc trả trong vòng 30 ngày, thủ tục đơn giản.",
-  },
-  {
-    title: "Thanh toán COD",
-    body: "Thanh toán khi nhận hàng — kiểm tra sản phẩm trước khi trả tiền.",
-  },
-]
-
 export default async function OffersPage(props: Props) {
   const { countryCode } = await props.params
-  const region = await getRegion(countryCode)
+  const [region, { offers }] = await Promise.all([
+    getRegion(countryCode),
+    getStorefrontContent(),
+  ])
 
   let featured: HttpTypes.StoreProduct[] = []
   if (region) {
@@ -74,19 +57,20 @@ export default async function OffersPage(props: Props) {
             Dành cho bạn
           </span>
           <h1 className="font-display text-3xl font-normal uppercase tracking-tight text-white small:text-5xl">
-            Ưu đãi &amp; Quyền lợi
+            {offers.hero_title}
           </h1>
           <p className="max-w-xl text-sm leading-relaxed text-white/70 small:text-base">
-            Mua sắm tại Puzzles luôn kèm những quyền lợi thiết thực — giao nhanh,
-            đổi trả dễ dàng và thanh toán khi nhận hàng.
+            {offers.hero_body}
           </p>
         </div>
       </section>
 
       {/* Benefits */}
       <section className="content-container py-14 small:py-20">
+        {/* Benefit cards come from admin → "Nội dung cửa hàng"; list only what
+            the store really does. */}
         <div className="grid gap-6 small:grid-cols-3">
-          {BENEFITS.map((b) => (
+          {offers.benefits.map((b) => (
             <div
               key={b.title}
               className="flex flex-col gap-2 rounded-none border border-line bg-paper p-6"
