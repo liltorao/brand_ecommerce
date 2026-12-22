@@ -2,6 +2,7 @@ import { ExecArgs } from "@medusajs/framework/types";
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils";
 import {
   createCollectionsWorkflow,
+  updateCollectionsWorkflow,
   updateProductsWorkflow,
 } from "@medusajs/medusa/core-flows";
 
@@ -28,7 +29,7 @@ const COLLECTIONS: SeedCollection[] = [
     handle: "thu-dong-2026",
     description:
       "Giữ ấm mà vẫn chất — hoodie nỉ bông, áo khoác và layer cho mùa lạnh.",
-    thumbnail: "/hero/hero-collection.jpg",
+    thumbnail: "/hero/cover-thu-dong.jpg",
     productHandles: ["hoodie-ni-bong-unisex", "hoodie-zip-basic"],
   },
   {
@@ -36,27 +37,36 @@ const COLLECTIONS: SeedCollection[] = [
     handle: "everyday-basics",
     description:
       "Tủ đồ nền tảng: áo thun cotton form chuẩn, mặc bền theo năm tháng.",
-    thumbnail: "/hero/collection-basics.jpg",
+    thumbnail: "/hero/cover-basics.jpg",
     productHandles: ["ao-thun-cotton-basic-nam", "ao-thun-oversize-nu"],
   },
   {
     title: "Đường Phố",
     handle: "duong-pho",
     description: "Tinh thần streetwear năng động, cá tính cho ngày dạo phố.",
-    thumbnail: "/hero/collection-street.jpg",
+    thumbnail: "/hero/cover-street.jpg",
     productHandles: ["hoodie-croptop-nu"],
   },
   {
     title: "Công Sở",
     handle: "cong-so",
     description: "Thanh lịch, chỉn chu — sơ mi và polo cho môi trường công sở.",
-    thumbnail: "/hero/banner-women.jpg",
+    thumbnail: "/hero/cover-office.jpg",
     productHandles: [
       "ao-polo-cotton-cao-cap",
       "so-mi-oxford-dai-tay-nam",
       "so-mi-lua-nu",
     ],
   },
+];
+
+// Bundled covers that shipped with earlier versions of this seed and no longer
+// exist in the storefront's public/hero folder.
+const RETIRED_COVERS = [
+  "/hero/hero-collection.jpg",
+  "/hero/collection-basics.jpg",
+  "/hero/collection-street.jpg",
+  "/hero/banner-women.jpg",
 ];
 
 export default async function seedCollectionsVn({ container }: ExecArgs) {
@@ -67,11 +77,27 @@ export default async function seedCollectionsVn({ container }: ExecArgs) {
 
   const { data: existing } = await query.graph({
     entity: "product_collection",
-    fields: ["id", "handle"],
+    fields: ["id", "handle", "metadata"],
   });
   const byHandle = new Map<string, string>(
     existing.map((c) => [c.handle, c.id])
   );
+
+  // Move existing collections off the retired bundled covers. A cover the
+  // operator set themselves (an upload, or any other path) is left alone.
+  for (const c of COLLECTIONS) {
+    const current = existing.find((e) => e.handle === c.handle);
+    const cover = current?.metadata?.thumbnail;
+    if (!current || typeof cover !== "string") continue;
+    if (!RETIRED_COVERS.includes(cover)) continue;
+    await updateCollectionsWorkflow(container).run({
+      input: {
+        selector: { id: current.id },
+        update: { metadata: { ...current.metadata, thumbnail: c.thumbnail } },
+      },
+    });
+    logger.info(`[seed-collections] Cập nhật ảnh bìa: ${c.title}`);
+  }
 
   const toCreate = COLLECTIONS.filter((c) => !byHandle.has(c.handle));
   if (toCreate.length) {

@@ -1,0 +1,36 @@
+Product photography — source & license
+======================================
+
+All images in this folder are from Unsplash (free tier, not Unsplash+) and used
+under the Unsplash License (https://unsplash.com/license): free to use for
+commercial and non-commercial purposes, no permission or attribution required.
+Sources are kept here for provenance. Each was fetched as a 1200x1800 crop.
+
+These are placeholder product visuals chosen by garment type; they are not
+photos of the actual products. Replace with real product photography before
+launch (same filenames, or update the product images in the admin).
+
+ao-polo-cotton-cao-cap-1.jpg      https://images.unsplash.com/photo-1744551358258-5a5b9b268eca
+ao-polo-cotton-cao-cap-2.jpg      https://images.unsplash.com/photo-1631034527645-9c3a92b73abd
+ao-polo-cotton-cao-cap-3.jpg      https://images.unsplash.com/photo-1625910513413-c23b8bb81cba
+ao-thun-cotton-basic-nam-1.jpg    https://images.unsplash.com/photo-1666358777322-a25eda95848f
+ao-thun-cotton-basic-nam-2.jpg    https://images.unsplash.com/photo-1778759335271-91d85dacaf96
+ao-thun-cotton-basic-nam-3.jpg    https://images.unsplash.com/photo-1620456628237-d7c36af17a8e
+ao-thun-oversize-nu-1.jpg         https://images.unsplash.com/photo-1789110854055-fc924935fd09
+ao-thun-oversize-nu-2.jpg         https://images.unsplash.com/photo-1780566036289-2ee30453f560
+ao-thun-oversize-nu-3.jpg         https://images.unsplash.com/photo-1599255068390-206e0d068539
+hoodie-croptop-nu-1.jpg           https://images.unsplash.com/photo-1663573688938-2b3e7ea2ab33
+hoodie-croptop-nu-2.jpg           https://images.unsplash.com/photo-1778334987734-a7da7a107f10
+hoodie-croptop-nu-3.jpg           https://images.unsplash.com/photo-1779675790227-b8e7802db81c
+hoodie-ni-bong-unisex-1.jpg       https://images.unsplash.com/photo-1673092147872-5ddb03194341
+hoodie-ni-bong-unisex-2.jpg       https://images.unsplash.com/photo-1565986829115-4e19371ce860
+hoodie-ni-bong-unisex-3.jpg       https://images.unsplash.com/photo-1757495404191-e94ed7e70046
+hoodie-zip-basic-1.jpg            https://images.unsplash.com/photo-1677538537484-324385aff147
+hoodie-zip-basic-2.jpg            https://images.unsplash.com/photo-1586791400644-b04429f7d808
+hoodie-zip-basic-3.jpg            https://images.unsplash.com/photo-1669266586576-639523db9306
+so-mi-lua-nu-1.jpg                https://images.unsplash.com/photo-1650179506012-cb075e255e31
+so-mi-lua-nu-2.jpg                https://images.unsplash.com/photo-1704775988639-e9fe3b7d94fd
+so-mi-lua-nu-3.jpg                https://images.unsplash.com/photo-1718278867451-0af1bcb0dfc5
+so-mi-oxford-dai-tay-nam-1.jpg    https://images.unsplash.com/photo-1612541122840-bf7071c968a2
+so-mi-oxford-dai-tay-nam-2.jpg    https://images.unsplash.com/photo-1633364821264-d03d6f3f4aec
+so-mi-oxford-dai-tay-nam-3.jpg    https://images.unsplash.com/photo-1627686011747-74adda3d2343

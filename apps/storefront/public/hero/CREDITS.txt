@@ -1,16 +1,24 @@
 Hero / banner photography — source & license
 =============================================
 
-All images in this folder are from Unsplash and used under the Unsplash License
-(https://unsplash.com/license): free to use for commercial and non-commercial
-purposes, no permission or attribution required. Attribution is kept here as good
-practice / provenance.
+All images in this folder are from Unsplash (free tier, not Unsplash+) and used
+under the Unsplash License (https://unsplash.com/license): free to use for
+commercial and non-commercial purposes, no permission or attribution required.
+Sources are kept here for provenance.
 
-hero-collection.jpg  https://unsplash.com/photos/1490114538077-0a7f8cb49891
-hero-sale.jpg        https://unsplash.com/photos/1483985988355-763728e1935b
-hero-basics.jpg      https://unsplash.com/photos/1521572163474-6864f9cf17ab
-banner-women.jpg     https://unsplash.com/photos/1479064555552-3ef4979f8908
+slide-editorial.jpg  https://images.unsplash.com/photo-1774727485514-b831e755ccd3   home hero slide 1
+slide-sale.jpg       https://images.unsplash.com/photo-1781696855350-b8c1eadb7bec   home hero slide 2
+slide-basics.jpg     https://images.unsplash.com/photo-1590131222139-91ba5992e4ed   home hero slide 3
+story.jpg            https://images.unsplash.com/photo-1779398646547-8fe51e5b5c23   home story block
+gender-men.jpg       https://images.unsplash.com/photo-1732464517792-7385024242a6   Nam banner + mega-menu tile
+gender-women.jpg     https://images.unsplash.com/photo-1613915617430-8ab0fd7c6baf   Nữ banner + mega-menu tile
+cover-thu-dong.jpg   https://images.unsplash.com/photo-1763766274631-2bb0489d23c1   collection "Thu Đông 2026"
+cover-basics.jpg     https://images.unsplash.com/photo-1675714176794-d36f20984c31   collection "Everyday Basics"
+cover-street.jpg     https://images.unsplash.com/photo-1723195689074-724c57b01de5   collection "Đường Phố"
+cover-office.jpg     https://images.unsplash.com/photo-1760551938446-88e8d5667085   collection "Công Sở"
 
 These are placeholder brand visuals. Replace with your own licensed campaign
-photography when available (drop-in same filenames, or update the paths in
-modules/home/components/hero and gender-banners).
+photography when available. Give a replacement a NEW filename and update the
+reference (code fallback, or the collection cover in the admin): next/image
+caches optimized files by URL for 7 days, so overwriting a file in place keeps
+serving the old picture.
